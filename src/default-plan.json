@@ -1,0 +1,6338 @@
+{
+  "version": 1,
+  "id": "HS26",
+  "name": "HS 2026/27",
+  "start": "2026-12-31",
+  "modules": [
+    {
+      "id": "OOP1",
+      "name": "Objektorientierte Programmierung",
+      "date": "2027-01-20",
+      "start": "12:50",
+      "end": "15:20",
+      "room": "1.201 · separat",
+      "source": "https://studien.ost.ch/allModules/38872_M_OOP1.html",
+      "info": "HS26 etwa 80 % Programmieren und 20 % Theorie. Drei Testatabgaben prüfen (Serien 2, 6 und 11). Ein A4-Blatt doppelseitig. Übungsthemen auf Papier programmieren, reine Vorlesungsthemen erklären.",
+      "diagnosis": "HS23 Aufgabe 1a und Aufgabe 2. Schreibe den Java-Code auf Papier, prüfe danach mit der Lösung und notiere Typfehler und Randfälle. Ergebnis aus 25 Punkten.",
+      "excluded": "Woche 14 und verlinktes Selbststudium. Alte Regex-Aufgaben zurückstellen. Der Hinweis zu Generics widerspricht dem Titel von Woche 8. Typen im aktuellen Kontext üben, alte Spezialaufgaben separat halten.",
+      "topics": [
+        {
+          "id": "T",
+          "title": "Java-Grundlagen und Theoriemix",
+          "task": "Typumwandlung, Operatoren, Schleifen, Arrays und Ausgaben von Hand bestimmen. Eine Codezeile mit Compilerfehler begründen. Bitoperationen und Programmentwurf kurz wiederholen.",
+          "ref": "465",
+          "exercise": "504"
+        },
+        {
+          "id": "A",
+          "title": "Methoden, Rekursion und Algorithmen",
+          "task": "Eine Methode für Quersummen und eine rekursive Variante schreiben. Leere Eingaben und Grenzwerte prüfen.",
+          "ref": "466",
+          "exercise": "545"
+        },
+        {
+          "id": "O",
+          "title": "Klassen, Objekte und Referenzen",
+          "task": "Konstruktoren und Methoden schreiben, Referenzen und String-Vergleiche zeichnen. Alias- und Nullfälle testen.",
+          "ref": "467",
+          "exercise": "594"
+        },
+        {
+          "id": "V",
+          "title": "Vererbung und Polymorphie",
+          "task": "Aufruf mit statischem und dynamischem Typ bestimmen. Overloading, Overriding und Casts vergleichen.",
+          "ref": "469",
+          "exercise": "678"
+        },
+        {
+          "id": "I",
+          "title": "Interfaces und Gleichheit",
+          "task": "Abstrakte Klasse und Interface vergleichen. equals und hashCode für ein Wertobjekt schreiben.",
+          "ref": "470",
+          "exercise": "727"
+        },
+        {
+          "id": "C",
+          "title": "Collections und Datenverarbeitung",
+          "task": "Liste, Set und Map passend wählen. Elemente zählen, gruppieren und sortieren. Comparator und Comparable anwenden.",
+          "ref": "471",
+          "exercise": "768"
+        },
+        {
+          "id": "R",
+          "title": "Wrapper, Generics, Records und Pattern Matching",
+          "task": "Autoboxing, Typ-Parameter und Record-Zugriff erklären. Pattern Matching an einem kurzen Beispiel nachvollziehen.",
+          "ref": "472",
+          "exercise": "803"
+        },
+        {
+          "id": "H",
+          "title": "Hashing und Mengen",
+          "task": "Kollisionen und veränderliche Schlüssel erklären. Eine Map und ein Set mit eigenen Objekten testen.",
+          "ref": "473",
+          "exercise": "890"
+        },
+        {
+          "id": "E",
+          "title": "Exceptions und Validierung",
+          "task": "Ungültige Eingaben erkennen, passende Exceptions auslösen und checked gegen unchecked abgrenzen.",
+          "ref": "474",
+          "exercise": "946"
+        },
+        {
+          "id": "F",
+          "title": "Input und Output",
+          "task": "Datei zeilenweise lesen, Ausgabe schreiben und Ressourcen mit try-with-resources schliessen.",
+          "ref": "475",
+          "exercise": "966"
+        },
+        {
+          "id": "S",
+          "title": "Innere Klassen, Lambdas und Streams",
+          "task": "Filter, map, sorted, collect und Methodenreferenzen in einer Pipeline anwenden. Capture-Regeln erklären.",
+          "ref": "476",
+          "exercise": "992"
+        },
+        {
+          "id": "M",
+          "title": "Modellierung, Zugriff und Module",
+          "task": "Ein Anmeldesystem mit Klassen, Enum, Beziehungen und Kapselung entwerfen. Sichtbarkeit, Packages, Module und externe Bibliotheken prüfen.",
+          "ref": "477",
+          "exercise": "1020"
+        },
+        {
+          "id": "B",
+          "title": "Objekte im Detail",
+          "task": "var, Enums, unveränderliche Objekte und statische Mitglieder unterscheiden. Zustandsänderungen verfolgen.",
+          "ref": "468",
+          "exercise": "629"
+        }
+      ],
+      "papers": [
+        {
+          "ref": "1061",
+          "name": "2023_HS_OOP1_Prüfung",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Theoriemix, Algorithmen, Klassenentwurf, Datenstrukturen, Modellierung und Streams. Die Theorie enthält auch praktische Codeanalyse. ",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 20,
+              "number": "1",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "C",
+              "points": 20,
+              "number": "2",
+              "label": "Bibliothek"
+            },
+            {
+              "topic": "V",
+              "points": 20,
+              "number": "3",
+              "label": "TechStore"
+            },
+            {
+              "topic": "E",
+              "points": 20,
+              "number": "4",
+              "label": "Tennis-Turnier"
+            },
+            {
+              "topic": "M",
+              "points": 20,
+              "number": "5",
+              "label": "Modulanmeldung"
+            },
+            {
+              "topic": "S",
+              "points": 20,
+              "number": "6",
+              "label": "Lambdas und Streams"
+            }
+          ],
+          "solution": "1060"
+        },
+        {
+          "ref": "1059",
+          "name": "2022_HS_OOP1_Prüfung",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Theoriemix, Algorithmen, Klassenentwurf, Datenstrukturen, Modellierung und Streams. Die Theorie enthält auch praktische Codeanalyse. Deckblatt 117, Aufgaben ergeben 120. Die Einzelwerte sind die Bezugsgrösse.",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 25,
+              "number": "1",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "A",
+              "points": 25,
+              "number": "2",
+              "label": "Primzahlzwillinge"
+            },
+            {
+              "topic": "V",
+              "points": 20,
+              "number": "3",
+              "label": "Menükarte"
+            },
+            {
+              "topic": "C",
+              "points": 20,
+              "number": "4",
+              "label": "Roadtrip"
+            },
+            {
+              "topic": "M",
+              "points": 20,
+              "number": "5",
+              "label": "Modulregistrierung"
+            },
+            {
+              "topic": "S",
+              "points": 10,
+              "number": "6",
+              "label": "Streams of Coffee"
+            }
+          ],
+          "solution": "1060"
+        },
+        {
+          "ref": "1057",
+          "name": "2021_HS_OOP1_Prüfung",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Theoriemix, Algorithmen, Klassenentwurf, Datenstrukturen, Modellierung und Streams. Die Theorie enthält auch praktische Codeanalyse. ",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 25,
+              "number": "1",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "A",
+              "points": 20,
+              "number": "2",
+              "label": "Quersummen"
+            },
+            {
+              "topic": "V",
+              "points": 20,
+              "number": "3",
+              "label": "Tourismusattraktionen"
+            },
+            {
+              "topic": "C",
+              "points": 20,
+              "number": "4",
+              "label": "Erinnerungsfotos"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "5",
+              "label": "Organigramm"
+            },
+            {
+              "topic": "S",
+              "points": 20,
+              "number": "6",
+              "label": "Streams of Coffee"
+            }
+          ],
+          "solution": "1058"
+        },
+        {
+          "ref": "1055",
+          "name": "2020_HS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "2",
+              "label": "Podcasts"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "3",
+              "label": "Ring Buffer"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "4",
+              "label": "Logistikunternehmen"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "5",
+              "label": "Lockdown"
+            },
+            {
+              "topic": "E",
+              "points": 30,
+              "number": "6",
+              "label": "Exceptional"
+            }
+          ]
+        },
+        {
+          "ref": "1053",
+          "name": "2018_FS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theorie"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "2",
+              "label": "Sortierung"
+            },
+            {
+              "topic": "V",
+              "points": 30,
+              "number": "3",
+              "label": "Nahrungsmittel"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "4",
+              "label": "Zerfallsreihe"
+            },
+            {
+              "topic": "F",
+              "points": 30,
+              "number": "5",
+              "label": "Diff-Tool"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Max-Clique"
+            }
+          ]
+        },
+        {
+          "ref": "1051",
+          "name": "2017_HS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theorie"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "2",
+              "label": "Platzanweiser"
+            },
+            {
+              "topic": "O",
+              "points": 30,
+              "number": "3",
+              "label": "Detailhandel"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "4",
+              "label": "Stammbaum"
+            },
+            {
+              "topic": "F",
+              "points": 30,
+              "number": "5",
+              "label": "Textanalyse"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Editierdistanz"
+            }
+          ]
+        },
+        {
+          "ref": "1049",
+          "name": "2017_FS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theorie"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "2",
+              "label": "Wetter"
+            },
+            {
+              "topic": "V",
+              "points": 30,
+              "number": "3",
+              "label": "3D Figuren"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "4",
+              "label": "Reiseroute"
+            },
+            {
+              "topic": "F",
+              "points": 30,
+              "number": "5",
+              "label": "Umlaute"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Wortbildung"
+            }
+          ]
+        },
+        {
+          "ref": "1047",
+          "name": "2016_HS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theorie"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "2",
+              "label": "Reisebüro"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "3",
+              "label": "Inhaltsverzeichnis"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "4",
+              "label": "Clustering"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "5",
+              "label": "Sudoku"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Rucksackproblem"
+            }
+          ]
+        },
+        {
+          "ref": "1045",
+          "name": "2016_FS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theorie"
+            },
+            {
+              "topic": "V",
+              "points": 30,
+              "number": "2",
+              "label": "Post"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "3",
+              "label": "Verbände"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "4",
+              "label": "Immobilien"
+            },
+            {
+              "topic": "F",
+              "points": 30,
+              "number": "5",
+              "label": "Textkürzer"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Traveling Salesman"
+            }
+          ]
+        },
+        {
+          "ref": "1043",
+          "name": "2015_HS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "2",
+              "label": "Prüfungssystem"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "3",
+              "label": "Bekanntenkreis"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "4",
+              "label": "Weinkeller"
+            },
+            {
+              "topic": "F",
+              "points": 30,
+              "number": "5",
+              "label": "Textverarbeitung"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Zahlenzerlegung"
+            }
+          ]
+        },
+        {
+          "ref": "1041",
+          "name": "2015_FS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "2",
+              "label": "Studienkatalog"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "3",
+              "label": "Bahnstrecken"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "4",
+              "label": "Data Mining"
+            },
+            {
+              "topic": "F",
+              "points": 30,
+              "number": "5",
+              "label": "Dateivergleich"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Palindrome"
+            }
+          ]
+        },
+        {
+          "ref": "1039",
+          "name": "2014_HS_OO_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "2",
+              "label": "Matrix-Transposition"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "3",
+              "label": "Organigramm"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "4",
+              "label": "Primzahlen-Strom"
+            },
+            {
+              "topic": "F",
+              "points": 30,
+              "number": "5",
+              "label": "Textanalyse"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Huffman-Codierung"
+            }
+          ]
+        },
+        {
+          "ref": "1037",
+          "name": "2014_FS_Prog1_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "1",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "2",
+              "label": "Bildverarbeitung"
+            },
+            {
+              "topic": "M",
+              "points": 30,
+              "number": "3",
+              "label": "Konstruktionspläne"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "4",
+              "label": "Taschenrechner"
+            },
+            {
+              "topic": "F",
+              "points": 30,
+              "number": "5",
+              "label": "Text-Suche"
+            },
+            {
+              "topic": "R",
+              "points": 30,
+              "number": "6",
+              "label": "Generics"
+            }
+          ]
+        },
+        {
+          "ref": "1035",
+          "name": "2013_HS_Prog1_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen. Unit Testing unter Sonstiges.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "1",
+              "label": "Merging"
+            },
+            {
+              "topic": "T",
+              "points": 30,
+              "number": "2",
+              "label": "Theoriemix"
+            },
+            {
+              "topic": "-",
+              "points": 30,
+              "number": "3",
+              "label": "Unit Testing"
+            },
+            {
+              "topic": "C",
+              "points": 30,
+              "number": "4",
+              "label": "Mailgruppen"
+            },
+            {
+              "topic": "R",
+              "points": 30,
+              "number": "5",
+              "label": "Generische Map"
+            },
+            {
+              "topic": "A",
+              "points": 30,
+              "number": "6",
+              "label": "Klammerungen"
+            }
+          ]
+        },
+        {
+          "ref": "1033",
+          "name": "2013_FS_Prog1_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "1",
+              "label": "Zahlenreihen"
+            },
+            {
+              "topic": "C",
+              "points": 15,
+              "number": "2",
+              "label": "Auswertungen"
+            },
+            {
+              "topic": "F",
+              "points": 15,
+              "number": "3",
+              "label": "Dateisuche"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "4",
+              "label": "Entscheidungsbaum"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "5",
+              "label": "Vorlesungskalender"
+            },
+            {
+              "topic": "O",
+              "points": 15,
+              "number": "6",
+              "label": "Möbelhaus"
+            },
+            {
+              "topic": "F",
+              "points": 15,
+              "number": "7",
+              "label": "Texttabelle"
+            },
+            {
+              "topic": "C",
+              "points": 15,
+              "number": "8",
+              "label": "Personenregister"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "9",
+              "label": "Exceptions"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "10",
+              "label": "Soziales Netzwerk"
+            },
+            {
+              "topic": "O",
+              "points": 15,
+              "number": "11",
+              "label": "Zutrittskontrolle"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "12",
+              "label": "Generische Bereiche"
+            }
+          ]
+        },
+        {
+          "ref": "1031",
+          "name": "2012_HS_Prog1_Prüfung",
+          "minutes": 180,
+          "group": "Älteres Format",
+          "note": "Grobe Zuordnung nach Aufgabentitel. Frühere Spezialthemen mit der HS26-Stoffabgrenzung abgleichen.",
+          "total": 180,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "1",
+              "label": "Quersummen"
+            },
+            {
+              "topic": "C",
+              "points": 15,
+              "number": "2",
+              "label": "Auswertungen"
+            },
+            {
+              "topic": "O",
+              "points": 15,
+              "number": "3",
+              "label": "Firmenbeteiligungen"
+            },
+            {
+              "topic": "O",
+              "points": 15,
+              "number": "4",
+              "label": "Immutable Objects"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "5",
+              "label": "Grafische Formen"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "6",
+              "label": "Polymorphismus"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "7",
+              "label": "Organigramm"
+            },
+            {
+              "topic": "B",
+              "points": 15,
+              "number": "8",
+              "label": "Koordinaten"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "9",
+              "label": "Exceptions"
+            },
+            {
+              "topic": "H",
+              "points": 15,
+              "number": "10",
+              "label": "Duplikatensuche"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "11",
+              "label": "Textumkehrung"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "12",
+              "label": "Generische Paare"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "462",
+          "path": "OOP1/Allgemeines/Allgemeine_Informationen_AppArch_HS26.pdf",
+          "label": "Allgemeine_Informationen_AppArch_HS26.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "463",
+          "path": "OOP1/Kursunterlagen/Unterlagen/00_Allgemeine-Informationen/00_Allgemeine_Informationen_OOP1_26.pdf",
+          "label": "00_Allgemeine_Informationen_OOP1_26.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "464",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/00_Organisatorisches.pdf",
+          "label": "00_Organisatorisches.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "465",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/01_Einführung_in_die_Programmierung.pdf",
+          "label": "01_Einführung_in_die_Programmierung.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "466",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/02_Methoden_Rekursion_Primitives.pdf",
+          "label": "02_Methoden_Rekursion_Primitives.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "467",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/03_Klassen_Objekte_Referenzen.pdf",
+          "label": "03_Klassen_Objekte_Referenzen.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "468",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/04_Objekte_Var_Enums.pdf",
+          "label": "04_Objekte_Var_Enums.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "469",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/05_Vererbung_1.pdf",
+          "label": "05_Vererbung_1.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "470",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/06_Vererbung_2_Gleichheit_Interfaces.pdf",
+          "label": "06_Vererbung_2_Gleichheit_Interfaces.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "471",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/07_Collections.pdf",
+          "label": "07_Collections.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "472",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/08_Wrapper_Generics_Records_Pattern_Matching.pdf",
+          "label": "08_Wrapper_Generics_Records_Pattern_Matching.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "473",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/09_Collections Hashing.pdf",
+          "label": "09_Collections Hashing.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "474",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/10_Exceptions.pdf",
+          "label": "10_Exceptions.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "475",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/11_Input_Output.pdf",
+          "label": "11_Input_Output.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "476",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/12_InnerClasses_Lambdas_Streams.pdf",
+          "label": "12_InnerClasses_Lambdas_Streams.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "477",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/13_Packages_Zugriffskontrolle.pdf",
+          "label": "13_Packages_Zugriffskontrolle.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "478",
+          "path": "OOP1/Kursunterlagen/Unterlagen/01_Vorlesung/99_Prüfungsinformationen.pdf",
+          "label": "99_Prüfungsinformationen.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "486",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/01_Lösungen.inhalt/Aufgabe6/Aufgabe_6_Lösungen.pdf",
+          "label": "Aufgabe_6_Lösungen.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "504",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/01_Übungen.pdf",
+          "label": "01_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "531",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/02_Lösungen.inhalt/Aufgabe6/Aufgabe_6_Lösungen.pdf",
+          "label": "Aufgabe_6_Lösungen.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "543",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/02_Lösungen.inhalt/Aufgabe5/Aufgabe_5_Lösungen.pdf",
+          "label": "Aufgabe_5_Lösungen.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "545",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/02_Übungen.pdf",
+          "label": "02_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "588",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/03_Lösungen.inhalt/Aufgabe5/Aufgabe_5_Lösungen.pdf",
+          "label": "Aufgabe_5_Lösungen.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "589",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/03_Lösungen.inhalt/Aufgabe5/Aufgabe_5_Lösungen.pdf",
+          "label": "Aufgabe_5_Lösungen.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "594",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/03_Übungen.pdf",
+          "label": "03_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "629",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/04_Übungen.pdf",
+          "label": "04_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "678",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/05_Übungen.pdf",
+          "label": "05_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "713",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/06_Lösungen.inhalt/Aufgabe4/Lösung4.pdf",
+          "label": "Lösung4.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "727",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/06_Übungen.pdf",
+          "label": "06_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "768",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/07_Übungen.pdf",
+          "label": "07_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "803",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/08_Übungen.pdf",
+          "label": "08_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "890",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/09_Übungen.pdf",
+          "label": "09_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "944",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/10_Lösungen.inhalt/Aufgabe3/Aufgabe3_Lösungen.pdf",
+          "label": "Aufgabe3_Lösungen.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "946",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/10_Übungen.pdf",
+          "label": "10_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "966",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/11_Übungen.pdf",
+          "label": "11_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "992",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/12_Übungen.pdf",
+          "label": "12_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1014",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/12_Vorlagen.inhalt/Aufgabe4/Resultate.pdf",
+          "label": "Resultate.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1020",
+          "path": "OOP1/Kursunterlagen/Unterlagen/02_Übungen/13_Übungen.pdf",
+          "label": "13_Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1030",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2012_HS_Prog1_Prüfung_Lösung.pdf",
+          "label": "2012_HS_Prog1_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1031",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2012_HS_Prog1_Prüfung.pdf",
+          "label": "2012_HS_Prog1_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1032",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2013_FS_Prog1_Prüfung_Lösung.pdf",
+          "label": "2013_FS_Prog1_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1033",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2013_FS_Prog1_Prüfung.pdf",
+          "label": "2013_FS_Prog1_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1034",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2013_HS_Prog1_Prüfung_Lösung.pdf",
+          "label": "2013_HS_Prog1_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1035",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2013_HS_Prog1_Prüfung.pdf",
+          "label": "2013_HS_Prog1_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1036",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2014_FS_Prog1_Prüfung_Lösung.pdf",
+          "label": "2014_FS_Prog1_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1037",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2014_FS_Prog1_Prüfung.pdf",
+          "label": "2014_FS_Prog1_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1038",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2014_HS_OO_Prüfung_Lösung.pdf",
+          "label": "2014_HS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1039",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2014_HS_OO_Prüfung.pdf",
+          "label": "2014_HS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1040",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2015_FS_OO_Prüfung_Lösung.pdf",
+          "label": "2015_FS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1041",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2015_FS_OO_Prüfung.pdf",
+          "label": "2015_FS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1042",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2015_HS_OO_Prüfung_Lösung.pdf",
+          "label": "2015_HS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1043",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2015_HS_OO_Prüfung.pdf",
+          "label": "2015_HS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1044",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2016_FS_OO_Prüfung_Lösung.pdf",
+          "label": "2016_FS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1045",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2016_FS_OO_Prüfung.pdf",
+          "label": "2016_FS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1046",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2016_HS_OO_Prüfung_Lösung.pdf",
+          "label": "2016_HS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1047",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2016_HS_OO_Prüfung.pdf",
+          "label": "2016_HS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1048",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2017_FS_OO_Prüfung_Lösung.pdf",
+          "label": "2017_FS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1049",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2017_FS_OO_Prüfung.pdf",
+          "label": "2017_FS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1050",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2017_HS_OO_Prüfung_Lösung.pdf",
+          "label": "2017_HS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1051",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2017_HS_OO_Prüfung.pdf",
+          "label": "2017_HS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1052",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2018_FS_OO_Prüfung_Lösung.pdf",
+          "label": "2018_FS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1053",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2018_FS_OO_Prüfung.pdf",
+          "label": "2018_FS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1054",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2020_HS_OO_Prüfung_Lösung.pdf",
+          "label": "2020_HS_OO_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1055",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2020_HS_OO_Prüfung.pdf",
+          "label": "2020_HS_OO_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1056",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2021_HS_OOP1_Pruefung_Lösung.pdf",
+          "label": "2021_HS_OOP1_Pruefung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1057",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2021_HS_OOP1_Prüfung.pdf",
+          "label": "2021_HS_OOP1_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1058",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2022_HS_OOP1_Prüfung_Lösung.pdf",
+          "label": "2022_HS_OOP1_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1059",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2022_HS_OOP1_Prüfung.pdf",
+          "label": "2022_HS_OOP1_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1060",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2023_HS_OOP1_Prüfung_Lösung.pdf",
+          "label": "2023_HS_OOP1_Prüfung_Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1061",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Alte-Prüfungen/2023_HS_OOP1_Prüfung.pdf",
+          "label": "2023_HS_OOP1_Prüfung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "1062",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/BitOperationen.pdf",
+          "label": "BitOperationen.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "1063",
+          "path": "OOP1/Kursunterlagen/Unterlagen/99_Ergänzende-Materialien/Programming Exercises AST .pdf",
+          "label": "Programming Exercises AST .pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        }
+      ],
+      "refs": [
+        "478",
+        "463",
+        "1061",
+        "1060",
+        "1062"
+      ]
+    },
+    {
+      "id": "CN1",
+      "name": "Computernetze 1",
+      "date": "2027-01-22",
+      "start": "09:10",
+      "end": "12:55",
+      "room": "4.101 · Aula",
+      "source": "https://studien.ost.ch/allModules/public/39084_M_CN1.html",
+      "info": "Zulassung prüfen. 6 Labortestate und RIPE IPv6 Fundamentals bis 21.12. Probe 70 Min. ohne Hilfsmittel, Stift in anderer Farbe als Rot, nicht radierbar. Für die Hauptprüfung persönliche Zeit verwenden.",
+      "diagnosis": "Probe Aufgaben 3–6. Bestimme Subnetzgrenzen, Hostbereiche, Präfixe und die Adressen samt PAT. Kontrolliere die Lösung und markiere Rechenfehler. Ergebnis aus 18 Punkten.",
+      "excluded": "",
+      "topics": [
+        {
+          "id": "O",
+          "title": "OSI, TCP/IP und Encapsulation",
+          "task": "Webzugriff durch alle Schichten verfolgen. Header, Payload, Adressierung, Fragmentierung und Übertragungsarten erklären.",
+          "ref": "152"
+        },
+        {
+          "id": "P",
+          "title": "Physical Layer und Medien",
+          "task": "Signalisierung, Verkabelung, Glasfaser, Wireless, CSMA/CD und CSMA/CA vergleichen. Übertragungszeit und Durchsatz berechnen. Optische Übertragung, Dämpfung, Bandbreite und Störquellen wiederholen.",
+          "ref": "151"
+        },
+        {
+          "id": "I",
+          "title": "IPv4 und Subnetting",
+          "task": "Masken prüfen, CIDR und VLSM aufteilen, Netz-, Broadcast- und Hostadressen berechnen.",
+          "ref": "154"
+        },
+        {
+          "id": "A",
+          "title": "MAC, IP, ARP, ICMP und PAT",
+          "task": "Für jeden Hop MAC, IP und Port eintragen. ARP-Cache, ICMP und Paketfluss nachvollziehen. PAT mit Portübersetzung eintragen.",
+          "ref": "154"
+        },
+        {
+          "id": "V",
+          "title": "IPv6",
+          "task": "Präfixe aufteilen und kürzen. Adresstypen, Neighbor Discovery und Autokonfiguration erklären.",
+          "ref": "154"
+        },
+        {
+          "id": "S",
+          "title": "Ethernet, Switching und VLAN",
+          "task": "Frames, MAC-Lernen und Broadcast-Domains zeichnen. Trunks, Tags, Access-Ports und Inter-VLAN-Routing prüfen.",
+          "ref": "154"
+        },
+        {
+          "id": "T",
+          "title": "STP und Link Aggregation",
+          "task": "Root Bridge, Pfadkosten und Portrollen bestimmen. Konsolenausgabe lesen. LAG-Lastverteilung begründen. STP-Bridge-IDs und Pfadentscheidungen mit verschiedenen Prioritäten nachvollziehen.",
+          "ref": "154"
+        },
+        {
+          "id": "R",
+          "title": "Routing und NAT",
+          "task": "Routingtabelle mit längstem Präfix auswerten. Statische und dynamische Routen sowie NAT/PAT anhand eines Paketwegs erklären.",
+          "ref": "152"
+        },
+        {
+          "id": "U",
+          "title": "TCP, UDP und Performance",
+          "task": "Handshake, Ports, Sequenznummern, ACKs, Fenster und Flusskontrolle erklären. TCP und UDP für Anwendungen vergleichen.",
+          "ref": "152"
+        },
+        {
+          "id": "D",
+          "title": "DNS, DHCP und Anwendungen",
+          "task": "DNS-Auflösung und DHCP-Ablauf zeichnen. HTTP und IP-Telefonie den Transportprotokollen zuordnen.",
+          "ref": "152"
+        },
+        {
+          "id": "W",
+          "title": "Wireshark und Fehlersuche",
+          "task": "An einem Paketmitschnitt Schichten und Header prüfen. Fehler von der Verbindung bis zur Namensauflösung eingrenzen. Laborunterlagen ergänzen.",
+          "ref": "152"
+        }
+      ],
+      "papers": [
+        {
+          "ref": "154",
+          "name": "Probe HS26",
+          "minutes": 70,
+          "group": "Vergleichbar",
+          "note": "Einzige Probe, Schwerpunkt Switching. Aufgabe 1 ist ein Themenmix. Die 26 Punkte für VLAN, Switching, STP und LAG stammen aus Aufgaben 8–13.",
+          "total": 57,
+          "tasks": [
+            {
+              "topic": "O",
+              "points": 5,
+              "number": "1",
+              "label": "Wahr/Falsch · Schichten und Medien"
+            },
+            {
+              "topic": "O",
+              "points": 5,
+              "number": "2",
+              "label": "Encapsulation"
+            },
+            {
+              "topic": "I",
+              "points": 3,
+              "number": "3",
+              "label": "Subnetzmasken"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "4",
+              "label": "MAC, IP, Ports und PAT"
+            },
+            {
+              "topic": "I",
+              "points": 5,
+              "number": "5",
+              "label": "Subnetze"
+            },
+            {
+              "topic": "I",
+              "points": 4,
+              "number": "6",
+              "label": "VLSM"
+            },
+            {
+              "topic": "V",
+              "points": 3,
+              "number": "7",
+              "label": "IPv6-Präfixe"
+            },
+            {
+              "topic": "S",
+              "points": 4,
+              "number": "8",
+              "label": "VLAN und Trunking"
+            },
+            {
+              "topic": "S",
+              "points": 2,
+              "number": "9",
+              "label": "Broadcast-Domains"
+            },
+            {
+              "topic": "T",
+              "points": 9,
+              "number": "10",
+              "label": "STP-Portrollen"
+            },
+            {
+              "topic": "T",
+              "points": 3,
+              "number": "11",
+              "label": "LAG-Lastverteilung"
+            },
+            {
+              "topic": "T",
+              "points": 2,
+              "number": "12",
+              "label": "STP Root Bridge"
+            },
+            {
+              "topic": "S",
+              "points": 6,
+              "number": "13",
+              "label": "MAC-Tabellen"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "150",
+          "path": "CN1/Computernetze 1/⚠️ Final Exam Admission.html",
+          "label": "⚠️ Final Exam Admission.html",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "151",
+          "path": "CN1/Additional Material/OSI-Layer_1.2.pdf",
+          "label": "OSI-Layer_1.2.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "152",
+          "path": "CN1/Additional Material/0_exercise_big_picture.pdf",
+          "label": "0_exercise_big_picture.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "153",
+          "path": "CN1/Additional Material/Mock Exam with Solutions/Computernetze_1_Probeprüfung_HS_2026_solution.pdf",
+          "label": "Computernetze_1_Probeprüfung_HS_2026_solution.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "154",
+          "path": "CN1/Additional Material/Mock Exam with Solutions/Computernetze_1_Probeprüfung_HS_2026.pdf",
+          "label": "Computernetze_1_Probeprüfung_HS_2026.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        }
+      ],
+      "refs": [
+        "150",
+        "154",
+        "153",
+        "152"
+      ]
+    },
+    {
+      "id": "An1I",
+      "name": "Analysis 1",
+      "date": "2027-01-27",
+      "start": "10:10",
+      "end": "12:40",
+      "room": "4.101 · Aula",
+      "source": "https://studien.ost.ch/allModules/10951_M_An1I.html",
+      "info": "Ohne Unterlagen und Rechner. Papier, Schreibzeug und Legi mitnehmen. Lösungswege vollständig begründen. Die beigefügten Formeln im Prüfungsheft beachten.",
+      "diagnosis": "HS24 Aufgaben 1a–b, 2 und 5a. Rechne ohne Hilfsmittel und begründe jede Aussage. Prüfe Definitionsbereiche und Vorzeichen. Ergebnis aus 22 Punkten.",
+      "excluded": "",
+      "topics": [
+        {
+          "id": "A",
+          "title": "Terme, Potenzen und Logarithmen",
+          "task": "Brüche, Wurzeln, Exponential- und Logarithmusausdrücke vereinfachen. Voraussetzungen und Vorzeichen prüfen.",
+          "ref": "0"
+        },
+        {
+          "id": "G",
+          "title": "Gleichungen und Ungleichungen",
+          "task": "Lösungsmengen mit Fallunterscheidungen, Beträgen, Wurzeln, Logarithmen und Trigonometrie bestimmen. Probe machen.",
+          "ref": "0"
+        },
+        {
+          "id": "F",
+          "title": "Funktionen und Umkehrung",
+          "task": "Mengen, Definitions- und Bildbereich, Injektivität, Surjektivität, Komposition und Umkehrfunktion an Beispielen prüfen.",
+          "ref": "0"
+        },
+        {
+          "id": "C",
+          "title": "Grenzwerte und Stetigkeit",
+          "task": "Stückweise definierte Funktionen stetig fortsetzen. Einseitige Grenzwerte und Differenzierbarkeit begründen.",
+          "ref": "0"
+        },
+        {
+          "id": "D",
+          "title": "Ableitungen",
+          "task": "Produkt-, Quotienten- und Kettenregel mit trigonometrischen und inversen Funktionen anwenden. Höhere Ableitungen üben.",
+          "ref": "0"
+        },
+        {
+          "id": "P",
+          "title": "Graphen und Splines",
+          "task": "Graphen lesen, Steigungen, Nullstellen und Ableitungsgraphen skizzieren. Lineare und kubische Splines mit Freiheitsgraden prüfen.",
+          "ref": "0"
+        },
+        {
+          "id": "N",
+          "title": "Linearisierung und Newton",
+          "task": "Tangente bestimmen, Gleichung graphisch lösen und Näherung durch einen Newtonschritt verbessern.",
+          "ref": "0"
+        },
+        {
+          "id": "E",
+          "title": "Extrema und Kurvendiskussion",
+          "task": "Stationäre Punkte, lokale und globale Extrema samt Randwerten bestimmen. Kurve und Wendepunkte skizzieren.",
+          "ref": "0"
+        },
+        {
+          "id": "T",
+          "title": "Taylorentwicklung",
+          "task": "Taylorpolynom und lokale Näherung anhand der offiziellen Lernziele prüfen. Die HS26-Unterrichtspläne nennen das Thema nicht ausdrücklich. Umfang mit eigener Vorlesung abgleichen.",
+          "ref": "63"
+        },
+        {
+          "id": "B",
+          "title": "Anwendungen und Computer",
+          "task": "Modell aus Daten aufstellen. Numerische Ergebnisse mit dem Handrechenweg vergleichen.",
+          "ref": "0"
+        }
+      ],
+      "papers": [
+        {
+          "ref": "44",
+          "name": "Analysis_HS2024",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Bei gemischten Aufgaben nach ausgewiesenen Teilpunkten aufgeteilt. Eine Aufgabe kann mehrere Themen abdecken.",
+          "total": 109,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 26,
+              "number": "1"
+            },
+            {
+              "topic": "F",
+              "points": 8,
+              "number": "2"
+            },
+            {
+              "topic": "G",
+              "points": 23,
+              "number": "3"
+            },
+            {
+              "number": "4a",
+              "topic": "F",
+              "points": 2
+            },
+            {
+              "number": "4b",
+              "topic": "C",
+              "points": 4
+            },
+            {
+              "number": "4c",
+              "topic": "F",
+              "points": 2
+            },
+            {
+              "topic": "D",
+              "points": 10,
+              "number": "5"
+            },
+            {
+              "number": "6a",
+              "topic": "P",
+              "points": 3
+            },
+            {
+              "number": "6b",
+              "topic": "N",
+              "points": 9
+            },
+            {
+              "topic": "E",
+              "points": 22,
+              "number": "7"
+            }
+          ]
+        },
+        {
+          "ref": "42",
+          "name": "Analysis_HS2023",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Bei gemischten Aufgaben nach ausgewiesenen Teilpunkten aufgeteilt. Eine Aufgabe kann mehrere Themen abdecken.",
+          "total": 107,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 23,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 22,
+              "number": "2"
+            },
+            {
+              "number": "3a",
+              "topic": "F",
+              "points": 1
+            },
+            {
+              "number": "3b",
+              "topic": "C",
+              "points": 4
+            },
+            {
+              "number": "3c",
+              "topic": "P",
+              "points": 2
+            },
+            {
+              "number": "3d",
+              "topic": "G",
+              "points": 2
+            },
+            {
+              "topic": "D",
+              "points": 10,
+              "number": "4"
+            },
+            {
+              "topic": "D",
+              "points": 14,
+              "number": "5"
+            },
+            {
+              "number": "6a",
+              "topic": "N",
+              "points": 8
+            },
+            {
+              "number": "6b",
+              "topic": "P",
+              "points": 4
+            },
+            {
+              "topic": "E",
+              "points": 17,
+              "number": "7"
+            }
+          ],
+          "solution": "43"
+        },
+        {
+          "ref": "40",
+          "name": "Analysis_HS2022",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Bei gemischten Aufgaben nach ausgewiesenen Teilpunkten aufgeteilt. Eine Aufgabe kann mehrere Themen abdecken.",
+          "total": 100,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 10,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 24,
+              "number": "2"
+            },
+            {
+              "number": "3a",
+              "topic": "D",
+              "points": 2
+            },
+            {
+              "number": "3b",
+              "topic": "C",
+              "points": 6
+            },
+            {
+              "topic": "D",
+              "points": 13,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 11,
+              "number": "5"
+            },
+            {
+              "number": "6a",
+              "topic": "F",
+              "points": 3
+            },
+            {
+              "number": "6b",
+              "topic": "C",
+              "points": 4
+            },
+            {
+              "number": "6c",
+              "topic": "F",
+              "points": 4
+            },
+            {
+              "topic": "N",
+              "points": 8,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "8"
+            }
+          ],
+          "solution": "41"
+        },
+        {
+          "ref": "38",
+          "name": "Analysis_HS21_P1",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 122,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 32,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 14,
+              "number": "2"
+            },
+            {
+              "topic": "F",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "4"
+            },
+            {
+              "topic": "A",
+              "points": 10,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 21,
+              "number": "6"
+            },
+            {
+              "topic": "N",
+              "points": 12,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "8"
+            }
+          ]
+        },
+        {
+          "ref": "36",
+          "name": "Analysis_HS20_P2",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "",
+          "total": 105,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 18,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 12,
+              "number": "2"
+            },
+            {
+              "topic": "F",
+              "points": 10,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 10,
+              "number": "4"
+            },
+            {
+              "topic": "F",
+              "points": 9,
+              "number": "5"
+            },
+            {
+              "topic": "P",
+              "points": 12,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 16,
+              "number": "7"
+            },
+            {
+              "topic": "N",
+              "points": 10,
+              "number": "8"
+            },
+            {
+              "topic": "P",
+              "points": 8,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "34",
+          "name": "Analysis_HS20_P1",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "",
+          "total": 105,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 18,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 12,
+              "number": "2"
+            },
+            {
+              "topic": "F",
+              "points": 10,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 10,
+              "number": "4"
+            },
+            {
+              "topic": "F",
+              "points": 9,
+              "number": "5"
+            },
+            {
+              "topic": "P",
+              "points": 7,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 16,
+              "number": "7"
+            },
+            {
+              "topic": "N",
+              "points": 10,
+              "number": "8"
+            },
+            {
+              "topic": "P",
+              "points": 13,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "32",
+          "name": "Analysis_HS19_P2",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 126,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 16,
+              "number": "1"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "2"
+            },
+            {
+              "topic": "G",
+              "points": 13,
+              "number": "3"
+            },
+            {
+              "topic": "F",
+              "points": 10,
+              "number": "4"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 10,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 24,
+              "number": "7"
+            },
+            {
+              "topic": "N",
+              "points": 8,
+              "number": "8"
+            },
+            {
+              "topic": "P",
+              "points": 19,
+              "number": "9"
+            },
+            {
+              "topic": "E",
+              "points": 11,
+              "number": "10"
+            }
+          ]
+        },
+        {
+          "ref": "30",
+          "name": "Analysis_HS19_P1_KOMBI",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 118,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 20,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 12,
+              "number": "2"
+            },
+            {
+              "topic": "F",
+              "points": 12,
+              "number": "3"
+            },
+            {
+              "topic": "P",
+              "points": 10,
+              "number": "4"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 16,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "N",
+              "points": 8,
+              "number": "8"
+            },
+            {
+              "topic": "B",
+              "points": 16,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "28",
+          "name": "Analysis_HS18_P2",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 107,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 17,
+              "number": "4"
+            },
+            {
+              "topic": "D",
+              "points": 22,
+              "number": "5"
+            },
+            {
+              "topic": "N",
+              "points": 14,
+              "number": "6"
+            },
+            {
+              "topic": "E",
+              "points": 14,
+              "number": "7"
+            },
+            {
+              "topic": "P",
+              "points": 10,
+              "number": "8"
+            }
+          ]
+        },
+        {
+          "ref": "26",
+          "name": "Analysis_HS18_P1",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 121,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 9,
+              "number": "2"
+            },
+            {
+              "topic": "F",
+              "points": 14,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 9,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 9,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 17,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 13,
+              "number": "7"
+            },
+            {
+              "topic": "P",
+              "points": 12,
+              "number": "8"
+            },
+            {
+              "topic": "N",
+              "points": 8,
+              "number": "9"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "10"
+            }
+          ]
+        },
+        {
+          "ref": "24",
+          "name": "Analysis_HS17_P2",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 111,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 14,
+              "number": "1"
+            },
+            {
+              "topic": "F",
+              "points": 7,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 18,
+              "number": "4"
+            },
+            {
+              "topic": "D",
+              "points": 21,
+              "number": "5"
+            },
+            {
+              "topic": "N",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "P",
+              "points": 12,
+              "number": "8"
+            }
+          ]
+        },
+        {
+          "ref": "22",
+          "name": "Analysis_HS17_P1",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 122,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 13,
+              "number": "1"
+            },
+            {
+              "topic": "F",
+              "points": 12,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "4"
+            },
+            {
+              "topic": "G",
+              "points": 11,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 10,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 19,
+              "number": "7"
+            },
+            {
+              "topic": "N",
+              "points": 14,
+              "number": "8"
+            },
+            {
+              "topic": "P",
+              "points": 12,
+              "number": "9"
+            },
+            {
+              "topic": "E",
+              "points": 16,
+              "number": "10"
+            }
+          ]
+        },
+        {
+          "ref": "20",
+          "name": "Analysis_HS16_P2",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 121,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 26,
+              "number": "1"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 8,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 14,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 16,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "P",
+              "points": 12,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "18",
+          "name": "Analysis_HS16_P1",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 125,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 17,
+              "number": "1"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 22,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 16,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 16,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 12,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "N",
+              "points": 12,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "16",
+          "name": "Analysis_HS15_P2",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 114,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 16,
+              "number": "1"
+            },
+            {
+              "topic": "F",
+              "points": 8,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 17,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 16,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 12,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 13,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 10,
+              "number": "8"
+            },
+            {
+              "topic": "N",
+              "points": 13,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "14",
+          "name": "Analysis_HS15_P1",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 123,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 16,
+              "number": "1"
+            },
+            {
+              "topic": "F",
+              "points": 12,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "G",
+              "points": 21,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 14,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 9,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 14,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 9,
+              "number": "8"
+            },
+            {
+              "topic": "N",
+              "points": 13,
+              "number": "9"
+            },
+            {
+              "topic": "B",
+              "points": 6,
+              "number": "10"
+            }
+          ]
+        },
+        {
+          "ref": "12",
+          "name": "Analysis_HS14_P2",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 105,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 17,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 21,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "P",
+              "points": 16,
+              "number": "4"
+            },
+            {
+              "topic": "D",
+              "points": 17,
+              "number": "5"
+            },
+            {
+              "topic": "E",
+              "points": 7,
+              "number": "6"
+            },
+            {
+              "topic": "N",
+              "points": 12,
+              "number": "7"
+            },
+            {
+              "topic": "B",
+              "points": 6,
+              "number": "8"
+            }
+          ]
+        },
+        {
+          "ref": "10",
+          "name": "Analysis_HS14_P1",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 118,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 28,
+              "number": "2"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "3"
+            },
+            {
+              "topic": "P",
+              "points": 16,
+              "number": "4"
+            },
+            {
+              "topic": "D",
+              "points": 17,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 8,
+              "number": "6"
+            },
+            {
+              "topic": "E",
+              "points": 7,
+              "number": "7"
+            },
+            {
+              "topic": "N",
+              "points": 12,
+              "number": "8"
+            },
+            {
+              "topic": "B",
+              "points": 6,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "8",
+          "name": "Analysis_Test",
+          "minutes": 120,
+          "group": "Test",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 127,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 14,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 35,
+              "number": "2"
+            },
+            {
+              "topic": "A",
+              "points": 5,
+              "number": "3"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 16,
+              "number": "5"
+            },
+            {
+              "topic": "D",
+              "points": 9,
+              "number": "6"
+            },
+            {
+              "topic": "D",
+              "points": 11,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 10,
+              "number": "8"
+            },
+            {
+              "topic": "N",
+              "points": 12,
+              "number": "9"
+            },
+            {
+              "topic": "B",
+              "points": 6,
+              "number": "10"
+            }
+          ]
+        },
+        {
+          "ref": "7",
+          "name": "Analysis_Test-Teil1",
+          "minutes": 80,
+          "group": "Test",
+          "note": "Aufgaben nach Hauptthema, Teilpunkte aus dem Text summiert.",
+          "total": 89,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 17,
+              "number": "1"
+            },
+            {
+              "topic": "F",
+              "points": 12,
+              "number": "2"
+            },
+            {
+              "topic": "G",
+              "points": 33,
+              "number": "3"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "4"
+            },
+            {
+              "topic": "C",
+              "points": 9,
+              "number": "5"
+            },
+            {
+              "topic": "P",
+              "points": 12,
+              "number": "6"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "0",
+          "path": "An1I/Kursinhalte und Unterlagen/An1I-PDF.pdf",
+          "label": "An1I-PDF.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "4",
+          "path": "An1I/Prüfungsvorbereitung/Prüfungsablauf.html",
+          "label": "Prüfungsablauf.html",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "5",
+          "path": "An1I/Prüfungsvorbereitung/Probeprüfungen/Analysis_Test-Bewertungsschema-Musterloesung.pdf",
+          "label": "Analysis_Test-Bewertungsschema-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "6",
+          "path": "An1I/Prüfungsvorbereitung/Probeprüfungen/Analysis_Test-Teil1-Bewertungsschema-Musterloesung.pdf",
+          "label": "Analysis_Test-Teil1-Bewertungsschema-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "7",
+          "path": "An1I/Prüfungsvorbereitung/Probeprüfungen/Analysis_Test-Teil1.pdf",
+          "label": "Analysis_Test-Teil1.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "8",
+          "path": "An1I/Prüfungsvorbereitung/Probeprüfungen/Analysis_Test.pdf",
+          "label": "Analysis_Test.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "9",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS14_P1-Musterloesung.pdf",
+          "label": "Analysis_HS14_P1-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "10",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS14_P1.pdf",
+          "label": "Analysis_HS14_P1.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "11",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS14_P2-Musterloesung.pdf",
+          "label": "Analysis_HS14_P2-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "12",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS14_P2.pdf",
+          "label": "Analysis_HS14_P2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "13",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS15_P1-Musterloesung.pdf",
+          "label": "Analysis_HS15_P1-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "14",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS15_P1.pdf",
+          "label": "Analysis_HS15_P1.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "15",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS15_P2-Musterloesung.pdf",
+          "label": "Analysis_HS15_P2-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "16",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS15_P2.pdf",
+          "label": "Analysis_HS15_P2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "17",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS16_P1-Musterloesung.pdf",
+          "label": "Analysis_HS16_P1-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "18",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS16_P1.pdf",
+          "label": "Analysis_HS16_P1.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "19",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS16_P2-Musterloesung.pdf",
+          "label": "Analysis_HS16_P2-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "20",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS16_P2.pdf",
+          "label": "Analysis_HS16_P2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "21",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS17_P1-Musterloesung.pdf",
+          "label": "Analysis_HS17_P1-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "22",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS17_P1.pdf",
+          "label": "Analysis_HS17_P1.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "23",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS17_P2-Musterloesung.pdf",
+          "label": "Analysis_HS17_P2-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "24",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS17_P2.pdf",
+          "label": "Analysis_HS17_P2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "25",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS18_P1-Musterloesung.pdf",
+          "label": "Analysis_HS18_P1-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "26",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS18_P1.pdf",
+          "label": "Analysis_HS18_P1.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "27",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS18_P2-Musterloesung.pdf",
+          "label": "Analysis_HS18_P2-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "28",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS18_P2.pdf",
+          "label": "Analysis_HS18_P2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "29",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS19_P1_KOMBI-Musterloesung.pdf",
+          "label": "Analysis_HS19_P1_KOMBI-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "30",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS19_P1_KOMBI.pdf",
+          "label": "Analysis_HS19_P1_KOMBI.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "31",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS19_P2-Musterloesung.pdf",
+          "label": "Analysis_HS19_P2-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "32",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS19_P2.pdf",
+          "label": "Analysis_HS19_P2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "33",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS20_P1_Musterloesung.pdf",
+          "label": "Analysis_HS20_P1_Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "34",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS20_P1.pdf",
+          "label": "Analysis_HS20_P1.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "35",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS20_P2_Musterlösungen.pdf",
+          "label": "Analysis_HS20_P2_Musterlösungen.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "36",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS20_P2.pdf",
+          "label": "Analysis_HS20_P2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "37",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS21_P1-Musterloesung.pdf",
+          "label": "Analysis_HS21_P1-Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "38",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS21_P1.pdf",
+          "label": "Analysis_HS21_P1.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "39",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS2022_Musterlösungen.pdf",
+          "label": "Analysis_HS2022_Musterlösungen.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "40",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS2022.pdf",
+          "label": "Analysis_HS2022.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "41",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS2023_Musterlösungen.pdf",
+          "label": "Analysis_HS2023_Musterlösungen.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "42",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS2023.pdf",
+          "label": "Analysis_HS2023.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "43",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS2024_Musterloesung.pdf",
+          "label": "Analysis_HS2024_Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "44",
+          "path": "An1I/Prüfungsvorbereitung/Alte Prüfungen/Analysis_HS2024.pdf",
+          "label": "Analysis_HS2024.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "45",
+          "path": "An1I/Prüfungsvorbereitung/Analysis - Formelsammlung.pdf",
+          "label": "Analysis - Formelsammlung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "46",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_01.pdf",
+          "label": "Aufgaben_Woche_01.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "48",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_02.pdf",
+          "label": "Aufgaben_Woche_02.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "50",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_03.pdf",
+          "label": "Aufgaben_Woche_03.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "51",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_04.pdf",
+          "label": "Aufgaben_Woche_04.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "52",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_05.pdf",
+          "label": "Aufgaben_Woche_05.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "54",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_06.pdf",
+          "label": "Aufgaben_Woche_06.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "55",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_07.pdf",
+          "label": "Aufgaben_Woche_07.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "56",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_08.pdf",
+          "label": "Aufgaben_Woche_08.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "57",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_09.pdf",
+          "label": "Aufgaben_Woche_09.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "58",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_10.pdf",
+          "label": "Aufgaben_Woche_10.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "59",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_11.pdf",
+          "label": "Aufgaben_Woche_11.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "60",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_12.pdf",
+          "label": "Aufgaben_Woche_12.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "61",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_13.pdf",
+          "label": "Aufgaben_Woche_13.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "62",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Aufgaben als PDF (wochenweise)/Aufgaben_Woche_14.pdf",
+          "label": "Aufgaben_Woche_14.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "63",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Unterrichtsplan.html",
+          "label": "Unterrichtsplan.html",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "64",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_01.pdf",
+          "label": "Woche_01.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "65",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_02.pdf",
+          "label": "Woche_02.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "66",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_03.pdf",
+          "label": "Woche_03.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "67",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_04.pdf",
+          "label": "Woche_04.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "68",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_05.pdf",
+          "label": "Woche_05.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "69",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_06.pdf",
+          "label": "Woche_06.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "70",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_07.pdf",
+          "label": "Woche_07.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "71",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_08.pdf",
+          "label": "Woche_08.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "72",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_09.pdf",
+          "label": "Woche_09.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "73",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_10.pdf",
+          "label": "Woche_10.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "74",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_11.pdf",
+          "label": "Woche_11.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "75",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_12.pdf",
+          "label": "Woche_12.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "76",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_13.pdf",
+          "label": "Woche_13.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "77",
+          "path": "An1I/Ana1I_v1 Vorlesung HS26 (von Mario Amrein)/Notizen zur Vorlesung HS2026/Woche_14.pdf",
+          "label": "Woche_14.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "78",
+          "path": "An1I/An1I-v2 (Oliver Augenstein)/Unterrichtsplan.html",
+          "label": "Unterrichtsplan.html",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "79",
+          "path": "An1I/Ana1I-v3 Vorlesung HS26 (von Hans Fritz)/an1i_handout_v2.pdf",
+          "label": "an1i_handout_v2.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        }
+      ],
+      "refs": [
+        "4",
+        "0",
+        "44",
+        "63",
+        "78",
+        "45",
+        "79"
+      ]
+    },
+    {
+      "id": "EnglScience",
+      "name": "English · The World of Science",
+      "date": "2027-02-01",
+      "start": "11:10",
+      "end": "13:03",
+      "room": "4.101 · Aula",
+      "source": "https://studien.ost.ch/allModules/45665_M_EnglScience.html",
+      "info": "90 Minuten regulär, keine Hilfsmittel. Muster nennt 70 % schriftlich und 30 % Präsentation. Testat mit Gruppenpräsentation und zwei Dokumentationen prüfen.",
+      "diagnosis": "Muster A1 und B3–4. Beantworte die Fragen auf Englisch und überarbeite fünf informelle Sätze. Vergleiche mit dem Reader. Ergebnis aus 25 sichtbaren Punkten. Für die Selbstkontrolle Kriterien im Reader verwenden.",
+      "excluded": "",
+      "topics": [
+        {
+          "id": "A",
+          "title": "Academic Writing",
+          "task": "Funktion und Zeitformen der Paper-Abschnitte erklären. Abstract, Introduction, Methods, Results, Discussion und Conclusion analysieren.",
+          "ref": "83",
+          "exercise": "87"
+        },
+        {
+          "id": "L",
+          "title": "Academic Language",
+          "task": "Wortfamilien, Nominalisierung, formelle Alternativen, Collocations und Konnektoren an Beispielen üben.",
+          "ref": "148",
+          "exercise": "120"
+        },
+        {
+          "id": "W",
+          "title": "State of the Global Climate 2025",
+          "task": "WMO-Zweck, Messgrössen, Hitzerisiken und Energiebilanz mit Belegen in eigenen Worten erklären.",
+          "ref": "143",
+          "exercise": "144"
+        },
+        {
+          "id": "E",
+          "title": "Argumentative Essay",
+          "task": "250 Wörter mit Thesis, Argumenten, Belegen und Gegenargument schreiben. Struktur, Sprache und Kohärenz prüfen.",
+          "ref": "146",
+          "exercise": "132"
+        },
+        {
+          "id": "I",
+          "title": "Academic Integrity",
+          "task": "Hedging, Zitate, Quellenangaben, Paraphrasen und Plagiat an Textpassagen beurteilen. Indirekte Rede, IEEE-Referenzen, Quellensuche und Review Articles wiederholen.",
+          "ref": "83",
+          "exercise": "90"
+        },
+        {
+          "id": "D",
+          "title": "Daten und wissenschaftliche Texte",
+          "task": "Diagramme und Trends beschreiben, Kernaussagen zusammenfassen. SDGs, wissenschaftliche Evidenz und kritisches Lesen wiederholen.",
+          "ref": "83",
+          "exercise": "135"
+        },
+        {
+          "id": "R",
+          "title": "Forschungsformate und Präsentation",
+          "task": "Research paper, feasibility study, environmental impact report und proposal vergleichen. Projektpräsentation und Dokumentationen kurz prüfen. Pitch, Präsentationseinstieg, Datenvisualisierungen und Peer-Feedback prüfen.",
+          "ref": "81",
+          "exercise": "141"
+        }
+      ],
+      "papers": [
+        {
+          "ref": "146",
+          "name": "Muster HS26",
+          "minutes": 90,
+          "group": "Unvollständig",
+          "note": "Abschnitte ergeben 85 von 120 Punkten. B enthält 10 einzeln sichtbare Punkte, Überschrift nennt 15. Die 35 fehlenden Punkte bleiben offen. Keine Hochrechnung.",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "A1"
+            },
+            {
+              "topic": "A",
+              "points": 10,
+              "number": "A2"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "B"
+            },
+            {
+              "topic": "W",
+              "points": 20,
+              "number": "C"
+            },
+            {
+              "topic": "E",
+              "points": 25,
+              "number": "D"
+            }
+          ]
+        },
+        {
+          "ref": "147",
+          "name": "Älterer Lösungsschlüssel",
+          "minutes": 90,
+          "group": "Älteres Format",
+          "note": "Abweichende Aufgaben und Punktzahlen. 100 von 120 Punkten zuordenbar. Kein Lösungsschlüssel für die aktuelle Fassung.",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "A",
+              "points": 40,
+              "number": "A"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "B"
+            },
+            {
+              "topic": "W",
+              "points": 20,
+              "number": "Self-Study"
+            },
+            {
+              "topic": "E",
+              "points": 25,
+              "number": "Essay"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "81",
+          "path": "EnglScience/Module description/EnglScience module description_26_27.pdf",
+          "label": "EnglScience module description_26_27.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "82",
+          "path": "EnglScience/Syllabus and Course Reader HS 26_27/WoS Syllabus HS26_27_v3.pdf",
+          "label": "WoS Syllabus HS26_27_v3.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "83",
+          "path": "EnglScience/Syllabus and Course Reader HS 26_27/WoS Course Reader_ONAN_26_27.pdf",
+          "label": "WoS Course Reader_ONAN_26_27.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "84",
+          "path": "EnglScience/Exam Information/Presentation Information.pdf",
+          "label": "Presentation Information.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "85",
+          "path": "EnglScience/Exam Information/EXAM ENGLISH Science HS26_ONAN.pdf",
+          "label": "EXAM ENGLISH Science HS26_ONAN.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "87",
+          "path": "EnglScience/Project _ Scenario description/Examples (former students submissions)/Paper analysis.pdf",
+          "label": "Paper analysis.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "88",
+          "path": "EnglScience/Research Support/5 perfect steps.pdf",
+          "label": "5 perfect steps.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "89",
+          "path": "EnglScience/Research Support/mediensuche_swisscovery.pdf",
+          "label": "mediensuche_swisscovery.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "90",
+          "path": "EnglScience/Research Support/IEEE-Reference-Guide.pdf",
+          "label": "IEEE-Reference-Guide.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "91",
+          "path": "EnglScience/Research Support/guidelines_review_article.pdf",
+          "label": "guidelines_review_article.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "96",
+          "path": "EnglScience/Self-Study/State of the Global Climate 2025 WMO.pdf",
+          "label": "State of the Global Climate 2025 WMO.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "97",
+          "path": "EnglScience/Week 1 Course Introduction/Course_Introduction_WoS_HS26.pdf",
+          "label": "Course_Introduction_WoS_HS26.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "99",
+          "path": "EnglScience/Week 2 Academic Writing Overview  Summary Writing/WoS HS26 Week 2.pdf",
+          "label": "WoS HS26 Week 2.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "100",
+          "path": "EnglScience/Week 2 Academic Writing Overview  Summary Writing/Presentation Information.pdf",
+          "label": "Presentation Information.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "101",
+          "path": "EnglScience/Week 2 Academic Writing Overview  Summary Writing/Pitching an idea/Pitching your idea1.pdf",
+          "label": "Pitching your idea1.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "102",
+          "path": "EnglScience/Week 2 Academic Writing Overview  Summary Writing/Pitching an idea/Pitching your idea2.pdf",
+          "label": "Pitching your idea2.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "103",
+          "path": "EnglScience/Week 2 Academic Writing Overview  Summary Writing/Pitching an idea/Pitching your idea3.pdf",
+          "label": "Pitching your idea3.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "104",
+          "path": "EnglScience/Week 2 Academic Writing Overview  Summary Writing/Pitching an idea/Pitching your idea4.pdf",
+          "label": "Pitching your idea4.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "105",
+          "path": "EnglScience/Week 2 Academic Writing Overview  Summary Writing/Summary writing KEY.pdf",
+          "label": "Summary writing KEY.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "106",
+          "path": "EnglScience/Week 3 Presentation _ Pitching___ Abstracts __ Group workshop 1/WoS HS26 Week 3.pdf",
+          "label": "WoS HS26 Week 3.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "107",
+          "path": "EnglScience/Week 3 Presentation _ Pitching___ Abstracts __ Group workshop 1/Week 3 solutions.pdf",
+          "label": "Week 3 solutions.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "108",
+          "path": "EnglScience/Week 4 Academic Writing Introductions __ Group Meetings/WoS HS26 Week 4.pdf",
+          "label": "WoS HS26 Week 4.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "109",
+          "path": "EnglScience/Week 4 Academic Writing Introductions __ Group Meetings/Week 4 Answer key.pdf",
+          "label": "Week 4 Answer key.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "110",
+          "path": "EnglScience/Week 5 Academic Writing Methods and Results __ Group Meetings/WoS HS26 Week 5.pdf",
+          "label": "WoS HS26 Week 5.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "111",
+          "path": "EnglScience/Week 5 Academic Writing Methods and Results __ Group Meetings/Sentence Adverbials and Paragraph Writing.pdf",
+          "label": "Sentence Adverbials and Paragraph Writing.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "112",
+          "path": "EnglScience/Week 5 Academic Writing Methods and Results __ Group Meetings/Solutions Week 5.pdf",
+          "label": "Solutions Week 5.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "113",
+          "path": "EnglScience/Week 6 Academic Writing Conclusions and Discussion/WoS HS26 Week 6.pdf",
+          "label": "WoS HS26 Week 6.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "114",
+          "path": "EnglScience/Week 6 Academic Writing Conclusions and Discussion/WOS Conjunctions practice.pdf",
+          "label": "WOS Conjunctions practice.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "115",
+          "path": "EnglScience/Week 6 Academic Writing Conclusions and Discussion/Conjunctions practice (key).pdf",
+          "label": "Conjunctions practice (key).pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "116",
+          "path": "EnglScience/Week 6 Academic Writing Conclusions and Discussion/Discussion analysis (key).pdf",
+          "label": "Discussion analysis (key).pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "117",
+          "path": "EnglScience/Week 6 Academic Writing Conclusions and Discussion/Week 6.pdf",
+          "label": "Week 6.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "118",
+          "path": "EnglScience/Week 6 Academic Writing Conclusions and Discussion/Conclusions and discussion theory.pdf",
+          "label": "Conclusions and discussion theory.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "119",
+          "path": "EnglScience/Week 7 Academic Vocabulary/awl sublists.pdf",
+          "label": "awl sublists.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "120",
+          "path": "EnglScience/Week 7 Academic Vocabulary/Formality - Worksheet.pdf",
+          "label": "Formality - Worksheet.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "121",
+          "path": "EnglScience/Week 7 Academic Vocabulary/Formality - Worksheet KEY.pdf",
+          "label": "Formality - Worksheet KEY.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "122",
+          "path": "EnglScience/Week 7 Academic Vocabulary/Nominalization - Worksheet.pdf",
+          "label": "Nominalization - Worksheet.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "123",
+          "path": "EnglScience/Week 7 Academic Vocabulary/Nominalization - Worksheet KEY.pdf",
+          "label": "Nominalization - Worksheet KEY.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "124",
+          "path": "EnglScience/Week 7 Academic Vocabulary/Course reader pp.40-52_Answers.pdf",
+          "label": "Course reader pp.40-52_Answers.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "125",
+          "path": "EnglScience/Week 8 Citation and Referencing/WoS HS26 Week 8.pdf",
+          "label": "WoS HS26 Week 8.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "127",
+          "path": "EnglScience/Week 8 Citation and Referencing/Reported Speech (2).pdf",
+          "label": "Reported Speech (2).pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "128",
+          "path": "EnglScience/Week 8 Citation and Referencing/Answers Week 8.pdf",
+          "label": "Answers Week 8.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "129",
+          "path": "EnglScience/Week 9 Argumentative Writing  Debating/WoS HS26 Week 9.pdf",
+          "label": "WoS HS26 Week 9.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "130",
+          "path": "EnglScience/Week 9 Argumentative Writing  Debating/Writing task.pdf",
+          "label": "Writing task.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "131",
+          "path": "EnglScience/Week 9 Argumentative Writing  Debating/Sample Answer .pdf",
+          "label": "Sample Answer .pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "132",
+          "path": "EnglScience/Week 9 Argumentative Writing  Debating/Sample essay analysis (Course Reader p. 65).pdf",
+          "label": "Sample essay analysis (Course Reader p. 65).pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "134",
+          "path": "EnglScience/Week 10 Presenting Data  Presentation Preparation/WoS HS26 Week 10_with_answers.pdf",
+          "label": "WoS HS26 Week 10_with_answers.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "135",
+          "path": "EnglScience/Week 10 Presenting Data  Presentation Preparation/Presenting data.pdf",
+          "label": "Presenting data.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "137",
+          "path": "EnglScience/Week 10 Presenting Data  Presentation Preparation/Useful Language for Presentations.pdf",
+          "label": "Useful Language for Presentations.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "138",
+          "path": "EnglScience/Week 10 Presenting Data  Presentation Preparation/Presentation openers.pdf",
+          "label": "Presentation openers.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "140",
+          "path": "EnglScience/Weeks 11  13 Presentations/Presentation Information.pdf",
+          "label": "Presentation Information.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "141",
+          "path": "EnglScience/Weeks 11  13 Presentations/Presentation assessment.pdf",
+          "label": "Presentation assessment.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "143",
+          "path": "EnglScience/Week 12 Self-study assignment ___ of the Global Climate report)/State of the Global Climate 2025 WMO.pdf",
+          "label": "State of the Global Climate 2025 WMO.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "144",
+          "path": "EnglScience/Week 12 Self-study assignment ___ of the Global Climate report)/Worksheet – State of the Global Climate 2025.pdf",
+          "label": "Worksheet – State of the Global Climate 2025.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "145",
+          "path": "EnglScience/Week 12 Self-study assignment ___ of the Global Climate report)/Answer key.pdf",
+          "label": "Answer key.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "146",
+          "path": "EnglScience/Week 14 Practice Exam  Revision/EXAM ENGLISH Science HS26.pdf",
+          "label": "EXAM ENGLISH Science HS26.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "147",
+          "path": "EnglScience/Week 14 Practice Exam  Revision/Sample Exam World of Science KEY.pdf",
+          "label": "Sample Exam World of Science KEY.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "148",
+          "path": "EnglScience/Week 14 Practice Exam  Revision/World of Science Revision Session.pdf",
+          "label": "World of Science Revision Session.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        }
+      ],
+      "refs": [
+        "81",
+        "82",
+        "83",
+        "146",
+        "148",
+        "141",
+        "145"
+      ]
+    },
+    {
+      "id": "Dbs1",
+      "name": "Datenbanksysteme 1",
+      "date": "2027-02-03",
+      "start": "08:50",
+      "end": "11:20",
+      "room": "4.114 · separat",
+      "source": "https://studien.ost.ch/allModules/39093_M_Dbs1.html",
+      "info": "Ein A4-Blatt doppelseitig. Zulassung ab 5 Testatpunkten prüfen. Die Stoffabgrenzung und Schlussfragen sind für HS26 massgeblich.",
+      "diagnosis": "Feb21 Aufgaben 2 und 5. Zeichne das UML-Modell und formuliere die ersten SQL-Abfragen. Vergleiche mit der Lösung und den eigenen Testatkommentaren. Bewerte die bearbeiteten Teilaufgaben.",
+      "excluded": "JDBC, Java, O/R-Mapper, RLS, NoSQL, Cloud, Arrays und spezielle Datentypen. Trigger und Stored Procedures nur einordnen. Vollständige Ausnahmen im Dokument Prüfungsstoff-Umfang.",
+      "topics": [
+        {
+          "id": "G",
+          "title": "Grundlagen und Architektur",
+          "task": "DBMS-Eigenschaften, Paradigmen, ANSI-Drei-Ebenen-Modell, Benutzer, Kataloge, Datenunabhängigkeit und Persistenz erklären.",
+          "ref": "302"
+        },
+        {
+          "id": "U",
+          "title": "UML und Datenmodellierung",
+          "task": "Domain Model mit Rollen, Kardinalitäten, Assoziationsklasse, Vererbung und Datentypen auf Papier erstellen.",
+          "ref": "326",
+          "exercise": "315"
+        },
+        {
+          "id": "R",
+          "title": "Relationaler Entwurf",
+          "task": "UML auf Relationen abbilden. Schlüssel, Integrität, Generalisierung und Krähenfussdiagramm prüfen. Bei den jüngsten Prüfungen ist der Entwurf im gemeinsamen Block Relationales Modell und SQL DDL enthalten.",
+          "ref": "336"
+        },
+        {
+          "id": "A",
+          "title": "Relationale Algebra",
+          "task": "Operatorbaum, Selektion, Projektion, Division, Join und Mengenoperationen lesen und in SQL übertragen.",
+          "ref": "345"
+        },
+        {
+          "id": "N",
+          "title": "Normalisierung",
+          "task": "Funktionale Abhängigkeiten bestimmen, bis 3NF zerlegen und Verlustfreiheit prüfen. Höhere Normalformen einordnen. BCNF, 4NF und 5NF begrifflich einordnen.",
+          "ref": "346"
+        },
+        {
+          "id": "D",
+          "title": "Relationales Modell und SQL DDL",
+          "task": "Schema mit Typen, Constraints, Identity, Fremdschlüsseln und Kaskaden schreiben. psql-Grundbefehle erkennen und pgAdmin einordnen. PostgreSQL-Architektur, Datentypen und Werkzeuge wiederholen.",
+          "ref": "354",
+          "exercise": "358"
+        },
+        {
+          "id": "M",
+          "title": "DML und Datenpflege",
+          "task": "INSERT, COPY, UPDATE, DELETE, TRUNCATE und RETURNING ausprobieren. CAST, Datumsfunktionen und NULL prüfen.",
+          "ref": "369"
+        },
+        {
+          "id": "Q",
+          "title": "SQL-Abfragen",
+          "task": "Joins, Lateral, GROUP BY, HAVING, CASE, EXISTS, ANY/ALL, korrelierte Subqueries und Mengenoperationen schreiben.",
+          "ref": "384",
+          "exercise": "400"
+        },
+        {
+          "id": "V",
+          "title": "Views, CTE und Window Functions",
+          "task": "Aktualisierbarkeit prüfen. Rekursive CTE und OVER mit Ranking, Lag, Lead, Fenstergrenzen und Aggregaten anwenden. Die älteren Prüfungen führen Views und Fensterfunktionen unter SQL-Abfragen.",
+          "ref": "390"
+        },
+        {
+          "id": "S",
+          "title": "Sicherheit und DCL",
+          "task": "GRANT, REVOKE, System- und Objektrechte, RBAC, ACL und Schutz gegen SQL-Injection erklären.",
+          "ref": "423"
+        },
+        {
+          "id": "B",
+          "title": "Datenqualität",
+          "task": "Qualitätskriterien auf fehlerhafte Datensätze anwenden und Verbesserungen begründen. Datenqualität am vierten Testat prüfen.",
+          "ref": "430",
+          "exercise": "432"
+        },
+        {
+          "id": "T",
+          "title": "Transaktionen und Recovery",
+          "task": "ACID, Isolation, Serialisierbarkeit, Konfliktgraph und Two Phase Locking üben. Durability und Backup-Grundlagen kurz prüfen.",
+          "ref": "434"
+        },
+        {
+          "id": "I",
+          "title": "Indexe und Speicherstrukturen",
+          "task": "B- und B+-Baum vergleichen. Zusammengesetzte, partielle, funktionale und INCLUDE-Indexe auswählen und Optimierung begründen.",
+          "ref": "438"
+        }
+      ],
+      "papers": [
+        {
+          "ref": "459",
+          "name": "Prfg_Dbs1_Feb21_ohne_Lösungen",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Relationales Modell und DDL als gemeinsamer Block. Einführung ohne Punkte.",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "S",
+              "points": 7,
+              "number": "1",
+              "label": "Verwaltung und Sicherheit"
+            },
+            {
+              "topic": "U",
+              "points": 16,
+              "number": "2",
+              "label": "UML"
+            },
+            {
+              "topic": "D",
+              "points": 35,
+              "number": "3",
+              "label": "Relationales Modell und SQL DDL"
+            },
+            {
+              "topic": "N",
+              "points": 11,
+              "number": "4",
+              "label": "Normalisierung"
+            },
+            {
+              "topic": "Q",
+              "points": 26,
+              "number": "5",
+              "label": "SQL-Abfragen"
+            },
+            {
+              "topic": "I",
+              "points": 10,
+              "number": "6",
+              "label": "Indexe und Optimierung"
+            },
+            {
+              "topic": "T",
+              "points": 15,
+              "number": "7",
+              "label": "Transaktionen und Backup"
+            }
+          ],
+          "solution": "460"
+        },
+        {
+          "ref": "458",
+          "name": "Prfg_Dbs1_W_Jan20_v2",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Relationales Modell und DDL als gemeinsamer Block. Einführung ohne Punkte.",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "S",
+              "points": 8,
+              "number": "1",
+              "label": "Verwaltung und Sicherheit"
+            },
+            {
+              "topic": "U",
+              "points": 24,
+              "number": "2",
+              "label": "UML"
+            },
+            {
+              "topic": "D",
+              "points": 33,
+              "number": "3",
+              "label": "Relationales Modell und SQL DDL"
+            },
+            {
+              "topic": "N",
+              "points": 14,
+              "number": "4",
+              "label": "Normalisierung"
+            },
+            {
+              "topic": "Q",
+              "points": 25,
+              "number": "5",
+              "label": "SQL-Abfragen"
+            },
+            {
+              "topic": "I",
+              "points": 6,
+              "number": "6",
+              "label": "Indexe und Optimierung"
+            },
+            {
+              "topic": "T",
+              "points": 10,
+              "number": "7",
+              "label": "Transaktionen und Backup"
+            }
+          ]
+        },
+        {
+          "ref": "457",
+          "name": "Prfg_Dbs1_Jan19_ohne_Lsg_v5",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Themenblöcke. Ausgeschlossener JDBC-Anteil unter «Sonstiges».",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 10,
+              "number": "1"
+            },
+            {
+              "topic": "U",
+              "points": 18,
+              "number": "2"
+            },
+            {
+              "topic": "R",
+              "points": 17,
+              "number": "3"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "4"
+            },
+            {
+              "topic": "Q",
+              "points": 17,
+              "number": "5"
+            },
+            {
+              "topic": "Q",
+              "points": 23,
+              "number": "6"
+            },
+            {
+              "topic": "T",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "I",
+              "points": 14,
+              "number": "8"
+            }
+          ]
+        },
+        {
+          "ref": "456",
+          "name": "Prfg_Dbs1_Feb18_v7",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Themenblöcke. Ausgeschlossener JDBC-Anteil unter «Sonstiges».",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 10,
+              "number": "1"
+            },
+            {
+              "topic": "U",
+              "points": 18,
+              "number": "2"
+            },
+            {
+              "topic": "R",
+              "points": 17,
+              "number": "3"
+            },
+            {
+              "topic": "Q",
+              "points": 14,
+              "number": "4"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "5"
+            },
+            {
+              "topic": "Q",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "T",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "-",
+              "points": 16,
+              "number": "8",
+              "label": "JDBC · ausgeschlossen"
+            },
+            {
+              "topic": "I",
+              "points": 9,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "455",
+          "name": "Prfg_Dbs1_Feb17_v8",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Themenblöcke. Ausgeschlossener JDBC-Anteil unter «Sonstiges».",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 8,
+              "number": "1"
+            },
+            {
+              "topic": "U",
+              "points": 18,
+              "number": "2"
+            },
+            {
+              "topic": "R",
+              "points": 17,
+              "number": "3"
+            },
+            {
+              "topic": "Q",
+              "points": 14,
+              "number": "4"
+            },
+            {
+              "topic": "A",
+              "points": 6,
+              "number": "5"
+            },
+            {
+              "topic": "Q",
+              "points": 20,
+              "number": "6"
+            },
+            {
+              "topic": "T",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "-",
+              "points": 14,
+              "number": "8",
+              "label": "JDBC · ausgeschlossen"
+            },
+            {
+              "topic": "I",
+              "points": 8,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "454",
+          "name": "Prfg_Dbs1_Feb16_v3",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Themenblöcke. Ausgeschlossener JDBC-Anteil unter «Sonstiges».",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 10,
+              "number": "1"
+            },
+            {
+              "topic": "U",
+              "points": 20,
+              "number": "2"
+            },
+            {
+              "topic": "R",
+              "points": 8,
+              "number": "3"
+            },
+            {
+              "topic": "Q",
+              "points": 8,
+              "number": "4"
+            },
+            {
+              "topic": "A",
+              "points": 9,
+              "number": "5"
+            },
+            {
+              "topic": "Q",
+              "points": 23,
+              "number": "6"
+            },
+            {
+              "topic": "T",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "-",
+              "points": 15,
+              "number": "8",
+              "label": "JDBC · ausgeschlossen"
+            },
+            {
+              "topic": "I",
+              "points": 12,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "453",
+          "name": "Prfg_Dbs1_Jan15_v2",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Themenblöcke. Ausgeschlossener JDBC-Anteil unter «Sonstiges».",
+          "total": 107,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 6,
+              "number": "1"
+            },
+            {
+              "topic": "U",
+              "points": 14,
+              "number": "2"
+            },
+            {
+              "topic": "R",
+              "points": 12,
+              "number": "3"
+            },
+            {
+              "topic": "A",
+              "points": 9,
+              "number": "4"
+            },
+            {
+              "topic": "Q",
+              "points": 20,
+              "number": "5"
+            },
+            {
+              "topic": "S",
+              "points": 4,
+              "number": "6"
+            },
+            {
+              "topic": "T",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "-",
+              "points": 17,
+              "number": "8",
+              "label": "JDBC · ausgeschlossen"
+            },
+            {
+              "topic": "I",
+              "points": 10,
+              "number": "9"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "245",
+          "path": "Dbs1/Allgemeines/Dbs1_Organisation.pdf",
+          "label": "Dbs1_Organisation.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "247",
+          "path": "Dbs1/Allgemeines/DBMS_Intro_Keller_2011_Textskript_de.pdf",
+          "label": "DBMS_Intro_Keller_2011_Textskript_de.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "248",
+          "path": "Dbs1/Allgemeines/Dbs1-Leitfaden-ChatGPT_v3.pdf",
+          "label": "Dbs1-Leitfaden-ChatGPT_v3.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "249",
+          "path": "Dbs1/Allgemeines/Leitlinie KI-Einsatz in Lehre und Weiterbildung.pdf",
+          "label": "Leitlinie KI-Einsatz in Lehre und Weiterbildung.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "302",
+          "path": "Dbs1/VoWo. 1 - Kap. 1 Einführung (RJ 14.09.2026, SG 15.09.2026)/Einfuehrung_.pdf",
+          "label": "Einfuehrung_.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "303",
+          "path": "Dbs1/VoWo. 1 - Kap. 1 Einführung (RJ 14.09.2026, SG 15.09.2026)/Einfuehrung_UML.pdf",
+          "label": "Einfuehrung_UML.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "315",
+          "path": "Dbs1/VoWo. 1 - Kap. 1 Einführung (RJ 14.09.2026, SG 15.09.2026)/Dbs1-Testat1.pdf",
+          "label": "Dbs1-Testat1.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "326",
+          "path": "Dbs1/VoWo. 2 - Kap. 2 Datenmodellier___(RJ 21.09.2026, SG 22.09.2026)/Datenmodellierung.pdf",
+          "label": "Datenmodellierung.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "329",
+          "path": "Dbs1/VoWo. 2 - Kap. 2 Datenmodellier___(RJ 21.09.2026, SG 22.09.2026)/Kursverwaltung/data/Modellierungsaufgaben2Loes.pdf",
+          "label": "Modellierungsaufgaben2Loes.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "331",
+          "path": "Dbs1/VoWo. 2 - Kap. 2 Datenmodellier___(RJ 21.09.2026, SG 22.09.2026)/Kursverwaltung Lösung.pdf",
+          "label": "Kursverwaltung Lösung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "336",
+          "path": "Dbs1/VoWo. 3 - Kap. 3 Logischer Date___(RJ 28.09.2026, SG 29.09.2026)/DB_Entwurf_1_Abbildung.pdf",
+          "label": "DB_Entwurf_1_Abbildung.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "345",
+          "path": "Dbs1/VoWo. 4 - Kap. 3 Logischer Date___(RJ 05.10.2026, SG 06.10.2026)/DB_Entwurf_2_Rel_Algebra (1).pdf",
+          "label": "DB_Entwurf_2_Rel_Algebra (1).pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "346",
+          "path": "Dbs1/VoWo. 4 - Kap. 3 Logischer Date___(RJ 05.10.2026, SG 06.10.2026)/DB_Entwurf_3_Normalisierung (1).pdf",
+          "label": "DB_Entwurf_3_Normalisierung (1).pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "354",
+          "path": "Dbs1/VoWo. 5 - Kap. 4 SQL DDL (RJ 19.10.2026, SG 20.10.2026)/SQL_1_PostgreSQL.pdf",
+          "label": "SQL_1_PostgreSQL.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "358",
+          "path": "Dbs1/VoWo. 5 - Kap. 4 SQL DDL (RJ 19.10.2026, SG 20.10.2026)/Dbs1-Testat2.pdf",
+          "label": "Dbs1-Testat2.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "369",
+          "path": "Dbs1/VoWo. 6 - Kap. 4 SQL DML (1 von___(RJ 26.10.2026, SG 27.10.2026)/SQL_2_DML-PG.pdf",
+          "label": "SQL_2_DML-PG.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "384",
+          "path": "Dbs1/VoWo. 7 - Kap. 4 SQL DML (2 von___(RJ 02.11.2026, SG 03.11.2026)/SQL_2_DML-PG_fortg.pdf",
+          "label": "SQL_2_DML-PG_fortg.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "390",
+          "path": "Dbs1/VoWo. 8 - Kap. 4 SQL DML (3 von___(RJ 09.11.2026, SG 10.11.2026)/SQL_3_DML-PG_Views.pdf",
+          "label": "SQL_3_DML-PG_Views.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "400",
+          "path": "Dbs1/VoWo. 8 - Kap. 4 SQL DML (3 von___(RJ 09.11.2026, SG 10.11.2026)/Dbs1-Testat3.pdf",
+          "label": "Dbs1-Testat3.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "423",
+          "path": "Dbs1/VoWo. 9 - Kap. 5 DB-Security (RJ 16.11.2026, SG 17.11.2026)/DB-Sicherheit (2).pdf",
+          "label": "DB-Sicherheit (2).pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "430",
+          "path": "Dbs1/VoWo. 10 - Datenqualitätsmanage___(RJ 23.11.2026, SG 24.11.2026)/Datenqualitätsmanagement.pdf",
+          "label": "Datenqualitätsmanagement.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "431",
+          "path": "Dbs1/VoWo. 10 - Datenqualitätsmanage___(RJ 23.11.2026, SG 24.11.2026)/Datenqualitätsmanagement - Übungen.pdf",
+          "label": "Datenqualitätsmanagement - Übungen.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "432",
+          "path": "Dbs1/VoWo. 10 - Datenqualitätsmanage___(RJ 23.11.2026, SG 24.11.2026)/Dbs1-Testat4.pdf",
+          "label": "Dbs1-Testat4.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "434",
+          "path": "Dbs1/VoWo. 11 - Kap. 6 Transaktionen (RJ 30.11.2026, SG 01.12.2026)/Transaktionen_Teil_1 (1).pdf",
+          "label": "Transaktionen_Teil_1 (1).pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "438",
+          "path": "Dbs1/VoWo. 12 - Kap. 7 Indexe (RJ 07.12.2026, SG 08.12.2026)/Indizes_Speicherstrukturen (2).pdf",
+          "label": "Indizes_Speicherstrukturen (2).pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "447",
+          "path": "Dbs1/VoWo. 13 - Abschluss (RJ 14.12.2026, SG 15.12.2026)/Wiederholung.pdf",
+          "label": "Wiederholung.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "451",
+          "path": "Dbs1/Prüfungsvorbereitung/Prüfungsstoff-Umfang.html",
+          "label": "Prüfungsstoff-Umfang.html",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "452",
+          "path": "Dbs1/Prüfungsvorbereitung/Dbs1_Einfuehrung_Repetitionsfragen.pdf",
+          "label": "Dbs1_Einfuehrung_Repetitionsfragen.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "453",
+          "path": "Dbs1/Prüfungsvorbereitung/Prfg_Dbs1_Jan15_v2.pdf",
+          "label": "Prfg_Dbs1_Jan15_v2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "454",
+          "path": "Dbs1/Prüfungsvorbereitung/Prfg_Dbs1_Feb16_v3.pdf",
+          "label": "Prfg_Dbs1_Feb16_v3.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "455",
+          "path": "Dbs1/Prüfungsvorbereitung/Prfg_Dbs1_Feb17_v8.pdf",
+          "label": "Prfg_Dbs1_Feb17_v8.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "456",
+          "path": "Dbs1/Prüfungsvorbereitung/Prfg_Dbs1_Feb18_v7.pdf",
+          "label": "Prfg_Dbs1_Feb18_v7.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "457",
+          "path": "Dbs1/Prüfungsvorbereitung/Prfg_Dbs1_Jan19_ohne_Lsg_v5.pdf",
+          "label": "Prfg_Dbs1_Jan19_ohne_Lsg_v5.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "458",
+          "path": "Dbs1/Prüfungsvorbereitung/Prfg_Dbs1_W_Jan20_v2.pdf",
+          "label": "Prfg_Dbs1_W_Jan20_v2.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "459",
+          "path": "Dbs1/Prüfungsvorbereitung/Prfg_Dbs1_Feb21_ohne_Lösungen.pdf",
+          "label": "Prfg_Dbs1_Feb21_ohne_Lösungen.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "460",
+          "path": "Dbs1/Prüfungsvorbereitung/Prfg_Dbs1_Feb21.pdf",
+          "label": "Prfg_Dbs1_Feb21.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        }
+      ],
+      "refs": [
+        "245",
+        "451",
+        "447",
+        "459",
+        "460",
+        "315",
+        "358",
+        "400",
+        "432"
+      ]
+    },
+    {
+      "id": "DMI",
+      "name": "Diskrete Mathematik",
+      "date": "2027-02-04",
+      "start": "14:50",
+      "end": "17:20",
+      "room": "4.101 · Aula",
+      "source": "https://studien.ost.ch/allModules/24442_M_DMI.html",
+      "info": "Offizielle Formelsammlung mit Notizen und 20 eigene A4-Seiten. Keine Elektronik. Formelsammlung beim Lösen ergänzen.",
+      "diagnosis": "HS25 Aufgaben 1 und 4a. Prüfe die logische Aussage und schreibe einen vollständigen Induktionsbeweis. Vergleiche mit Serien 1–3. Ergebnis aus 22,5 Punkten.",
+      "excluded": "",
+      "topics": [
+        {
+          "id": "L",
+          "title": "Aussagenlogik und Quantoren",
+          "task": "Aussagen formalisieren, quantifizieren und negieren. Wahrheitstafel, DNF, KNF, KV-Diagramm und Äquivalenzen üben. Aussagen mit Variablen und Erfüllungsmengen bestimmen.",
+          "ref": "176"
+        },
+        {
+          "id": "P",
+          "title": "Beweise und Induktion",
+          "task": "Direkten und indirekten Beweis, Kontraposition, Rekursion und vollständige Induktion mit Summen und Produkten üben.",
+          "ref": "180"
+        },
+        {
+          "id": "R",
+          "title": "Mengen und Relationen",
+          "task": "Mengenoperationen, Potenzmenge, kartesisches Produkt, Funktionen und Relationseigenschaften prüfen. Abbildungen und Äquivalenzklassen vergleichen.",
+          "ref": "182"
+        },
+        {
+          "id": "Z",
+          "title": "Zahlentheorie",
+          "task": "Teilbarkeit, Primzahlen, ggT, Kongruenzen, Restklassen und Inverse an kleinen Übungsbeispielen wiederholen.",
+          "ref": "186"
+        },
+        {
+          "id": "K",
+          "title": "Euler-Funktion und RSA-Grundbegriffe",
+          "task": "Euler-Funktion, Zweck von öffentlichem und privatem Schlüssel und Rolle der modularen Arithmetik erklären. Eigene Kursunterlagen nutzen.",
+          "ref": "190"
+        },
+        {
+          "id": "G",
+          "title": "Lineare Gleichungssysteme",
+          "task": "Gauss und Gauss-Jordan für eindeutige, unlösbare und parametrisierte Systeme anwenden. Rang prüfen.",
+          "ref": "192"
+        },
+        {
+          "id": "M",
+          "title": "Matrizen und Determinanten",
+          "task": "Matrixoperationen, Invertierbarkeit, inverse Matrix und Determinante mit Parametern prüfen. Zeilenoperationen und Determinantenregeln prüfen.",
+          "ref": "196"
+        },
+        {
+          "id": "V",
+          "title": "Vektorräume und Geometrie",
+          "task": "Basis, lineare Unabhängigkeit, Skalar- und Kreuzprodukt, Winkel, Projektion, Geraden, Ebenen, Hesse-Form und Abstände üben.",
+          "ref": "198"
+        },
+        {
+          "id": "A",
+          "title": "Lineare Abbildungen",
+          "task": "Abbildungsmatrix aus Bildern bestimmen. Transformation, Verkettung, Kern und Bild prüfen.",
+          "ref": "202"
+        },
+        {
+          "id": "E",
+          "title": "Eigenwerte und Eigenvektoren",
+          "task": "Charakteristisches Polynom, Eigenwerte und normierte Eigenvektoren bestimmen. Ergebnis durch Einsetzen prüfen.",
+          "ref": "204"
+        }
+      ],
+      "papers": [
+        {
+          "ref": "242",
+          "name": "PruefungHS2025",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Bei gemischten Aufgaben nach ausgewiesenen Teilpunkten aufgeteilt. Eine Aufgabe kann mehrere Themen abdecken.",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "number": "3a",
+              "topic": "Z",
+              "points": 10
+            },
+            {
+              "number": "3b",
+              "topic": "K",
+              "points": 5
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "number": "6a",
+              "topic": "V",
+              "points": 7
+            },
+            {
+              "number": "6b",
+              "topic": "A",
+              "points": 8
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "8"
+            }
+          ]
+        },
+        {
+          "ref": "240",
+          "name": "PruefungHS2024",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Bei gemischten Aufgaben nach ausgewiesenen Teilpunkten aufgeteilt. Eine Aufgabe kann mehrere Themen abdecken.",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "number": "3a",
+              "topic": "R",
+              "points": 10
+            },
+            {
+              "number": "3b",
+              "topic": "Z",
+              "points": 5
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "number": "5a",
+              "topic": "G",
+              "points": 10
+            },
+            {
+              "number": "5b",
+              "topic": "V",
+              "points": 5
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "number": "8a",
+              "topic": "A",
+              "points": 7
+            },
+            {
+              "number": "8b",
+              "topic": "E",
+              "points": 8
+            }
+          ],
+          "solution": "241"
+        },
+        {
+          "ref": "238",
+          "name": "PruefungHS2023",
+          "minutes": 120,
+          "group": "Vergleichbar",
+          "note": "Bei gemischten Aufgaben nach ausgewiesenen Teilpunkten aufgeteilt. Eine Aufgabe kann mehrere Themen abdecken.",
+          "total": 120,
+          "tasks": [
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "number": "8a",
+              "topic": "M",
+              "points": 7
+            },
+            {
+              "number": "8b",
+              "topic": "E",
+              "points": 8
+            }
+          ],
+          "solution": "239"
+        },
+        {
+          "ref": "236",
+          "name": "2022-01 DMI-Modulprüfung HS2021",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "E",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "234",
+          "name": "2021-09-13 DMI-Modulprüfung FS2021",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "232",
+          "name": "2021-01-20 DMI-Modulprüfung HS2020",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "230",
+          "name": "2020-09-07 DMI-Modulprüfung FS2020",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "228",
+          "name": "2020-01-15 DMI-Modulprüfung HS2019",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "226",
+          "name": "2019-09-09 DMI-Modulprüfung FS2019",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "224",
+          "name": "2019-01-25 DMI-Modulprüfung FS2018",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "222",
+          "name": "2018-09-12 DMI-Modulprüfung FS2018",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "220",
+          "name": "2018-01-26 DMI-Modulprüfung HS2017",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "218",
+          "name": "2017-09-13 DMI-Modulprüfung FS2017",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "216",
+          "name": "2017-01-27 DMI-Modulprüfung HS2016",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "214",
+          "name": "2016-09-14 DMI-Modulprüfung FS2016",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "212",
+          "name": "2016-01-28 DMI-Modulprüfung HS2015",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "210",
+          "name": "2015-09-08 DMI-Modulprüfung-FS2015",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        },
+        {
+          "ref": "208",
+          "name": "2015-01-22 DMI-Modulprüfung-HS2014",
+          "minutes": 120,
+          "group": "Älteres Format",
+          "note": "Historische Hauptthemen, 9 Aufgaben mit je 15 Punkten.",
+          "total": 135,
+          "tasks": [
+            {
+              "topic": "L",
+              "points": 15,
+              "number": "1"
+            },
+            {
+              "topic": "P",
+              "points": 15,
+              "number": "2"
+            },
+            {
+              "topic": "R",
+              "points": 15,
+              "number": "3"
+            },
+            {
+              "topic": "Z",
+              "points": 15,
+              "number": "4"
+            },
+            {
+              "topic": "K",
+              "points": 15,
+              "number": "5"
+            },
+            {
+              "topic": "M",
+              "points": 15,
+              "number": "6"
+            },
+            {
+              "topic": "A",
+              "points": 15,
+              "number": "7"
+            },
+            {
+              "topic": "V",
+              "points": 15,
+              "number": "8"
+            },
+            {
+              "topic": "G",
+              "points": 15,
+              "number": "9"
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "id": "156",
+          "path": "DMI/Allgemeines/DMI_IntroHS2026.pdf",
+          "label": "DMI_IntroHS2026.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "158",
+          "path": "DMI/DMI-v3 Vorlesung HS26 (von Hans Fritz)/teil1.pdf",
+          "label": "teil1.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "159",
+          "path": "DMI/DMI-v3 Vorlesung HS26 (von Hans Fritz)/teil2.pdf",
+          "label": "teil2.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "160",
+          "path": "DMI/Theorie/Diskrete Mathematik2026-HS.pdf",
+          "label": "Diskrete Mathematik2026-HS.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "161",
+          "path": "DMI/Theorie/teil2.pdf",
+          "label": "teil2.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "162",
+          "path": "DMI/Theorie/DMI_Lineare_Algebra_Teil_2_digitalisiert_v1.pdf",
+          "label": "DMI_Lineare_Algebra_Teil_2_digitalisiert_v1.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "163",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/00_gramlich-2014-lineare-algebra.pdf",
+          "label": "00_gramlich-2014-lineare-algebra.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "164",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/01_gramlich-2014-lineare-gleichungssysteme-und-matrizen.pdf",
+          "label": "01_gramlich-2014-lineare-gleichungssysteme-und-matrizen.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "165",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/02_gramlich-2014-vektoren-in-der-ebene-und-im-raum.pdf",
+          "label": "02_gramlich-2014-vektoren-in-der-ebene-und-im-raum.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "166",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/03_gramlich-2014-geometrische-m___e-in-der-ebene-und-im-raum.pdf",
+          "label": "03_gramlich-2014-geometrische-m___e-in-der-ebene-und-im-raum.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "167",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/04_gramlich-2014-reelle-vektorräume-und-unterräume.pdf",
+          "label": "04_gramlich-2014-reelle-vektorräume-und-unterräume.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "168",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/05_gramlich-2014-lineare-abbildungen-von-Rn-nach-Rm.pdf",
+          "label": "05_gramlich-2014-lineare-abbildungen-von-Rn-nach-Rm.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "169",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/06_gramlich-2014-der-euklidische-vektorraum-Rn.pdf",
+          "label": "06_gramlich-2014-der-euklidische-vektorraum-Rn.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "170",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/07_gramlich-2014-determinanten.pdf",
+          "label": "07_gramlich-2014-determinanten.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "171",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/08_gramlich-2014-eigenwerte-und-eigenvektoren.pdf",
+          "label": "08_gramlich-2014-eigenwerte-und-eigenvektoren.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "172",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/09_gramlich-2014-musterlösungen-der-aufgaben.pdf",
+          "label": "09_gramlich-2014-musterlösungen-der-aufgaben.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "173",
+          "path": "DMI/Theorie/Buch Gramlich als pdf/10_gramlich-2014-sachwortverzeichnis.pdf",
+          "label": "10_gramlich-2014-sachwortverzeichnis.pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "174",
+          "path": "DMI/Theorie/DMI-LineareAlgebra2026Ergänzungen .pdf",
+          "label": "DMI-LineareAlgebra2026Ergänzungen .pdf",
+          "role": "Unterlagen",
+          "root": "Moodle"
+        },
+        {
+          "id": "176",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie01.pdf",
+          "label": "DMI_Uebungsserie01.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "177",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie01Musterloesung.pdf",
+          "label": "DMI_Uebungsserie01Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "178",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie02.pdf",
+          "label": "DMI_Uebungsserie02.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "179",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie02Musterloesung.pdf",
+          "label": "DMI_Uebungsserie02Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "180",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie03.pdf",
+          "label": "DMI_Uebungsserie03.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "181",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie03Musterloesung.pdf",
+          "label": "DMI_Uebungsserie03Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "182",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie04.pdf",
+          "label": "DMI_Uebungsserie04.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "183",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie04Musterloesung.pdf",
+          "label": "DMI_Uebungsserie04Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "184",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie05.pdf",
+          "label": "DMI_Uebungsserie05.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "185",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie05Musterloesung.pdf",
+          "label": "DMI_Uebungsserie05Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "186",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie06.pdf",
+          "label": "DMI_Uebungsserie06.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "188",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie06Musterloesung.pdf",
+          "label": "DMI_Uebungsserie06Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "190",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie07.pdf",
+          "label": "DMI_Uebungsserie07.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "191",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie07Musterloesung.pdf",
+          "label": "DMI_Uebungsserie07Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "192",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie08.pdf",
+          "label": "DMI_Uebungsserie08.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "193",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie08Musterloesung.pdf",
+          "label": "DMI_Uebungsserie08Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "194",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie09.pdf",
+          "label": "DMI_Uebungsserie09.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "195",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie09Musterloesung.pdf",
+          "label": "DMI_Uebungsserie09Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "196",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie10.pdf",
+          "label": "DMI_Uebungsserie10.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "197",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie10Musterloesung.pdf",
+          "label": "DMI_Uebungsserie10Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "198",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie11.pdf",
+          "label": "DMI_Uebungsserie11.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "199",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie11Musterloesung.pdf",
+          "label": "DMI_Uebungsserie11Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "200",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie12.pdf",
+          "label": "DMI_Uebungsserie12.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "201",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie12Musterloesung.pdf",
+          "label": "DMI_Uebungsserie12Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "202",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie13.pdf",
+          "label": "DMI_Uebungsserie13.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "203",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie13Musterloesung.pdf",
+          "label": "DMI_Uebungsserie13Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "204",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie14.pdf",
+          "label": "DMI_Uebungsserie14.pdf",
+          "role": "Übungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "205",
+          "path": "DMI/Übungen/Übungsserien/DMI_Uebungsserie14Musterloesung.pdf",
+          "label": "DMI_Uebungsserie14Musterloesung.pdf",
+          "role": "Lösungen",
+          "root": "Moodle"
+        },
+        {
+          "id": "206",
+          "path": "DMI/Prüfungsvorbereitung/Erlaubte Prüfungsunterlagen (Stand 03.09.2026).html",
+          "label": "Erlaubte Prüfungsunterlagen (Stand 03.09.2026).html",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "207",
+          "path": "DMI/Prüfungsvorbereitung/DMIFormelsammlung2026.pdf",
+          "label": "DMIFormelsammlung2026.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "208",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2015-01-22 DMI-Modulprüfung-HS2014.pdf",
+          "label": "2015-01-22 DMI-Modulprüfung-HS2014.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "209",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2015-01-22 DMI-Modulprüfung-HS2014mL.pdf",
+          "label": "2015-01-22 DMI-Modulprüfung-HS2014mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "210",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2015-09-08 DMI-Modulprüfung-FS2015.pdf",
+          "label": "2015-09-08 DMI-Modulprüfung-FS2015.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "211",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2015-09-08 DMI-Modulprüfung-FS2015mL.pdf",
+          "label": "2015-09-08 DMI-Modulprüfung-FS2015mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "212",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2016-01-28 DMI-Modulprüfung HS2015.pdf",
+          "label": "2016-01-28 DMI-Modulprüfung HS2015.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "213",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2016-01-28 DMI-Modulprüfung HS2015mL.pdf",
+          "label": "2016-01-28 DMI-Modulprüfung HS2015mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "214",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2016-09-14 DMI-Modulprüfung FS2016.pdf",
+          "label": "2016-09-14 DMI-Modulprüfung FS2016.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "215",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2016-09-14 DMI-Modulprüfung FS2016mL.pdf",
+          "label": "2016-09-14 DMI-Modulprüfung FS2016mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "216",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2017-01-27 DMI-Modulprüfung HS2016.pdf",
+          "label": "2017-01-27 DMI-Modulprüfung HS2016.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "217",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2017-01-27 DMI-Modulprüfung HS2016mL.pdf",
+          "label": "2017-01-27 DMI-Modulprüfung HS2016mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "218",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2017-09-13 DMI-Modulprüfung FS2017.pdf",
+          "label": "2017-09-13 DMI-Modulprüfung FS2017.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "219",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2017-09-13 DMI-Modulprüfung FS2017mL.pdf",
+          "label": "2017-09-13 DMI-Modulprüfung FS2017mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "220",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2018-01-26 DMI-Modulprüfung HS2017.pdf",
+          "label": "2018-01-26 DMI-Modulprüfung HS2017.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "221",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2018-01-26 DMI-Modulprüfung HS2017mL.pdf",
+          "label": "2018-01-26 DMI-Modulprüfung HS2017mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "222",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2018-09-12 DMI-Modulprüfung FS2018.pdf",
+          "label": "2018-09-12 DMI-Modulprüfung FS2018.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "223",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2018-09-12 DMI-Modulprüfung FS2018mL.pdf",
+          "label": "2018-09-12 DMI-Modulprüfung FS2018mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "224",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2019-01-25 DMI-Modulprüfung FS2018.pdf",
+          "label": "2019-01-25 DMI-Modulprüfung FS2018.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "225",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2019-01-25 DMI-Modulprüfung FS2018mL.pdf",
+          "label": "2019-01-25 DMI-Modulprüfung FS2018mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "226",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2019-09-09 DMI-Modulprüfung FS2019.pdf",
+          "label": "2019-09-09 DMI-Modulprüfung FS2019.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "227",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2019-09-09 DMI-Modulprüfung FS2019mL.pdf",
+          "label": "2019-09-09 DMI-Modulprüfung FS2019mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "228",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2020-01-15 DMI-Modulprüfung HS2019.pdf",
+          "label": "2020-01-15 DMI-Modulprüfung HS2019.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "229",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2020-01-15 DMI-Modulprüfung HS2019mL.pdf",
+          "label": "2020-01-15 DMI-Modulprüfung HS2019mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "230",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2020-09-07 DMI-Modulprüfung FS2020.pdf",
+          "label": "2020-09-07 DMI-Modulprüfung FS2020.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "231",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2020-09-07 DMI-Modulprüfung FS2020mL.pdf",
+          "label": "2020-09-07 DMI-Modulprüfung FS2020mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "232",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2021-01-20 DMI-Modulprüfung HS2020.pdf",
+          "label": "2021-01-20 DMI-Modulprüfung HS2020.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "233",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2021-01-20 DMI-Modulprüfung HS2020mL.pdf",
+          "label": "2021-01-20 DMI-Modulprüfung HS2020mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "234",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2021-09-13 DMI-Modulprüfung FS2021.pdf",
+          "label": "2021-09-13 DMI-Modulprüfung FS2021.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "235",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2021-09-13 DMI-Modulprüfung FS2021mL.pdf",
+          "label": "2021-09-13 DMI-Modulprüfung FS2021mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "236",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2022-01 DMI-Modulprüfung HS2021.pdf",
+          "label": "2022-01 DMI-Modulprüfung HS2021.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "237",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/2022-01 DMI-Modulprüfung HS2021mL.pdf",
+          "label": "2022-01 DMI-Modulprüfung HS2021mL.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "238",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/PruefungHS2023.pdf",
+          "label": "PruefungHS2023.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "239",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/PruefungHS2023Musterloesung.pdf",
+          "label": "PruefungHS2023Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "240",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/PruefungHS2024.pdf",
+          "label": "PruefungHS2024.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "241",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/PruefungHS2024Musterloesung.pdf",
+          "label": "PruefungHS2024Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "242",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/PruefungHS2025.pdf",
+          "label": "PruefungHS2025.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        },
+        {
+          "id": "243",
+          "path": "DMI/Prüfungsvorbereitung/Prüfungen aus Vorjahren/PruefungHS2025Musterloesung.pdf",
+          "label": "PruefungHS2025Musterloesung.pdf",
+          "role": "Prüfung",
+          "root": "Moodle"
+        }
+      ],
+      "refs": [
+        "206",
+        "207",
+        "242",
+        "240",
+        "241",
+        "160",
+        "162"
+      ]
+    }
+  ]
+}

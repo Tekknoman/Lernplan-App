@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import defaultPlan from './default-plan.json'
 import { capacity,dateText,last,minutes,phase,plus,studyDays,today,total,weekday } from './model'
 import type { Library,Module,Phase,Semester,Unit } from './model'
 import { newPhase,suggest } from './planner'
@@ -180,19 +181,19 @@ function App({initial}:{initial:Library}){
 }
 const root=createRoot(document.getElementById('root')!)
 openStore().then(async stored=>{
-  let lib=stored
-  if(!lib && import.meta.env.DEV){
+  let seed:Semester=defaultPlan as Semester
+  if(import.meta.env.DEV){
     const local=import.meta.glob<Semester>('./semester.json',{import:'default'})
-    const seed=await local['./semester.json']?.()
-    if(seed){
-      lib={version:1,active:seed.id,phases:[newPhase(phase(seed))]}
-      await save('library',lib)
-    }
+    seed=await local['./semester.json']?.() ?? seed
   }
-  if(!lib){
-    const semester:Semester={version:1,id:'HS26',name:'HS 2026/27',start:'2026-12-31',modules:[]}
-    lib={version:1,active:semester.id,phases:[phase(semester)]}
+  const saved=stored?.phases.find(p=>p.semester.id===seed.id)
+  let lib=stored
+  if(!stored || (saved && !saved.semester.modules.length)){
+    const initial=newPhase(phase(seed))
+    lib=stored
+      ? {...stored,phases:stored.phases.map(p=>p===saved?initial:p)}
+      : {version:1,active:seed.id,phases:[initial]}
     await save('library',lib)
   }
-  root.render(<App initial={lib}/>)
+  root.render(<App initial={lib!}/>)
 }).catch(()=>root.render(<p>Browser-Speicher konnte nicht geöffnet werden. IndexedDB für diese Adresse aktivieren.</p>))
