@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+src/semester.json
+*.local
+*.zip
+*.pdf
+materialien/
+*‑Sicherung.json
+*-Sicherung.json

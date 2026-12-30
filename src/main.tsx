@@ -1,0 +1,202 @@
+import { useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { capacity,dateText,last,minutes,phase,plus,studyDays,today,total,weekday } from './model'
+import type { Library,Module,Phase,Semester,Unit } from './model'
+import { newPhase,suggest } from './planner'
+import { openStore,save } from './storage'
+import { Link,ModulePage } from './Modules'
+import { Data } from './Data'
+import './style.css'
+
+const color=(id:string)=>({OOP1:'#6751c3',CN1:'#057b76',An1I:'#b84932',EnglScience:'#98680a',Dbs1:'#2867ba',DMI:'#ae437d'}[id]||'#336456')
+const clamp=(d:string,s:Semester)=>d<s.start?s.start:d>last(s)?last(s):d
+const weekStart=(d:string)=>plus(d,-((weekday(d)+6)%7))
+const doneTime=(items:Unit[])=>items.filter(u=>u.done).reduce((sum,u)=>sum+(u.actual??u.minutes),0)
+
+function Task({u,m,edit}:{u:Unit,m:Module,edit:(patch:Partial<Unit>)=>void}){
+  const [expanded,setExpanded]=useState(false)
+  const solution=m.papers.find(a=>a.ref===u.ref)?.solution
+  const exercise=m.topics.find(t=>t.id===u.topic)?.exercise
+  return <article className={'task'+(u.done?' done':'')} style={{borderLeftColor:color(m.id)}}>
+    <input type="checkbox" aria-label={u.title+' erledigt'} checked={!!u.done} onChange={e=>edit({done:e.target.checked})}/>
+    <div>
+      <div className="row"><b className="code" style={{color:color(m.id)}}>{m.id}</b><small>{minutes(u.minutes)}{u.fixed?' · Fixiert':''}</small></div>
+      <h3>{u.title}</h3>
+      <p>{u.task}</p>
+      <div className="row between"><Link m={m} id={u.ref}/>{solution&&<Link m={m} id={solution}/>}
+        {exercise&&<Link m={m} id={exercise}/>}<button className="quiet" onClick={()=>setExpanded(!expanded)}>{expanded?'Schliessen':'Ergebnis & Notiz'}</button></div>
+      {expanded&&<div className="entry">
+        <div className="row"><label>Minuten <input type="number" min="0" max="720" value={u.actual??''} placeholder={String(u.minutes)} onChange={e=>edit({actual:e.target.value===''?undefined:Math.max(0,Math.min(720,+e.target.value))})}/></label>
+        <label>Ergebnis % <input type="number" min="0" max="100" value={u.score??''} onChange={e=>edit({score:e.target.value===''?undefined:Math.max(0,Math.min(100,+e.target.value))})}/></label>
+        <label><input type="checkbox" checked={!!u.fixed} onChange={e=>edit({fixed:e.target.checked})}/> Fixieren</label></div>
+        <textarea placeholder="Fehler, offene Fragen, nächster Schritt" value={u.notes||''} onChange={e=>edit({notes:e.target.value})}/>
+      </div>}
+    </div>
+  </article>
+}
+function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Partial<Phase>)=>void,showModule:(m:string)=>void,day:string,select:(d:string)=>void}){
+  const s=p.semester
+
+  const [proposal,setProposal]=useState<ReturnType<typeof suggest>|null>(null)
+  const [settings,setSettings]=useState(false)
+  const week=weekStart(day)
+  const days=Array.from({length:7},(_,i)=>plus(week,i))
+  const all=studyDays(p)
+  const daily=(d:string)=>p.units.filter(u=>u.day===d)
+  const tasks=daily(day)
+  const planStart=day<today()?day:clamp(today(),s)
+  const overdue=p.units.filter(u=>!u.done&&!u.fixed&&u.day<day&&s.modules.find(m=>m.id===u.module)!.date>day)
+  const catchup=overdue.filter(u=>u.day<plus(week,5)&&s.modules.find(m=>m.id===u.module)!.date>plus(week,5)).sort((a,b)=>s.modules.find(m=>m.id===a.module)!.date.localeCompare(s.modules.find(m=>m.id===b.module)!.date))
+  const edit=(id:string,patch:Partial<Unit>)=>{setProposal(null);change({units:p.units.map(u=>u.id===id?{...u,...patch}:u)})}
+  const relevant=s.modules.filter(m=>m.date>=day).sort((a,b)=>a.date.localeCompare(b.date))
+  const planned=total(tasks)
+  const dayCapacity=capacity(p,day)
+  const actual=doneTime(tasks)
+  const exams=s.modules.filter(m=>m.date===day)
+  const dayName=new Date(day+'T12:00:00').toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'})
+  const displayWeek=days.filter(d=>all.includes(d))
+  const changed=proposal?.units.filter(u=>p.units.find(v=>v.id===u.id)?.day!==u.day)||[]
+  const blocked=proposal?.missing||[]
+  const unavailable=proposal?.units.filter(u=>u.day>=day&&!u.done&&weekday(u.day)!==6&&total(proposal.units.filter(v=>v.day===u.day))>capacity(p,u.day))||[]
+  return <>
+    <div className="heading">
+      <div><small>{s.name} · {day.slice(0,4)}</small><h1>{dayName}</h1></div>
+      <div className="row"><button onClick={()=>setSettings(!settings)}>Lernzeit</button>
+      <button className="primary" onClick={()=>setProposal(suggest(p,planStart))}>Neu planen</button></div>
+    </div>
+    {settings&&<section className="row">
+      <label>Mo–Fr <select value={p.hours} onChange={e=>{change({hours:+e.target.value});setProposal(null)}}>{[4,5,6,7,8,9,10].map(h=><option key={h} value={h}>{h} h</option>)}</select></label>
+      <label>Am {dateText(day)} <select value={p.days[day]??''} disabled={[0,6].includes(weekday(day))} onChange={e=>{
+        const days={...p.days}
+        if(e.target.value==='')delete days[day]
+        else days[day]=+e.target.value
+        change({days})
+        setProposal(null)
+      }}><option value="">Standard</option>{Array.from({length:11},(_,h)=><option key={h} value={h}>{h} h</option>)}</select></label>
+      <small>Änderungen mit «Neu planen» verteilen. Samstags nur nachholen, sonntags frei.</small>
+    </section>}
+    {proposal&&<section className="notice">
+      <h2>Vorschlag ab {dateText(planStart)}</h2>
+      <p>{changed.length} neue oder verschobene Einheiten · {minutes(total(proposal.units.filter(u=>u.day>=planStart)))} ab diesem Tag.</p>
+      {blocked.length>0&&<p>Es fehlen mindestens {minutes(total(blocked))} für {blocked.map(u=>u.module+' '+u.title).join(', ')}. Lernzeit erhöhen oder früher beginnen.</p>}
+      <details><summary>Tagesvergleich</summary>
+        {all.filter(d=>d>=planStart&&weekday(d)>0&&weekday(d)<6).map(d=><div className="row between file" key={d}><b>{dateText(d)}</b><span>{minutes(total(daily(d)))} → {minutes(total(proposal.units.filter(u=>u.day===d)))}</span></div>)}
+        {changed.map(u=><p key={u.id}>{dateText(u.day)} · {u.module} · {u.title}</p>)}
+      </details>
+      {unavailable.length>0&&<p>Fixierte Einheiten überschreiten die verfügbare Lernzeit am {dateText(unavailable[0].day)}. Fixierung oder Lernzeit anpassen.</p>}
+      <div className="row"><button onClick={()=>setProposal(null)}>Verwerfen</button><button disabled={!!blocked.length||!!unavailable.length} className="primary" onClick={()=>{change({units:proposal.units});setProposal(null)}}>Übernehmen</button></div>
+    </section>}
+    <section className="calendar">
+      <div className="row between">
+        <button aria-label="Vorige Woche" disabled={week<=s.start} onClick={()=>select(clamp(plus(day,-7),s))}>←</button>
+        <b>{dateText(displayWeek[0])} – {dateText(displayWeek.at(-1)!)}</b>
+        <button onClick={()=>select(clamp(today(),s))}>Heute</button>
+        <button aria-label="Nächste Woche" disabled={plus(week,7)>last(s)} onClick={()=>select(clamp(plus(day,7),s))}>→</button>
+      </div>
+      <div className="days">{days.map(d=>{
+        const exam=s.modules.find(m=>m.date===d)
+        const list=daily(d)
+        return <button key={d} className={d===day?'chosen':''} disabled={!all.includes(d)} onClick={()=>select(d)}>
+          <small>{dateText(d).split(',')[0]}</small><strong>{+d.slice(-2)}</strong>
+          <span>{exam?.id||(!list.length?weekday(d)===6?'Puffer':'Frei':minutes(total(list)))}</span>
+          {list.length>0&&<progress value={total(list.filter(u=>u.done))} max={total(list)}/>}
+        </button>
+      })}</div>
+    </section>
+    <div className="layout">
+      <div>
+        {exams.map(m=><div className="exam" key={m.id}><b>{m.id} · Prüfung</b><p>{m.start}–{m.end} · RJ {m.room}</p></div>)}
+        <div className="row between daily"><h2>Dein Tag</h2><small>{tasks.filter(u=>u.done).length}/{tasks.length} erledigt</small></div>
+        {tasks.length>0&&<div className="summary">
+          <div className="row between"><b>{minutes(actual)} gelernt</b><span>{minutes(planned)} geplant</span></div>
+          <progress value={total(tasks.filter(u=>u.done))} max={planned}/>
+          {weekday(day)!==6&&<small>{dayCapacity>=planned?minutes(dayCapacity-planned)+' Puffer':minutes(planned-dayCapacity)+' über Budget · Neu planen'}</small>}
+        </div>}
+        {weekday(day)===6||weekday(day)===5?catchup.length>0&&<section className="notice">
+          <h3>Samstag · Nachholen</h3>
+          {catchup.map(u=><div className="row between file" key={u.id}><span>{u.module} · {u.title} · {minutes(u.minutes)}</span>
+          <button onClick={()=>edit(u.id,{day:plus(week,5),fixed:true})}>Auf Samstag</button></div>)}
+        </section>:day<=today()&&weekday(day)>0&&overdue.length>0&&<p className="notice">{overdue.length} offene Einheiten aus früheren Tagen. Mit «Neu planen» verteilen.</p>}
+        {tasks.map(u=><Task key={u.id} u={u} m={s.modules.find(m=>m.id===u.module)!} edit={patch=>edit(u.id,patch)}/>)}
+        {!tasks.length&&<section>{weekday(day)===6?'Samstag bleibt frei. Bei Rückstand kannst du hier Aufgaben nachholen.':exams.length?'Heute steht nur die Prüfung an.':'Heute ist frei.'}</section>}
+      </div>
+      <aside>
+        <section><h2>Diese Woche</h2>
+          <div className="row between"><b>{minutes(doneTime(p.units.filter(u=>days.includes(u.day))))}</b><small>von {minutes(total(p.units.filter(u=>days.includes(u.day))))}</small></div>
+          <p className="muted">{minutes(days.reduce((sum,d)=>sum+capacity(p,d),0))} verfügbar</p>
+          {s.modules.map(m=>{
+            const planned=total(p.units.filter(u=>u.module===m.id&&days.includes(u.day)))
+            return planned>0&&<div className="row between file" key={m.id}><b style={{color:color(m.id)}}>{m.id}</b>{minutes(planned)}</div>
+          })}
+        </section>
+        <section><h2>Prüfungen</h2>
+          {relevant.map(m=><div className="examline" key={m.id}>
+            <button className="quiet" onClick={()=>showModule(m.id)}><b style={{color:color(m.id)}}>{m.id}</b></button>
+            <button className="quiet" onClick={()=>select(m.date)}>{dateText(m.date)} · {m.start}–{m.end}</button>
+            <small>RJ {m.room}</small>
+          </div>)}
+        </section>
+        {s.modules.some(m=>!p.confirmed[m.id])&&<section><h2>Zulassung prüfen</h2>
+          {s.modules.filter(m=>!p.confirmed[m.id]).map(m=><button key={m.id} className="link" onClick={()=>showModule(m.id)}>{m.id}{m.id==='CN1'?' · RIPE und Testate':''} ↗</button>)}
+        </section>}
+      </aside>
+    </div>
+  </>
+}
+
+function App({initial}:{initial:Library}){
+  const [lib,setLib]=useState(initial)
+  const [screen,setScreen]=useState('Lernplan')
+  const [selected,select]=useState(clamp(today(),initial.phases.find(x=>x.semester.id===initial.active)!.semester))
+  const [error,setError]=useState('')
+  const p=lib.phases.find(x=>x.semester.id===lib.active)!
+  const m=p.semester.modules.find(x=>x.id===screen)
+  const update=(next:Library)=>{
+    setLib(next)
+    save('library',next).catch(()=>setError('Speichern fehlgeschlagen. Bitte unter Daten exportieren.'))
+  }
+  const change=(patch:Partial<Phase>)=>update({...lib,phases:lib.phases.map(x=>x===p?{...p,...patch}:x)})
+  function show(next:Library){
+    update(next)
+    select(clamp(today(),next.phases.find(x=>x.semester.id===next.active)!.semester))
+    setScreen('Lernplan')
+  }
+  return <>
+    <header><div className="wrap row between">
+      <div className="brand"><span>✓</span> Lernplan</div>
+      <select aria-label="Prüfungsphase" value={lib.active} onChange={e=>show({...lib,active:e.target.value})}>{lib.phases.map(x=><option key={x.semester.id} value={x.semester.id}>{x.semester.name}</option>)}</select>
+      <button className={screen==='Daten'?'active':''} onClick={()=>setScreen('Daten')}>Daten</button>
+    </div></header>
+    <main className="wrap">
+      <nav>{['Lernplan',...p.semester.modules.map(m=>m.id)].map(id=><button key={id} className={id===screen?'active':''} onClick={()=>setScreen(id)}>{id}</button>)}</nav>
+      {error&&<p className="notice">{error}</p>}
+      {screen==='Daten'?<Data lib={lib} apply={show}/>:m?<ModulePage key={m.id} m={m} p={p} change={change}/>:<Dashboard key={lib.active} p={p} change={change} showModule={setScreen} day={selected} select={select}/>}
+    </main>
+  </>
+}
+const root=createRoot(document.getElementById('root')!)
+openStore().then(async stored=>{
+  let lib=stored
+  if(!lib && import.meta.env.DEV){
+    const local=import.meta.glob<Semester>('./semester.json',{import:'default'})
+    const seed=await local['./semester.json']?.()
+    if(seed){
+      lib={version:1,active:seed.id,phases:[newPhase(phase(seed))]}
+      await save('library',lib)
+    }
+  }
+  if(lib){
+    root.render(<App initial={lib}/>)
+    return
+  }
+  root.render(<main className="wrap">
+    <h1>Lernplan</h1>
+    <p>Importiere eine Prüfungsphase oder eine Sicherung. Deine Daten bleiben in diesem Browser.</p>
+    <Data lib={{version:1,active:'',phases:[]}} apply={async next=>{
+      try{
+        await save('library',next)
+        root.render(<App initial={next}/>)
+      }catch{alert('Die Daten konnten nicht gespeichert werden.')}
+    }}/>
+  </main>)
+}).catch(()=>root.render(<p>Browser-Speicher konnte nicht geöffnet werden. IndexedDB für diese Adresse aktivieren.</p>))

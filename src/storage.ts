@@ -1,0 +1,64 @@
+import type { Library, Resource } from './model'
+let db:IDBDatabase
+export async function openStore(){
+  db=await new Promise<IDBDatabase>((resolve,reject)=>{
+    const request=indexedDB.open('lernplan',1)
+    request.onupgradeneeded=()=>request.result.createObjectStore('data')
+    request.onsuccess=()=>resolve(request.result)
+    request.onerror=()=>reject(request.error)
+  })
+  return get<Library>('library')
+}
+function get<T>(key:string){
+  return new Promise<T|undefined>((resolve,reject)=>{
+    const r=db.transaction('data').objectStore('data').get(key)
+    r.onsuccess=()=>resolve(r.result)
+    r.onerror=()=>reject(r.error)
+  })
+}
+export function save(key:string,data:unknown){
+  return new Promise<void>((resolve,reject)=>{
+    const tx=db.transaction('data','readwrite')
+    tx.objectStore('data').put(data,key)
+    tx.oncomplete=()=>resolve()
+    tx.onabort=()=>reject(tx.error)
+  })
+}
+export async function assign(root:string){
+  const picker=(window as Window & {showDirectoryPicker?:()=>Promise<FileSystemDirectoryHandle>}).showDirectoryPicker
+  if(!picker)throw Error('Ordnerfreigabe in Chrome oder Edge öffnen.')
+  const folder=await picker.call(window)
+  await save('folder:'+root,folder)
+  return folder.name
+}
+export async function openResource(r:Resource){
+  const tab=window.open('about:blank','_blank')
+  if(!tab)throw Error('Bitte Pop-ups für die lokale App erlauben.')
+  tab.opener=null
+  try{
+    let folder=await get<FileSystemDirectoryHandle>('folder:'+r.root)
+    if(!folder&&r.root==='Moodle'&&import.meta.env.DEV){
+      tab.location.href='/material?path='+encodeURIComponent(r.path)
+      return
+    }
+    if(!folder)throw Error('Unter Daten den Ordner '+r.root+' zuordnen.')
+    const handle=folder as FileSystemDirectoryHandle & {requestPermission:()=>Promise<string>}
+    if(await handle.requestPermission()!=='granted')throw Error('Lesefreigabe fehlt.')
+    const parts=r.path.split('/')
+    const name=parts.pop()!
+    for(const dir of parts)folder=await folder.getDirectoryHandle(dir)
+    const file=await (await folder.getFileHandle(name)).getFile()
+    const html=/\.html?$/i.test(name)
+    const url=URL.createObjectURL(html?new Blob([file],{type:'text/plain'}):file)
+    tab.location.href=url
+    setTimeout(()=>URL.revokeObjectURL(url),60000)
+  }catch(error){tab.close();throw error}
+}
+export function download(name:string,data:unknown){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  const link=document.createElement('a')
+  link.download=name
+  link.href=url
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1000)
+}

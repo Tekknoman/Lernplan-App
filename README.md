@@ -1,0 +1,29 @@
+# Lernplan
+
+Im Ordner lernplan-app mit **npm run dev** starten. Bei einer frischen Installation zuerst **npm ci** ausführen. Die App ist unter http://127.0.0.1:5173 erreichbar. Für lokale Moodle-Links den Ordner materialien neben lernplan-app belassen. Für eigene Notizen unter Daten einen Ordner in Chrome oder Edge zuordnen. Die Ordnerfreigabe ist geräteabhängig.
+
+Die App speichert Änderungen in IndexedDB für diese Browseradresse. Unter Daten lässt sich eine vollständige Sicherung exportieren und in einem anderen Profil wiederherstellen. Der Import zeigt vor dem Ersetzen eine Vorschau. Der Export enthält relative Pfade. Dateien beim Gerätewechsel separat kopieren oder neu zuordnen.
+
+## Tagesplan
+
+Im Kalender einen Tag auswählen, Einheiten abhaken und unter Ergebnis & Notiz die effektive Zeit, das Ergebnis in Prozent und Fehler eintragen. Unter Themen kannst du den Lernbedarf markieren. Neu planen erstellt ab dem ausgewählten Tag einen Vorschlag. Fixierte und erledigte Einheiten bleiben erhalten. Eine fehlende Mindestabdeckung wird vor der Übernahme angezeigt. Samstags können offene Einheiten einzeln übernommen werden.
+
+Prüfungszeiten sind persönliche Zeitfenster. Die App rundet Simulationsblöcke auf Viertelstunden auf. Die HS26-Planung beginnt mit 7 Stunden verfügbarer Lernzeit an Werktagen, davon etwa 85 % verplant. Individuelle Ausnahmen sind unter Lernzeit einstellbar. Planung und Zeitbudget gelten für die gewählte Phase.
+
+## JSON
+
+Unter Daten eine Phase oder ein Modul als Vorlage exportieren. Eine lokale Phase kann für den Entwicklungsserver in src/semester.json abgelegt werden. Diese Datei ist privat und wird von Git ignoriert. Die drei Importformen sind
+
+- Phase mit version 1, id, name, start und modules
+- Einzelmodul mit version 1 und module
+- Sicherung mit version 1, active und phases
+
+Datumswerte verwenden YYYY-MM-DD, Zeiten HH:MM. IDs bestehen aus Buchstaben, Zahlen, Unterstrich und Bindestrich. Eine Phase umfasst höchstens 365 Tage. Modul- und Themen-IDs bei Aktualisierungen beibehalten. Für eine zusätzliche Phase eine neue ID verwenden. Die Felder refs, ref, exercise und solution verweisen auf Ressourcen-IDs des jeweiligen Moduls. Bei fehlender Quelle ref als leere Zeichenkette setzen. Ressourcenpfade sind relativ zum Ordner root, z. B. Moodle oder Notizen. Für neue Module ohne Prüfungsdaten papers als leeres Array anlegen.
+
+In papers bezeichnet group das Prüfungsformat. Die Planung nutzt Vergleichbar, ansonsten die erste verfügbare Gruppe. Bei einer Aufgabe steht topic für die Themen-ID oder - für sonstige Aufgaben. Die Summe der Aufgaben darf unter total liegen. Die App berechnet den durchschnittlichen Anteil aus den ausgewiesenen Punkten geteilt durch die Gesamtpunkte je Prüfung.
+
+Der Vite-Entwicklungsserver stellt die Moodle-Dateien bereit. **npm run build** prüft TypeScript und baut die Oberfläche. Für die lokale Nutzung mit den Materialien den Entwicklungsserver verwenden.
+
+## GitHub Pages
+
+Unter Settings → Pages → Source einmalig GitHub Actions auswählen. Jeder Push auf prod und jeder manuelle Start des Workflows baut und veröffentlicht dist. Die öffentliche App startet bei der ersten Nutzung mit dem JSON-Import. Eine Phase oder Sicherung aus der lokalen App importieren und unter Daten den Moodle-Ordner materialien auswählen. Die lokale und die veröffentlichte App haben getrennte Browserspeicher.

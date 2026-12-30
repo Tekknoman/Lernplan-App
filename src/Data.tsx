@@ -1,0 +1,75 @@
+import {useState} from 'react'
+import {phase,validateLibrary,validateSemester} from './model'
+import type {Library,Module,Semester} from './model'
+import {suggest} from './planner'
+import {assign,download} from './storage'
+
+export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
+  const [preview,setPreview]=useState<{lib:Library,description:string}|null>(null)
+  const [status,setStatus]=useState('')
+  const current=lib.phases.find(p=>p.semester.id===lib.active)
+  const roots=new Set(['Moodle',...(current?.semester.modules.flatMap(m=>m.resources.map(r=>r.root))||[])])
+  function prepare(input: Library|Semester|{version:1,module:Module}){
+    if('phases' in input){
+      validateLibrary(input)
+      setPreview({lib:input,description:'Sicherung mit '+input.phases.length+' Phasen und '+input.phases.flatMap(p=>p.units).filter(u=>u.done).length+' erledigten Einheiten. Ersetzt alle lokalen Daten.'})
+      return
+    }
+    if('module' in input&&!current)throw Error('Bitte zuerst eine vollständige Prüfungsphase importieren.')
+    const s='module' in input?{...current!.semester,version:input.version,modules:[...current!.semester.modules.filter(m=>m.id!==input.module.id),input.module]}:input
+    validateSemester(s)
+    const old=lib.phases.find(p=>p.semester.id===s.id)
+    const existing=old?.semester.modules.map(m=>m.id)||[]
+    const removed=existing.filter(id=>!s.modules.some(m=>m.id===id))
+    if(removed.length)throw Error('Die Phase enthält weitere Module. Für eine neue Phase eine eigene ID wählen.')
+    const units=old?.units||[]
+    for(const u of units){
+      const m=s.modules.find(m=>m.id===u.module)!
+      if(u.day>=m.date||u.day<s.start||u.topic&&!m.topics.some(t=>t.id===u.topic))throw Error('Konflikt mit '+u.title+'. Datum oder Themen-ID prüfen.')
+    }
+    const base=old?{...old,semester:s}:phase(s)
+    const plan=suggest(base)
+    if(plan.missing.length)throw Error('Für den Mindestplan fehlen '+plan.missing.reduce((sum,u)=>sum+u.minutes,0)+' Minuten. Startdatum oder Lernzeit anpassen.')
+    const updated={...base,units:plan.units}
+    const next={...lib,active:s.id,phases:[...lib.phases.filter(p=>p.semester.id!==s.id),updated]}
+    validateLibrary(next)
+    const names=s.modules.map(m=>m.id+(existing.includes(m.id)?' (vorhanden)':' (neu)')).join(', ')
+    setPreview({lib:next,description:s.name+' · '+names+(old?' · Fortschritt bleibt zugeordnet. Offene Einheiten werden neu geplant.':' · Neuer Lernplan')})
+  }
+  const backup=()=>download('Lernplan-Sicherung.json',lib)
+  return <>
+    <h1>Daten und Ordner</h1>
+    <section>
+      <h2>Auf ein anderes Gerät wechseln</h2>
+      <p>Die Sicherung enthält alle Phasen, Lernzeiten, Häkchen, Notizen und Dateipfade. Die Dateien selbst bleiben in deinen Ordnern.</p>
+      <div className="row">{current&&<button className="primary" onClick={backup}>Sicherung exportieren</button>}
+      <label className="button">JSON importieren<input type="file" accept=".json" hidden onChange={async e=>{
+        const file=e.target.files?.[0]
+        e.target.value=''
+        if(!file)return
+        setPreview(null)
+        setStatus('')
+        try{prepare(JSON.parse(await file.text()))}catch(error){setStatus(error instanceof Error?error.message:'Ungültige Datei')}
+      }}/></label></div>
+      {preview&&<div className="notice"><h3>Vorschau</h3><p>{preview.description}</p>
+        <div className="row">{current&&<button onClick={backup}>Vorher sichern</button>}<button onClick={()=>setPreview(null)}>Abbrechen</button>
+        <button className="primary" onClick={()=>apply(preview.lib)}>Import übernehmen</button></div></div>}
+      {status&&<p role="status">{status}</p>}
+    </section>
+    {current&&<section><h2>Module und Prüfungsphasen</h2>
+      <p>Eine Phase enthält mehrere Module und ein Startdatum. Ein einzelnes Modul wird in die aktuelle Phase geladen. Für ein neues Semester eine neue Phasen-ID wählen.</p>
+      <div className="row"><button onClick={()=>download(current!.semester.id+'.json',current!.semester)}>Phase als Vorlage</button>
+        <select aria-label="Modul exportieren" value="" onChange={e=>{
+          const module=current!.semester.modules.find(m=>m.id===e.target.value)!
+          download(module.id+'.json',{version:1,module})
+        }}><option value="">Modul als Vorlage …</option>{current!.semester.modules.map(m=><option value={m.id} key={m.id}>{m.name}</option>)}</select>
+      </div>
+    </section>}
+    <section><h2>Lokale Ordner</h2>
+      <p>{import.meta.env.DEV?'Moodle verwendet den Ordner materialien neben der App.':'Wähle für Moodle den entpackten Ordner materialien.'} Für eigene Notizen den jeweiligen Ordner in Chrome oder Edge zuordnen.</p>
+      {[...roots].map(root=><div key={root} className="row between file"><b>{root}</b><button onClick={async()=>{
+        try{setStatus(root+' → '+await assign(root))}catch(e){setStatus(String(e))}
+      }}>Ordner wählen</button></div>)}{status&&<p>{status}</p>}
+    </section>
+  </>
+}
