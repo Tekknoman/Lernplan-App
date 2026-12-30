@@ -147,7 +147,7 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
 function App({initial}:{initial:Library}){
   const [lib,setLib]=useState(initial)
   const [screen,setScreen]=useState('Lernplan')
-  const [selected,select]=useState(clamp(today(),initial.phases.find(x=>x.semester.id===initial.active)!.semester))
+  const [selected,select]=useState(today())
   const [error,setError]=useState('')
   const p=lib.phases.find(x=>x.semester.id===lib.active)!
   const m=p.semester.modules.find(x=>x.id===screen)
@@ -158,7 +158,7 @@ function App({initial}:{initial:Library}){
   const change=(patch:Partial<Phase>)=>update({...lib,phases:lib.phases.map(x=>x===p?{...p,...patch}:x)})
   function show(next:Library){
     update(next)
-    select(clamp(today(),next.phases.find(x=>x.semester.id===next.active)!.semester))
+    select(today())
     setScreen('Lernplan')
   }
   return <>
@@ -170,7 +170,11 @@ function App({initial}:{initial:Library}){
     <main className="wrap">
       <nav>{['Lernplan',...p.semester.modules.map(m=>m.id)].map(id=><button key={id} className={id===screen?'active':''} onClick={()=>setScreen(id)}>{id}</button>)}</nav>
       {error&&<p className="notice">{error}</p>}
-      {screen==='Daten'?<Data lib={lib} apply={show}/>:m?<ModulePage key={m.id} m={m} p={p} change={change}/>:<Dashboard key={lib.active} p={p} change={change} showModule={setScreen} day={selected} select={select}/>}
+      {screen==='Daten'?<Data lib={lib} apply={show}/>:m?<ModulePage key={m.id} m={m} p={p} change={change}/>:!p.semester.modules.length?<section>
+        <h1>{p.semester.name}</h1>
+        <p>Dein Lernplan ist leer. Importiere ein Modul, eine Prüfungsphase oder eine Sicherung, um zu beginnen.</p>
+        <button className="primary" onClick={()=>setScreen('Daten')}>JSON importieren</button>
+      </section>:<Dashboard key={lib.active} p={p} change={change} showModule={setScreen} day={clamp(selected,p.semester)} select={select}/>}
     </main>
   </>
 }
@@ -185,18 +189,10 @@ openStore().then(async stored=>{
       await save('library',lib)
     }
   }
-  if(lib){
-    root.render(<App initial={lib}/>)
-    return
+  if(!lib){
+    const semester:Semester={version:1,id:'HS26',name:'HS 2026/27',start:'2026-12-31',modules:[]}
+    lib={version:1,active:semester.id,phases:[phase(semester)]}
+    await save('library',lib)
   }
-  root.render(<main className="wrap">
-    <h1>Lernplan</h1>
-    <p>Importiere eine Prüfungsphase oder eine Sicherung. Deine Daten bleiben in diesem Browser.</p>
-    <Data lib={{version:1,active:'',phases:[]}} apply={async next=>{
-      try{
-        await save('library',next)
-        root.render(<App initial={next}/>)
-      }catch{alert('Die Daten konnten nicht gespeichert werden.')}
-    }}/>
-  </main>)
+  root.render(<App initial={lib}/>)
 }).catch(()=>root.render(<p>Browser-Speicher konnte nicht geöffnet werden. IndexedDB für diese Adresse aktivieren.</p>))

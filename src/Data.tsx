@@ -59,7 +59,7 @@ export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
     {current&&<section><h2>Module und Prüfungsphasen</h2>
       <p>Eine Phase enthält mehrere Module und ein Startdatum. Ein einzelnes Modul wird in die aktuelle Phase geladen. Für ein neues Semester eine neue Phasen-ID wählen.</p>
       <div className="row"><button onClick={()=>download(current!.semester.id+'.json',current!.semester)}>Phase als Vorlage</button>
-        <select aria-label="Modul exportieren" value="" onChange={e=>{
+        <select disabled={!current.semester.modules.length} aria-label="Modul exportieren" value="" onChange={e=>{
           const module=current!.semester.modules.find(m=>m.id===e.target.value)!
           download(module.id+'.json',{version:1,module})
         }}><option value="">Modul als Vorlage …</option>{current!.semester.modules.map(m=><option value={m.id} key={m.id}>{m.name}</option>)}</select>

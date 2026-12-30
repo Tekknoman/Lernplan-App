@@ -52,7 +52,7 @@ export function validateSemester(s:Semester) {
   const validDate=(d:string)=>/^\d{4}-\d\d-\d\d$/.test(d)&&plus(d,0)===d
   const validId=(id:string)=>typeof id==='string' && /^[\w-]+$/.test(id) && !['__proto__','constructor','prototype'].includes(id)
   const unique=(items:{id:string}[])=>Array.isArray(items)&&items.every(x=>validId(x.id))&&new Set(items.map(x=>x.id)).size===items.length
-  check(s.version===1&&validId(s.id)&&typeof s.name==='string'&&validDate(s.start)&&unique(s.modules)&&s.modules.length)
+  check(s.version===1&&validId(s.id)&&typeof s.name==='string'&&validDate(s.start)&&unique(s.modules))
   for(const m of s.modules){
     check(validDate(m.date)&&m.date>s.start&&Date.parse(m.date)-Date.parse(s.start)<366*86400000)
     check([m.name,m.room,m.info,m.excluded,m.diagnosis,m.source].every(x=>typeof x==='string')&&(!m.source||m.source.startsWith('https://')))

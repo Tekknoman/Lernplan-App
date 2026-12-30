@@ -26,4 +26,4 @@ Der Vite-Entwicklungsserver stellt die Moodle-Dateien bereit. **npm run build** 
 
 ## GitHub Pages
 
-Unter Settings → Pages → Source einmalig GitHub Actions auswählen. Jeder Push auf prod und jeder manuelle Start des Workflows baut und veröffentlicht dist. Die öffentliche App startet bei der ersten Nutzung mit dem JSON-Import. Eine Phase oder Sicherung aus der lokalen App importieren und unter Daten den Moodle-Ordner materialien auswählen. Die lokale und die veröffentlichte App haben getrennte Browserspeicher.
+Unter Settings → Pages → Source einmalig GitHub Actions auswählen. Jeder Push auf prod und jeder manuelle Start des Workflows baut und veröffentlicht dist. Die öffentliche App startet mit dem leeren Semester HS 2026/27. Unter Daten kannst du ein einzelnes Modul, eine Phase oder eine Sicherung importieren. Eine Phase oder Sicherung aus der lokalen App importieren und unter Daten den Moodle-Ordner materialien auswählen. Die lokale und die veröffentlichte App haben getrennte Browserspeicher.
