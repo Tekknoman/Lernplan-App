@@ -24,9 +24,22 @@ export function save(key:string,data:unknown){
     tx.onabort=()=>reject(tx.error)
   })
 }
+const sessionFolders=new Map<string,Map<string,File>>()
+export const persistentFolders='showDirectoryPicker' in window
+
+export function selectFiles(root:string,files:FileList){
+  const folder=new Map<string,File>()
+  for(const file of files){
+    const path=file.webkitRelativePath.split('/').slice(1).join('/')
+    folder.set(path.normalize('NFC'),file)
+  }
+  sessionFolders.set(root,folder)
+  return files[0].webkitRelativePath.split('/')[0]
+}
+
 export async function assign(root:string){
   const picker=(window as Window & {showDirectoryPicker?:()=>Promise<FileSystemDirectoryHandle>}).showDirectoryPicker
-  if(!picker)throw Error('Ordnerfreigabe in Chrome oder Edge öffnen.')
+  if(!picker)throw Error('Wähle den Ordner über die Dateiauswahl.')
   const folder=await picker.call(window)
   await save('folder:'+root,folder)
   return folder.name
@@ -36,19 +49,24 @@ export async function openResource(r:Resource){
   if(!tab)throw Error('Bitte Pop-ups für die lokale App erlauben.')
   tab.opener=null
   try{
-    let folder=await get<FileSystemDirectoryHandle>('folder:'+r.root)
-    if(!folder&&r.root==='Moodle'&&import.meta.env.DEV){
-      tab.location.href='/material?path='+encodeURIComponent(r.path)
-      return
+    const selected=sessionFolders.get(r.root)
+    let file=selected?.get(r.path.normalize('NFC'))
+    if(selected&&!file)throw Error('Datei fehlt. Wähle unter Daten den Ordner, der '+r.path.split('/')[0]+' enthält.')
+    if(!file){
+      let folder=await get<FileSystemDirectoryHandle>('folder:'+r.root)
+      if(!folder&&r.root==='Moodle'&&import.meta.env.DEV){
+        tab.location.href='/material?path='+encodeURIComponent(r.path)
+        return
+      }
+      if(!folder)throw Error('Unter Daten den Ordner '+r.root+' zuordnen.')
+      const handle=folder as FileSystemDirectoryHandle & {requestPermission:()=>Promise<string>}
+      if(await handle.requestPermission()!=='granted')throw Error('Lesefreigabe fehlt.')
+      const parts=r.path.split('/')
+      const name=parts.pop()!
+      for(const dir of parts)folder=await folder.getDirectoryHandle(dir)
+      file=await (await folder.getFileHandle(name)).getFile()
     }
-    if(!folder)throw Error('Unter Daten den Ordner '+r.root+' zuordnen.')
-    const handle=folder as FileSystemDirectoryHandle & {requestPermission:()=>Promise<string>}
-    if(await handle.requestPermission()!=='granted')throw Error('Lesefreigabe fehlt.')
-    const parts=r.path.split('/')
-    const name=parts.pop()!
-    for(const dir of parts)folder=await folder.getDirectoryHandle(dir)
-    const file=await (await folder.getFileHandle(name)).getFile()
-    const html=/\.html?$/i.test(name)
+    const html=/\.html?$/i.test(file.name)
     const url=URL.createObjectURL(html?new Blob([file],{type:'text/plain'}):file)
     tab.location.href=url
     setTimeout(()=>URL.revokeObjectURL(url),60000)

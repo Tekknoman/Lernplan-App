@@ -2,11 +2,12 @@ import {useState} from 'react'
 import {phase,validateLibrary,validateSemester} from './model'
 import type {Library,Module,Semester} from './model'
 import {suggest} from './planner'
-import {assign,download} from './storage'
+import {assign,download,persistentFolders,selectFiles} from './storage'
 
 export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
   const [preview,setPreview]=useState<{lib:Library,description:string}|null>(null)
   const [status,setStatus]=useState('')
+  const [folders,setFolders]=useState<Record<string,string>>({})
   const current=lib.phases.find(p=>p.semester.id===lib.active)
   const roots=new Set(['Moodle',...(current?.semester.modules.flatMap(m=>m.resources.map(r=>r.root))||[])])
   function prepare(input: Library|Semester|{version:1,module:Module}){
@@ -66,10 +67,27 @@ export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
       </div>
     </section>}
     <section><h2>Lokale Ordner</h2>
-      <p>{import.meta.env.DEV?'Moodle verwendet den Ordner materialien neben der App.':'Wähle für Moodle den entpackten Ordner materialien.'} Für eigene Notizen den jeweiligen Ordner in Chrome oder Edge zuordnen.</p>
-      {[...roots].map(root=><div key={root} className="row between file"><b>{root}</b><button onClick={async()=>{
-        try{setStatus(root+' → '+await assign(root))}catch(e){setStatus(String(e))}
-      }}>Ordner wählen</button></div>)}{status&&<p>{status}</p>}
+      <p>{import.meta.env.DEV?'Moodle verwendet den Ordner materialien neben der App.':'Wähle für Moodle den entpackten Ordner materialien.'} Für eigene Notizen den jeweiligen Ordner zuordnen.</p>
+      {!persistentFolders&&<p>Die Ordnerauswahl gilt für diesen Tab bis zum Neuladen. Die Dateien werden nur lokal geöffnet.</p>}
+      {[...roots].map(root=><div key={root} className="row between file">
+        <b>{root}{folders[root]&&' → '+folders[root]}</b>
+        {persistentFolders?<button onClick={async()=>{
+          try{
+            const name=await assign(root)
+            setFolders({...folders,[root]:name})
+            setStatus('')
+          }catch(e){setStatus(String(e))}
+        }}>Ordner wählen</button>:<label className="button">Ordner wählen
+          <input type="file" hidden multiple ref={input=>{if(input)input.webkitdirectory=true}} onChange={e=>{
+            const files=e.target.files
+            if(!files?.length)return
+            const name=selectFiles(root,files)
+            setFolders({...folders,[root]:name})
+            setStatus('')
+            e.target.value=''
+          }}/>
+        </label>}
+      </div>)}{status&&<p>{status}</p>}
     </section>
   </>
 }

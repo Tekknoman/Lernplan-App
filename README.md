@@ -1,6 +1,6 @@
 # Lernplan
 
-Im Ordner lernplan-app mit **npm run dev** starten. Bei einer frischen Installation zuerst **npm ci** ausführen. Die App ist unter http://127.0.0.1:5173 erreichbar. Für lokale Moodle-Links den Ordner materialien neben lernplan-app belassen. Für eigene Notizen unter Daten einen Ordner in Chrome oder Edge zuordnen. Die Ordnerfreigabe ist geräteabhängig.
+Im Ordner lernplan-app mit **npm run dev** starten. Bei einer frischen Installation zuerst **npm ci** ausführen. Die App ist unter http://127.0.0.1:5173 erreichbar. Für lokale Moodle-Links den Ordner materialien neben lernplan-app belassen. Für eigene Notizen unter Daten einen Ordner zuordnen. In Brave gilt die Ordnerauswahl bis zum Neuladen der Seite. Die Ordnerfreigabe ist geräteabhängig.
 
 Die App speichert Änderungen in IndexedDB für diese Browseradresse. Unter Daten lässt sich eine vollständige Sicherung exportieren und in einem anderen Profil wiederherstellen. Der Import zeigt vor dem Ersetzen eine Vorschau. Der Export enthält relative Pfade. Dateien beim Gerätewechsel separat kopieren oder neu zuordnen.
 
