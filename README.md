@@ -27,3 +27,9 @@ Der Vite-Entwicklungsserver stellt die Moodle-Dateien bereit. **npm run build** 
 ## GitHub Pages
 
 Unter Settings → Pages → Source einmalig GitHub Actions auswählen. Jeder Push auf prod und jeder manuelle Start des Workflows baut und veröffentlicht dist. Die öffentliche App startet mit dem Lernplan aus src/default-plan.json. Bereits gespeicherte Phasen mit Modulen bleiben erhalten. Nur die frühere leere HS26-Phase wird beim Laden ersetzt. Die öffentliche Vorlage enthält Kurslinks und keine privaten Abgaben oder Feedbackdateien. Unter Daten kannst du ein einzelnes Modul, eine Phase oder eine Sicherung importieren. Eine Phase oder Sicherung aus der lokalen App importieren und unter Daten den Moodle-Ordner materialien auswählen. Die lokale und die veröffentlichte App haben getrennte Browserspeicher.
+
+## PDFs direkt in Edge bearbeiten
+
+Unter Windows mit WSL im Ordner lernplan-app `npm run edge-pdf` starten und das Terminal offen lassen. In der App unter Daten → Lokale Ordner die Option «Moodle-PDFs als Original in Edge öffnen» aktivieren. Falls Edge fragt, den Zugriff auf das lokale Netzwerk zulassen. Ein Klick auf eine PDF der Kursliste öffnet das Original aus materialien in Edge. Strg+S speichert in der Datei. Die Einstellung gilt für den jeweiligen Browser und die jeweilige App-Adresse.
+
+Der Dienst lauscht auf 127.0.0.1:4174. Er akzeptiert nur Anfragen von der GitHub-Pages-Adresse und der lokalen App. Die zulässigen PDF-Pfade stammen aus src/default-plan.json. Der Dienst liefert keine Dateien aus und schreibt nichts in die PDFs. Mit Strg+C beenden. Bei deaktivierter Option öffnet die App die normale Vorschau.

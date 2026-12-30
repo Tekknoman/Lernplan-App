@@ -2,11 +2,12 @@ import {useState} from 'react'
 import {phase,validateLibrary,validateSemester} from './model'
 import type {Library,Module,Semester} from './model'
 import {suggest} from './planner'
-import {assign,download,persistentFolders,selectFiles} from './storage'
+import {assign,download,persistentFolders,selectFiles,edgePdfEnabled} from './storage'
 
 export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
   const [preview,setPreview]=useState<{lib:Library,description:string}|null>(null)
   const [status,setStatus]=useState('')
+  const [edge,setEdge]=useState(edgePdfEnabled)
   const [folders,setFolders]=useState<Record<string,string>>({})
   const current=lib.phases.find(p=>p.semester.id===lib.active)
   const roots=new Set(['Moodle',...(current?.semester.modules.flatMap(m=>m.resources.map(r=>r.root))||[])])
@@ -67,6 +68,11 @@ export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
       </div>
     </section>}
     <section><h2>Lokale Ordner</h2>
+      <label className="row"><input type="checkbox" checked={edge} onChange={e=>{
+        localStorage.setItem('edgePdf',e.target.checked?'on':'off')
+        setEdge(e.target.checked)
+      }}/>Moodle-PDFs als Original in Edge öffnen</label>
+      <p>In WSL im Ordner lernplan-app <code>npm run edge-pdf</code> starten. In Edge den lokalen Netzwerkzugriff erlauben. Mit Strg+S in der Originaldatei speichern. Die Verbindung gilt für die PDFs der öffentlichen Kursliste.</p>
       <p>{import.meta.env.DEV?'Moodle verwendet den Ordner materialien neben der App.':'Wähle für Moodle den entpackten Ordner materialien.'} Für eigene Notizen den jeweiligen Ordner zuordnen.</p>
       {!persistentFolders&&<p>Die Ordnerauswahl gilt für diesen Tab bis zum Neuladen. Die Dateien werden nur lokal geöffnet.</p>}
       {[...roots].map(root=><div key={root} className="row between file">

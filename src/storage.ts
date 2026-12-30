@@ -44,7 +44,26 @@ export async function assign(root:string){
   await save('folder:'+root,folder)
   return folder.name
 }
+export const edgePdfEnabled=()=>localStorage.getItem('edgePdf')==='on'
+
+async function openInEdge(path:string){
+  let response:Response
+  try{
+    response=await fetch('http://127.0.0.1:4174/pdf',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({path}),signal:AbortSignal.timeout(12000)
+    })
+  }catch{
+    throw Error('Edge-Verbindung nicht erreichbar. In WSL im Ordner lernplan-app npm run edge-pdf starten und in Edge den Zugriff auf das lokale Netzwerk erlauben.')
+  }
+  if(response.status===403)throw Error('Diese PDF ist nicht in der lokalen Kursliste. Öffne sie über die normale Dateiansicht unter Daten.')
+  if(!response.ok)throw Error('Originaldatei konnte nicht geöffnet werden. Prüfe den Ordner materialien und die Edge-Installation.')
+}
+
 export async function openResource(r:Resource){
+  if(edgePdfEnabled()&&r.root==='Moodle'&&/\.pdf$/i.test(r.path)){
+    return openInEdge(r.path)
+  }
   const tab=window.open('about:blank','_blank')
   if(!tab)throw Error('Bitte Pop-ups für die lokale App erlauben.')
   tab.opener=null
