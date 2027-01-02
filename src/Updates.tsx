@@ -3,10 +3,12 @@ import type { LegacyLibrary, Library } from './model'
 import { download } from './storage'
 
 declare const __RELEASE__: string
+declare const __PREVIOUS__: string
 export const release=__RELEASE__
+export const previousRelease=__PREVIOUS__
 export const approvedRelease='lernplan-approved-release'
 
-export function UpdateBanner({data,install}:{data:LegacyLibrary|Library,install?:()=>Promise<void>}){
+export function UpdateBanner({data,install,defer}:{data:LegacyLibrary|Library,install?:()=>Promise<void>,defer?:()=>void}){
   const [available,setAvailable]=useState<string>()
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
@@ -31,6 +33,8 @@ export function UpdateBanner({data,install}:{data:LegacyLibrary|Library,install?
     }
   },[install])
   if(!install&&!available)return null
+  const previous=install&&data.version===2&&previousRelease&&data.metadata.release===previousRelease
+  const legacy=install&&data.version===1&&previousRelease
   async function confirm(){
     setBusy(true)
     try{
@@ -50,8 +54,10 @@ export function UpdateBanner({data,install}:{data:LegacyLibrary|Library,install?
     <div className="row">
       <button disabled={busy} onClick={()=>download('Lernplan-vor-Update-Sicherung.json',data)}>Sicherung vor Update exportieren</button>
       <button disabled={busy} className="primary" onClick={confirm}>{busy?'Update läuft …':'Update installieren'}</button>
-      {!install&&<button onClick={()=>setAvailable(undefined)}>Später</button>}
+      {previous||legacy?<a className="button" href={legacy?'./legacy/':'./previous/'}>Vorherige Version öffnen</a>:
+        (!install||defer)&&<button disabled={busy} onClick={defer||(()=>setAvailable(undefined))}>Später</button>}
     </div>
+    {(previous||legacy)&&<p>In der vorherigen Version kannst du weiterlernen und später zur Update-Auswahl zurückkehren.</p>}
     {error&&<p>{error}</p>}
   </section>
 }

@@ -175,8 +175,9 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
   </>
 }
 
-function App({initial}:{initial:Library}){
+function App({initial,pending}:{initial:Library,pending?:()=>Promise<void>}){
   const [lib,setLib]=useState(initial)
+  const [showUpdate,setShowUpdate]=useState(false)
   const [screen,setScreen]=useState('Lernplan')
   const [selected,select]=useState(today())
   const [error,setError]=useState('')
@@ -214,7 +215,8 @@ function App({initial}:{initial:Library}){
       <button className={screen==='Daten'?'active':''} onClick={()=>setScreen('Daten')}>Daten</button>
     </div></header>
     <main className="wrap">
-      <UpdateBanner data={lib}/>
+      {pending?showUpdate?<UpdateBanner data={lib} install={pending} defer={()=>setShowUpdate(false)}/>:
+        <button onClick={()=>setShowUpdate(true)}>Update verfügbar</button>:<UpdateBanner data={lib}/>}
       <nav>{['Lernplan',...p.semester.modules.map(m=>m.id)].map(id=><button key={id} className={id===screen?'active':''} onClick={()=>setScreen(id)}>{id}</button>)}</nav>
       {error&&<p className="notice">{error}</p>}
       {screen==='Daten'?<Data lib={lib} apply={show}/>:m?<ModulePage key={m.id} m={m} p={p} change={change}/>:!p.semester.modules.length?<section>
@@ -227,6 +229,11 @@ function App({initial}:{initial:Library}){
   </>
 }
 const root=createRoot(document.getElementById('root')!)
+const pageUrl=new URL(location.href)
+if(pageUrl.searchParams.has('refresh')){
+  pageUrl.searchParams.delete('refresh')
+  history.replaceState(history.state,'',pageUrl)
+}
 openStore().then(async stored=>{
   let seed:Semester=defaultPlan as Semester
   if(import.meta.env.DEV){
@@ -252,7 +259,14 @@ openStore().then(async stored=>{
     root.render(<App initial={lib}/>)
   }
   if(stored&&needsUpdate&&sessionStorage.getItem(approvedRelease)!==release){
-    root.render(<main className="wrap"><UpdateBanner data={stored} install={start}/></main>)
+    const defer=()=>{
+      if(stored.version===1)return
+      root.render(<App initial={stored} pending={async()=>{
+        sessionStorage.setItem(approvedRelease,release)
+        location.reload()
+      }}/>)
+    }
+    root.render(<main className="wrap"><UpdateBanner data={stored} install={start} defer={stored.version===2?defer:undefined}/></main>)
     return
   }
   await start()

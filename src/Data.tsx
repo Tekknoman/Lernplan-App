@@ -7,6 +7,8 @@ import {assign,download,previousBackup,persistentFolders,selectFiles,edgePdfEnab
 export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
   const [preview,setPreview]=useState<{lib:Library,description:string}|null>(null)
   const [status,setStatus]=useState('')
+  const [refreshing,setRefreshing]=useState(false)
+  const [reloadError,setReloadError]=useState('')
   const [edge,setEdge]=useState(edgePdfEnabled)
   const [folders,setFolders]=useState<Record<string,string>>({})
   const current=lib.phases.find(p=>p.semester.id===lib.active)
@@ -38,6 +40,24 @@ export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
     validateLibrary(next)
     const names=s.modules.map(m=>m.id+(existing.includes(m.id)?' (vorhanden)':' (neu)')).join(', ')
     setPreview({lib:next,description:s.name+' · '+names+(old?' · Fortschritt bleibt zugeordnet. Offene Einheiten werden neu geplant.':' · Neuer Lernplan')})
+  }
+  async function reloadFiles(){
+    setRefreshing(true)
+    try{
+      const files=[...document.querySelectorAll<HTMLScriptElement|HTMLLinkElement>('script[type=module][src],link[rel=stylesheet]')]
+      await Promise.all(files.map(async file=>{
+        const url=file instanceof HTMLScriptElement?file.src:file.href
+        const response=await fetch(url,{cache:'reload'})
+        if(!response.ok)throw Error()
+        await response.arrayBuffer()
+      }))
+      const url=new URL(location.href)
+      url.searchParams.set('refresh',Date.now().toString())
+      location.replace(url)
+    }catch{
+      setReloadError('App-Dateien konnten nicht neu geladen werden. Bitte die Verbindung prüfen.')
+      setRefreshing(false)
+    }
   }
   const backup=()=>download('Lernplan-Sicherung.json',lib)
   return <>
@@ -91,6 +111,11 @@ export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
         }}><option value="">Modul als Vorlage …</option>{current!.semester.modules.map(m=><option value={m.id} key={m.id}>{m.name}</option>)}</select>
       </div>
     </section>}
+    <section><h2>App-Dateien</h2>
+      <p>Die App lädt ihre Dateien frisch vom Server. Dein Lernstand, deine Einstellungen und die Sicherungen bleiben im Browser. {!persistentFolders&&'Die Ordnerauswahl für diesen Tab musst du danach erneut bestätigen.'}</p>
+      <button disabled={refreshing} onClick={reloadFiles}>{refreshing?'Lädt …':'App-Dateien neu laden'}</button>
+      {reloadError&&<p role="alert">{reloadError}</p>}
+    </section>
     <section><h2>Lokale Ordner</h2>
       <label className="row"><input type="checkbox" checked={edge} onChange={e=>{
         localStorage.setItem('edgePdf',e.target.checked?'on':'off')

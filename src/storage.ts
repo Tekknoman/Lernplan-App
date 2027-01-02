@@ -16,7 +16,10 @@ export async function installUpdate(previous:Library|LegacyLibrary,next:Library)
   const check=store.get('library')
   check.onsuccess=()=>{
     const current=check.result
-    if(current?.version!==previous.version||('metadata' in previous&&current.metadata?.updatedAt!==previous.metadata.updatedAt)){
+    const changed=previous.version===1
+      ? JSON.stringify(current)!==JSON.stringify(previous)
+      : current?.metadata?.updatedAt!==previous.metadata.updatedAt||current?.metadata?.release!==previous.metadata.release
+    if(current?.version!==previous.version||changed){
       tx.abort()
       return
     }

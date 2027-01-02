@@ -30,6 +30,10 @@ Im Kopfbereich zwischen Nord Hell, Dunkel und System wechseln. Unter Daten kanns
 
 Die veröffentlichte App prüft beim Öffnen, bei erneutem Fensterfokus und alle fünf Minuten die Versionskennung in release.json. Die Kennung entspricht dem GitHub-Commit des Builds. Bevor du ein Update bestätigst, kannst du eine Sicherung herunterladen. Nach der Bestätigung migriert die App die Daten automatisch. Die vorherige Fassung bleibt als lokale Sicherung unter Daten verfügbar. Das Update ersetzt diese Rückfallkopie erst beim nächsten bestätigten Update.
 
+Bei einer offenen Update-Meldung kannst du mit Später weiterlernen. Nach einem Neuladen bietet GitHub Pages die unmittelbar vorherige Veröffentlichung an, sofern sie zur gespeicherten Version passt. Die letzte App für Datenformat 1 steht ebenfalls zur Verfügung. Die frühere Version verwendet denselben lokalen Lernstand. Über Zur Update-Auswahl gelangst du zurück zur aktuellen Veröffentlichung. Bei übersprungenen Veröffentlichungen mit Datenformat 2 kannst du vorerst mit der aktuellen Oberfläche weiterlernen. Nach der Installation bleibt die frühere Sicherung als Export verfügbar.
+
+Unter Daten → App-Dateien → App-Dateien neu laden holt der Browser die Skripte und Stylesheets neu und lädt die Seite mit einer frischen URL. Dabei werden weder IndexedDB noch Browsereinstellungen gelöscht. Das Neuladen bestätigt kein Update. Bei einer nur für diesen Tab gültigen Ordnerauswahl muss der Ordner erneut ausgewählt werden.
+
 Die Sicherung enthält die Schemaversion und in metadata die Zeitstempel createdAt und updatedAt, die zuletzt bestätigte Veröffentlichung release und gegebenenfalls die Ausgangsversion migratedFrom. Bei der Migration von Version 1 markiert createdAt den Zeitpunkt der Migration. Die Modul- und Phasenvorlagen verwenden weiterhin Version 1.
 
 ## GitHub Pages

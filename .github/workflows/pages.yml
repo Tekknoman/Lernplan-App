@@ -19,12 +19,35 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Build previous release
+        run: |
+          previous=$(git rev-parse HEAD^)
+          echo "PREVIOUS_RELEASE=$previous" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/previous"
+          git archive "$previous" | tar -x -C "$RUNNER_TEMP/previous"
+          cd "$RUNNER_TEMP/previous"
+          npm ci
+          GITHUB_SHA="$previous" npm run build
+      - name: Build last version for schema 1
+        run: |
+          mkdir "$RUNNER_TEMP/legacy"
+          git archive 6a6e0b398da55dd6b275d1511a307facb3aba5b2 | tar -x -C "$RUNNER_TEMP/legacy"
+          node scripts/previous.mjs guard-legacy "$RUNNER_TEMP/legacy"
+          cd "$RUNNER_TEMP/legacy"
+          npm ci
+          npm run build
       - run: npm run build
+      - name: Include previous release
+        run: |
+          cp -r "$RUNNER_TEMP/previous/dist" dist/previous
+          cp -r "$RUNNER_TEMP/legacy/dist" dist/legacy
+          node scripts/previous.mjs
       - name: Check public build
         run: |
           test ! -e src/semester.json

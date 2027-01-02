@@ -8,7 +8,10 @@ const root = fileURLToPath(new URL('../materialien/', import.meta.url))
 const types = {'.pdf':'application/pdf','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.html':'text/html; charset=utf-8'}
 export default defineConfig({
   base:'./',
-  define:{__RELEASE__:JSON.stringify(release)},
+  define:{
+    __RELEASE__:JSON.stringify(release),
+    __PREVIOUS__:JSON.stringify(process.env.PREVIOUS_RELEASE || '')
+  },
   server: {host:'127.0.0.1', port:5173, strictPort:true, cors:false, fs:{allow:['.']}},
   plugins: [{
     name:'release',
