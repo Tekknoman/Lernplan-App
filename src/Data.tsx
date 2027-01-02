@@ -1,8 +1,8 @@
 import {useState} from 'react'
-import {phase,validateLibrary,validateSemester} from './model'
-import type {Library,Module,Semester} from './model'
+import {phase,migrateLibrary,validateLibrary,validateSemester,today} from './model'
+import type {LegacyLibrary,Library,Module,Semester} from './model'
 import {suggest} from './planner'
-import {assign,download,persistentFolders,selectFiles,edgePdfEnabled} from './storage'
+import {assign,download,previousBackup,persistentFolders,selectFiles,edgePdfEnabled} from './storage'
 
 export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
   const [preview,setPreview]=useState<{lib:Library,description:string}|null>(null)
@@ -11,10 +11,11 @@ export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
   const [folders,setFolders]=useState<Record<string,string>>({})
   const current=lib.phases.find(p=>p.semester.id===lib.active)
   const roots=new Set(['Moodle',...(current?.semester.modules.flatMap(m=>m.resources.map(r=>r.root))||[])])
-  function prepare(input: Library|Semester|{version:1,module:Module}){
+  function prepare(input: LegacyLibrary|Library|Semester|{version:1,module:Module}){
     if('phases' in input){
-      validateLibrary(input)
-      setPreview({lib:input,description:'Sicherung mit '+input.phases.length+' Phasen und '+input.phases.flatMap(p=>p.units).filter(u=>u.done).length+' erledigten Einheiten. Ersetzt alle lokalen Daten.'})
+      const imported=migrateLibrary(input)
+      imported.metadata.release=lib.metadata.release
+      setPreview({lib:imported,description:'Sicherung mit '+input.phases.length+' Phasen und '+input.phases.flatMap(p=>p.units).filter(u=>u.done).length+' erledigten Einheiten. Ersetzt alle lokalen Daten.'})
       return
     }
     if('module' in input&&!current)throw Error('Bitte zuerst eine vollständige Prüfungsphase importieren.')
@@ -45,6 +46,11 @@ export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
       <h2>Auf ein anderes Gerät wechseln</h2>
       <p>Die Sicherung enthält alle Phasen, Lernzeiten, Häkchen, Notizen und Dateipfade. Die Dateien selbst bleiben in deinen Ordnern.</p>
       <div className="row">{current&&<button className="primary" onClick={backup}>Sicherung exportieren</button>}
+      <button onClick={async()=>{
+        const previous=await previousBackup()
+        if(previous)download('Lernplan-vor-Update-Sicherung.json',previous)
+        else setStatus('Keine frühere Sicherung in diesem Browser.')
+      }}>Sicherung vor dem Update</button>
       <label className="button">JSON importieren<input type="file" accept=".json" hidden onChange={async e=>{
         const file=e.target.files?.[0]
         e.target.value=''
@@ -59,6 +65,24 @@ export function Data({lib,apply}:{lib:Library,apply:(lib:Library)=>void}){
       {status&&<p role="status">{status}</p>}
     </section>
     {current&&<section><h2>Module und Prüfungsphasen</h2>
+      <details><summary>Eigene Prüfungsphase erstellen</summary>
+        <form className="entry" onSubmit={e=>{
+          e.preventDefault()
+          const fields=new FormData(e.currentTarget)
+          const name=String(fields.get('name')).trim()
+          const start=String(fields.get('start'))
+          if(!name)return
+          const semester:Semester={version:1,id:crypto.randomUUID(),name,start,modules:[]}
+          apply({...lib,active:semester.id,phases:[...lib.phases,phase(semester)]})
+        }}>
+          <div className="row">
+            <label>Name <input required name="name" placeholder="FS 2027"/></label>
+            <label>Start <input required type="date" name="start" defaultValue={today()}/></label>
+            <button className="primary">Phase erstellen</button>
+          </div>
+          <p>Danach kannst du einzelne Module per JSON hinzufügen.</p>
+        </form>
+      </details>
       <p>Eine Phase enthält mehrere Module und ein Startdatum. Ein einzelnes Modul wird in die aktuelle Phase geladen. Für ein neues Semester eine neue Phasen-ID wählen.</p>
       <div className="row"><button onClick={()=>download(current!.semester.id+'.json',current!.semester)}>Phase als Vorlage</button>
         <select disabled={!current.semester.modules.length} aria-label="Modul exportieren" value="" onChange={e=>{

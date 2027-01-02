@@ -1,19 +1,70 @@
 * {box-sizing:border-box}
-:root {font-family:Inter,system-ui,sans-serif;color:#1c332e;background:#f4f6f2;line-height:1.5;--green:#165a46;--line:#dce4de;--muted:#586b64}
+/* Nord, https://www.nordtheme.com/docs/colors-and-palettes */
+:root {
+  font-family:Inter,system-ui,sans-serif;
+  line-height:1.5;
+  color-scheme:light;
+  --bg:#eceff4;
+  --panel:#fff;
+  --raised:#e5e9f0;
+  --line:#d8dee9;
+  --ink:#2e3440;
+  --muted:#4c566a;
+  --accent:#365a81;
+  --button:#43668e;
+  --button-text:#fff;
+  --hover:#d8dee9;
+  --track:#d8dee9;
+  --bar:#5e81ac;
+  --done:#e5f0e5;
+  --notice:#fff6dd;
+  --notice-line:#ebcb8b;
+  --purple:#76558a;
+  --teal:#266b71;
+  --red:#a44352;
+  --gold:#84601a;
+  --blue:#365a81;
+  --orange:#9b4f34;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#2e3440;
+  --panel:#3b4252;
+  --raised:#434c5e;
+  --line:#4c566a;
+  --ink:#eceff4;
+  --muted:#d8dee9;
+  --accent:#88c0d0;
+  --button:#88c0d0;
+  --button-text:#2e3440;
+  --hover:#4c566a;
+  --track:#4c566a;
+  --bar:#8fbcbb;
+  --done:#354c4e;
+  --notice:#4b443b;
+  --notice-line:#d08770;
+  --purple:#c6a9d4;
+  --teal:#8fbcbb;
+  --red:#ef9ca4;
+  --gold:#ebcb8b;
+  --blue:#a7c4e3;
+  --orange:#e8a88d;
+}
+:root {color:var(--ink);background:var(--bg)}
 body {margin:0}
 button, input, select, textarea, .button {font:inherit;color:inherit}
-button, .button, select, input:not([type=checkbox]), textarea {border:1px solid var(--line);background:white;border-radius:9px;padding:8px 13px;max-width:100%}
+button, .button, select, input:not([type=checkbox]), textarea {border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 13px;max-width:100%}
 button, .button, select, summary, input[type=checkbox] {cursor:pointer}
 button, .button {font-weight:600;font-size:.9rem;transition:background .15s}
-button:hover, .button:hover {background:#e4eee8}
+button:hover, .button:hover {background:var(--hover)}
 button:disabled {opacity:.45;cursor:default}
-button.primary,button.active,.days .chosen {background:var(--green);color:white;border-color:var(--green)}
-button.primary:hover,button.active:hover {background:#114736}
-input[type=checkbox] {accent-color:var(--green);width:20px;height:20px;margin:0;flex-shrink:0}
+button.primary,button.active,.days .chosen {background:var(--button);color:var(--button-text);border-color:var(--button)}
+button.primary:hover,button.active:hover {background:var(--button);filter:brightness(.92)}
+input[type=checkbox] {accent-color:var(--accent);width:20px;height:20px;margin:0;flex-shrink:0}
 textarea {width:100%;resize:vertical;margin-top:12px}
 input[type=number] {width:80px}
 input[type=search] {flex:1;min-width:180px}
-a, .link {color:var(--green);font-weight:600;font-size:.85rem;text-decoration:none;overflow-wrap:anywhere}
+a, .link {color:var(--accent);font-weight:600;font-size:.85rem;text-decoration:none;overflow-wrap:anywhere}
 .link,.quiet {padding:0;border:none;background:none;text-align:left}
 .link:hover,.quiet:hover,a:hover {text-decoration:underline;background:none}
 small,.muted {font-size:.85rem;color:var(--muted);font-weight:450}
@@ -21,49 +72,49 @@ h1,h2,h3,p {margin:0}
 h1 {font-size:clamp(1.65rem,3vw,2.4rem);font-weight:650;letter-spacing:-.045em;line-height:1.2;margin-top:5px}
 h2 {font-weight:650;letter-spacing:-.025em;font-size:1.17rem}
 h3 {font-size:1.04rem;margin:4px 0}
-p {margin:8px 0 14px;color:#43544e}
+p {margin:8px 0 14px;color:var(--muted)}
 .wrap {width:min(1100px,93%);margin:auto}
 .row,.heading,.tabs,nav {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .between,.heading {justify-content:space-between}
-header {background:#fff;border-bottom:1px solid var(--line);padding:15px 0}
+header {background:var(--panel);border-bottom:1px solid var(--line);padding:15px 0}
 .brand {display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;letter-spacing:-.04em;margin-right:auto}
-.brand span {background:var(--green);color:white;border-radius:10px;width:32px;text-align:center}
+.brand span {background:var(--button);color:var(--button-text);border-radius:10px;width:32px;text-align:center}
 nav {gap:5px;margin:22px 0 30px;flex-wrap:nowrap;overflow:auto}
 nav button,.tabs button {border:none;background:transparent;color:var(--muted);white-space:nowrap}
 .heading {margin-bottom:20px}
-section,.task,.exam {border-radius:16px;background:white;border:1px solid var(--line);padding:20px;margin:16px 0}
+section,.task,.exam {border-radius:16px;background:var(--panel);border:1px solid var(--line);padding:20px;margin:16px 0}
 .calendar {padding:16px 20px}
 .days {margin-top:14px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.days button {background:#f5f7f5;border-color:transparent;padding:10px 2px;display:grid;justify-items:center;gap:3px;font-weight:500}
-.days button:hover:not(:disabled,.chosen){background:#e2ece5}
+.days button {background:var(--raised);border-color:transparent;padding:10px 2px;display:grid;justify-items:center;gap:3px;font-weight:500}
+.days button:hover:not(:disabled,.chosen){background:var(--hover)}
 .days strong {font-size:1.3rem}
 .days span {font-size:.82rem}
-.days .chosen small {color:#e6f2ec}
+.days .chosen small {color:var(--button-text)}
 .days progress {width:70%;height:4px}
-progress {appearance:none;width:100%;height:7px;border:none;border-radius:8px;overflow:hidden;background:#e4ebe6}
-progress::-webkit-progress-bar {background:#e4ebe6}
-progress::-webkit-progress-value {background:#288560}
-progress::-moz-progress-bar {background:#288560}
-.chosen progress::-webkit-progress-value {background:#a7e8b7}
+progress {appearance:none;width:100%;height:7px;border:none;border-radius:8px;overflow:hidden;background:var(--track)}
+progress::-webkit-progress-bar {background:var(--track)}
+progress::-webkit-progress-value {background:var(--bar)}
+progress::-moz-progress-bar {background:var(--bar)}
+.chosen progress::-webkit-progress-value {background:var(--button-text)}
 .layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:22px}
 .daily {margin:16px 0 10px}
 .summary {padding:10px 0}
 .task {border-left-width:4px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;margin:12px 0}
 .task input[type=checkbox] {margin-top:3px}
 .task p {font-size:.95rem}
-.task.done {background:#edf4ed}
+.task.done {background:var(--done)}
 .done h3 {text-decoration:line-through;color:var(--muted)}
 .code {font-size:.85rem;letter-spacing:.025em}
 .entry {border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
 .entry label {font-size:.85rem}
-.exam {background:#e3f1e8;border-color:#c8e2d2}
+.exam {background:var(--raised);border-color:var(--line)}
 .exam p {margin-bottom:0}
 .examline,.file,.topic,details {border-top:1px solid var(--line);padding:12px 0}
 .examline {display:grid;grid-template-columns:1fr auto;gap:4px}
 .examline small {grid-column:1/-1}
 section h2 {margin-bottom:12px}
 aside .link {display:block;margin-top:8px}
-.notice {background:#fff5d9;border:1px solid #eedcb1;border-radius:12px;padding:16px;margin:16px 0}
+.notice {background:var(--notice);border:1px solid var(--notice-line);border-radius:12px;padding:16px;margin:16px 0}
 .topic {padding:20px 0}
 .topic progress {margin:6px 0}
 .topic select {font-size:.83rem;padding:5px 8px}
@@ -71,7 +122,14 @@ summary {font-weight:600;overflow-wrap:anywhere}
 .file small {display:block;overflow-wrap:anywhere}
 .file .link {margin-bottom:5px}
 .sources {gap:8px 16px}
-main {padding-bottom:50px}
+main {padding-bottom:24px}
+footer {padding:16px 0 32px;border-top:1px solid var(--line)}
+.move {margin-top:12px}
+.move > button {padding:5px 10px;font-size:.84rem}
+.move .entry small {flex-basis:100%}
+.move input {max-width:100%}
+.move label {max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:760px) {
   .layout {grid-template-columns:1fr;gap:0}
   .days {gap:3px}
@@ -82,7 +140,7 @@ main {padding-bottom:50px}
   .calendar,section,.task {padding:13px}
   .wrap {width:94%}
   .brand {font-size:1rem}
-  header select {font-size:.83rem;max-width:42%}
+  header select {font-size:.83rem;max-width:48%}
   .row {gap:8px}
   nav {margin:15px 0 20px}
   .tabs {gap:1px}

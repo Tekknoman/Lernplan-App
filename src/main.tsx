@@ -1,20 +1,40 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import defaultPlan from './default-plan.json'
-import { capacity,dateText,last,minutes,phase,plus,studyDays,today,total,weekday } from './model'
-import type { Library,Module,Phase,Semester,Unit } from './model'
+import { capacity,createLibrary,migrateLibrary,dateText,last,minutes,phase,plus,studyDays,today,total,weekday } from './model'
+import type { Library,Module,Phase,Semester,Theme,Unit } from './model'
 import { newPhase,suggest } from './planner'
-import { openStore,save } from './storage'
+import { installUpdate,openStore,save } from './storage'
 import { Link,ModulePage } from './Modules'
 import { Data } from './Data'
+import { UpdateBanner,approvedRelease,release } from './Updates'
 import './style.css'
 
-const color=(id:string)=>({OOP1:'#6751c3',CN1:'#057b76',An1I:'#b84932',EnglScience:'#98680a',Dbs1:'#2867ba',DMI:'#ae437d'}[id]||'#336456')
+const color=(id:string)=>({
+  OOP1:'var(--purple)',CN1:'var(--teal)',An1I:'var(--red)',
+  EnglScience:'var(--gold)',Dbs1:'var(--blue)',DMI:'var(--orange)'
+}[id]||'var(--accent)')
 const clamp=(d:string,s:Semester)=>d<s.start?s.start:d>last(s)?last(s):d
 const weekStart=(d:string)=>plus(d,-((weekday(d)+6)%7))
 const doneTime=(items:Unit[])=>items.filter(u=>u.done).reduce((sum,u)=>sum+(u.actual??u.minutes),0)
 
-function Task({u,m,edit}:{u:Unit,m:Module,edit:(patch:Partial<Unit>)=>void}){
+function MoveUnit({u,m,start,move}:{u:Unit,m:Module,start:string,move:(day:string)=>void}){
+  const [open,setOpen]=useState(false)
+  const [target,setTarget]=useState(plus(u.day,1))
+  const end=plus(m.date,-1)
+  const valid=target>=start&&target<=end&&target!==u.day
+  return <div className="move">
+    <button onClick={()=>setOpen(!open)} aria-expanded={open}>Verschieben</button>
+    {open&&<div className="row entry">
+      <button disabled={u.day>=end} onClick={()=>move(plus(u.day,1))}>Auf den Folgetag · {dateText(plus(u.day,1))}</button>
+      <label>Datum <input aria-label="Zieldatum" type="date" min={start} max={end} value={target} onChange={e=>setTarget(e.target.value)}/></label>
+      <button className="primary" disabled={!valid} onClick={()=>move(target)}>Übernehmen</button>
+      <small>Bis {dateText(end)} · Verschobene Blöcke werden fixiert.</small>
+    </div>}
+  </div>
+}
+
+function Task({u,m,start,edit}:{u:Unit,m:Module,start:string,edit:(patch:Partial<Unit>)=>void}){
   const [expanded,setExpanded]=useState(false)
   const solution=m.papers.find(a=>a.ref===u.ref)?.solution
   const exercise=m.topics.find(t=>t.id===u.topic)?.exercise
@@ -26,6 +46,7 @@ function Task({u,m,edit}:{u:Unit,m:Module,edit:(patch:Partial<Unit>)=>void}){
       <p>{u.task}</p>
       <div className="row between"><Link m={m} id={u.ref}/>{solution&&<Link m={m} id={solution}/>}
         {exercise&&<Link m={m} id={exercise}/>}<button className="quiet" onClick={()=>setExpanded(!expanded)}>{expanded?'Schliessen':'Ergebnis & Notiz'}</button></div>
+      <MoveUnit u={u} m={m} start={start} move={day=>edit({day,fixed:true})}/>
       {expanded&&<div className="entry">
         <div className="row"><label>Minuten <input type="number" min="0" max="720" value={u.actual??''} placeholder={String(u.minutes)} onChange={e=>edit({actual:e.target.value===''?undefined:Math.max(0,Math.min(720,+e.target.value))})}/></label>
         <label>Ergebnis % <input type="number" min="0" max="100" value={u.score??''} onChange={e=>edit({score:e.target.value===''?undefined:Math.max(0,Math.min(100,+e.target.value))})}/></label>
@@ -40,6 +61,7 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
 
   const [proposal,setProposal]=useState<ReturnType<typeof suggest>|null>(null)
   const [settings,setSettings]=useState(false)
+  const [moved,setMoved]=useState<string>()
   const week=weekStart(day)
   const days=Array.from({length:7},(_,i)=>plus(week,i))
   const all=studyDays(p)
@@ -48,7 +70,11 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
   const planStart=day<today()?day:clamp(today(),s)
   const overdue=p.units.filter(u=>!u.done&&!u.fixed&&u.day<day&&s.modules.find(m=>m.id===u.module)!.date>day)
   const catchup=overdue.filter(u=>u.day<plus(week,5)&&s.modules.find(m=>m.id===u.module)!.date>plus(week,5)).sort((a,b)=>s.modules.find(m=>m.id===a.module)!.date.localeCompare(s.modules.find(m=>m.id===b.module)!.date))
-  const edit=(id:string,patch:Partial<Unit>)=>{setProposal(null);change({units:p.units.map(u=>u.id===id?{...u,...patch}:u)})}
+  const edit=(id:string,patch:Partial<Unit>)=>{
+    setProposal(null)
+    setMoved(patch.day)
+    change({units:p.units.map(u=>u.id===id?{...u,...patch}:u)})
+  }
   const relevant=s.modules.filter(m=>m.date>=day).sort((a,b)=>a.date.localeCompare(b.date))
   const planned=total(tasks)
   const dayCapacity=capacity(p,day)
@@ -58,13 +84,17 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
   const displayWeek=days.filter(d=>all.includes(d))
   const changed=proposal?.units.filter(u=>p.units.find(v=>v.id===u.id)?.day!==u.day)||[]
   const blocked=proposal?.missing||[]
-  const unavailable=proposal?.units.filter(u=>u.day>=day&&!u.done&&weekday(u.day)!==6&&total(proposal.units.filter(v=>v.day===u.day))>capacity(p,u.day))||[]
+  const unavailable=proposal?.units.filter(u=>u.day>=planStart&&!u.done&&weekday(u.day)!==6&&weekday(u.day)!==0&&total(proposal.units.filter(v=>v.day===u.day))>capacity(p,u.day))||[]
   return <>
     <div className="heading">
       <div><small>{s.name} · {day.slice(0,4)}</small><h1>{dayName}</h1></div>
       <div className="row"><button onClick={()=>setSettings(!settings)}>Lernzeit</button>
       <button className="primary" onClick={()=>setProposal(suggest(p,planStart))}>Neu planen</button></div>
     </div>
+    {moved&&moved!==day&&<div className="row notice" role="status">
+      <span>Block verschoben auf {dateText(moved)}</span>
+      <button onClick={()=>{select(moved);setMoved(undefined)}}>Zum Zieltag</button>
+    </div>}
     {settings&&<section className="row">
       <label>Mo–Fr <select value={p.hours} onChange={e=>{change({hours:+e.target.value});setProposal(null)}}>{[4,5,6,7,8,9,10].map(h=><option key={h} value={h}>{h} h</option>)}</select></label>
       <label>Am {dateText(day)} <select value={p.days[day]??''} disabled={[0,6].includes(weekday(day))} onChange={e=>{
@@ -74,7 +104,7 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
         change({days})
         setProposal(null)
       }}><option value="">Standard</option>{Array.from({length:11},(_,h)=><option key={h} value={h}>{h} h</option>)}</select></label>
-      <small>Änderungen mit «Neu planen» verteilen. Samstags nur nachholen, sonntags frei.</small>
+      <small>Änderungen mit «Neu planen» verteilen. Wochenenden kannst du manuell belegen.</small>
     </section>}
     {proposal&&<section className="notice">
       <h2>Vorschlag ab {dateText(planStart)}</h2>
@@ -111,15 +141,15 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
         {tasks.length>0&&<div className="summary">
           <div className="row between"><b>{minutes(actual)} gelernt</b><span>{minutes(planned)} geplant</span></div>
           <progress value={total(tasks.filter(u=>u.done))} max={planned}/>
-          {weekday(day)!==6&&<small>{dayCapacity>=planned?minutes(dayCapacity-planned)+' Puffer':minutes(planned-dayCapacity)+' über Budget · Neu planen'}</small>}
+          {weekday(day)!==6&&weekday(day)!==0&&<small>{dayCapacity>=planned?minutes(dayCapacity-planned)+' Puffer':minutes(planned-dayCapacity)+' über Budget · Neu planen'}</small>}
         </div>}
         {weekday(day)===6||weekday(day)===5?catchup.length>0&&<section className="notice">
           <h3>Samstag · Nachholen</h3>
           {catchup.map(u=><div className="row between file" key={u.id}><span>{u.module} · {u.title} · {minutes(u.minutes)}</span>
           <button onClick={()=>edit(u.id,{day:plus(week,5),fixed:true})}>Auf Samstag</button></div>)}
         </section>:day<=today()&&weekday(day)>0&&overdue.length>0&&<p className="notice">{overdue.length} offene Einheiten aus früheren Tagen. Mit «Neu planen» verteilen.</p>}
-        {tasks.map(u=><Task key={u.id} u={u} m={s.modules.find(m=>m.id===u.module)!} edit={patch=>edit(u.id,patch)}/>)}
-        {!tasks.length&&<section>{weekday(day)===6?'Samstag bleibt frei. Bei Rückstand kannst du hier Aufgaben nachholen.':exams.length?'Heute steht nur die Prüfung an.':'Heute ist frei.'}</section>}
+        {tasks.map(u=><Task key={u.id} u={u} start={s.start} m={s.modules.find(m=>m.id===u.module)!} edit={patch=>edit(u.id,patch)}/>)}
+        {!tasks.length&&<section>{weekday(day)===6?'Samstag ist frei. Bei Rückstand kannst du hier Aufgaben nachholen.':exams.length?'Heute steht nur die Prüfung an.':'Heute ist frei.'}</section>}
       </div>
       <aside>
         <section><h2>Diese Woche</h2>
@@ -152,9 +182,19 @@ function App({initial}:{initial:Library}){
   const [error,setError]=useState('')
   const p=lib.phases.find(x=>x.semester.id===lib.active)!
   const m=p.semester.modules.find(x=>x.id===screen)
+  useEffect(()=>{
+    const system=window.matchMedia('(prefers-color-scheme: dark)')
+    const apply=()=>{
+      document.documentElement.dataset.theme=lib.theme==='system'?(system.matches?'dark':'light'):lib.theme
+    }
+    apply()
+    system.addEventListener('change',apply)
+    return ()=>system.removeEventListener('change',apply)
+  },[lib.theme])
   const update=(next:Library)=>{
-    setLib(next)
-    save('library',next).catch(()=>setError('Speichern fehlgeschlagen. Bitte unter Daten exportieren.'))
+    const updated={...next,metadata:{...next.metadata,updatedAt:new Date().toISOString()}}
+    setLib(updated)
+    save('library',updated).catch(()=>setError('Speichern fehlgeschlagen. Bitte unter Daten exportieren.'))
   }
   const change=(patch:Partial<Phase>)=>update({...lib,phases:lib.phases.map(x=>x===p?{...p,...patch}:x)})
   function show(next:Library){
@@ -166,9 +206,15 @@ function App({initial}:{initial:Library}){
     <header><div className="wrap row between">
       <div className="brand"><span>✓</span> Lernplan</div>
       <select aria-label="Prüfungsphase" value={lib.active} onChange={e=>show({...lib,active:e.target.value})}>{lib.phases.map(x=><option key={x.semester.id} value={x.semester.id}>{x.semester.name}</option>)}</select>
+      <select aria-label="Farbschema" value={lib.theme} onChange={e=>update({...lib,theme:e.target.value as Theme})}>
+        <option value="system">Nord · System</option>
+        <option value="light">Nord · Hell</option>
+        <option value="dark">Nord · Dunkel</option>
+      </select>
       <button className={screen==='Daten'?'active':''} onClick={()=>setScreen('Daten')}>Daten</button>
     </div></header>
     <main className="wrap">
+      <UpdateBanner data={lib}/>
       <nav>{['Lernplan',...p.semester.modules.map(m=>m.id)].map(id=><button key={id} className={id===screen?'active':''} onClick={()=>setScreen(id)}>{id}</button>)}</nav>
       {error&&<p className="notice">{error}</p>}
       {screen==='Daten'?<Data lib={lib} apply={show}/>:m?<ModulePage key={m.id} m={m} p={p} change={change}/>:!p.semester.modules.length?<section>
@@ -177,6 +223,7 @@ function App({initial}:{initial:Library}){
         <button className="primary" onClick={()=>setScreen('Daten')}>JSON importieren</button>
       </section>:<Dashboard key={lib.active} p={p} change={change} showModule={setScreen} day={clamp(selected,p.semester)} select={select}/>}
     </main>
+    <footer className="wrap"><a href="https://github.com/Tekknoman/Lernplan-App" target="_blank" rel="noreferrer">Lernplan auf GitHub ↗</a></footer>
   </>
 }
 const root=createRoot(document.getElementById('root')!)
@@ -186,14 +233,27 @@ openStore().then(async stored=>{
     const local=import.meta.glob<Semester>('./semester.json',{import:'default'})
     seed=await local['./semester.json']?.() ?? seed
   }
-  const saved=stored?.phases.find(p=>p.semester.id===seed.id)
-  let lib=stored
-  if(!stored || (saved && !saved.semester.modules.length)){
-    const initial=newPhase(phase(seed))
-    lib=stored
-      ? {...stored,phases:stored.phases.map(p=>p===saved?initial:p)}
-      : {version:1,active:seed.id,phases:[initial]}
-    await save('library',lib)
+  const needsUpdate=stored&&(stored.version===1||stored.metadata.release!==release)
+  const start=async()=>{
+    let lib=stored?migrateLibrary(stored):createLibrary(seed.id,[newPhase(phase(seed))])
+    const saved=lib.phases.find(p=>p.semester.id===seed.id)
+    if(saved&&!saved.semester.modules.length&&saved.semester.start===seed.start&&saved.semester.name===seed.name){
+      const initial=newPhase(phase(seed))
+      lib={...lib,phases:lib.phases.map(p=>p===saved?initial:p)}
+    }
+    if(stored&&needsUpdate){
+      lib={...lib,metadata:{...lib.metadata,release,updatedAt:new Date().toISOString()}}
+      await installUpdate(stored,lib)
+    }else if(!stored||lib!==stored){
+      lib.metadata.release=release
+      await save('library',lib)
+    }
+    sessionStorage.removeItem(approvedRelease)
+    root.render(<App initial={lib}/>)
   }
-  root.render(<App initial={lib!}/>)
+  if(stored&&needsUpdate&&sessionStorage.getItem(approvedRelease)!==release){
+    root.render(<main className="wrap"><UpdateBanner data={stored} install={start}/></main>)
+    return
+  }
+  await start()
 }).catch(()=>root.render(<p>Browser-Speicher konnte nicht geöffnet werden. IndexedDB für diese Adresse aktivieren.</p>))

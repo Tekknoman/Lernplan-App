@@ -1,4 +1,4 @@
-import type { Library, Resource } from './model'
+import type { LegacyLibrary, Library, Resource } from './model'
 let db:IDBDatabase
 export async function openStore(){
   db=await new Promise<IDBDatabase>((resolve,reject)=>{
@@ -7,8 +7,29 @@ export async function openStore(){
     request.onsuccess=()=>resolve(request.result)
     request.onerror=()=>reject(request.error)
   })
-  return get<Library>('library')
+  return get<Library|LegacyLibrary>('library')
 }
+
+export async function installUpdate(previous:Library|LegacyLibrary,next:Library){
+  const tx=db.transaction('data','readwrite')
+  const store=tx.objectStore('data')
+  const check=store.get('library')
+  check.onsuccess=()=>{
+    const current=check.result
+    if(current?.version!==previous.version||('metadata' in previous&&current.metadata?.updatedAt!==previous.metadata.updatedAt)){
+      tx.abort()
+      return
+    }
+    store.put(current,'before-update')
+    store.put(next,'library')
+  }
+  await completed(tx)
+}
+
+export function previousBackup(){
+  return get<Library|LegacyLibrary>('before-update')
+}
+
 function get<T>(key:string){
   return new Promise<T|undefined>((resolve,reject)=>{
     const r=db.transaction('data').objectStore('data').get(key)
@@ -17,9 +38,24 @@ function get<T>(key:string){
   })
 }
 export function save(key:string,data:unknown){
+  const tx=db.transaction('data','readwrite')
+  const store=tx.objectStore('data')
+  if(key==='library'){
+    const read=store.get(key)
+    read.onsuccess=()=>{
+      const current=read.result
+      const next=data as Library
+      if(current&&(current.version>next.version||current.metadata?.release!==next.metadata.release)){
+        tx.abort()
+        return
+      }
+      store.put(data,key)
+    }
+  }else store.put(data,key)
+  return completed(tx)
+}
+function completed(tx:IDBTransaction){
   return new Promise<void>((resolve,reject)=>{
-    const tx=db.transaction('data','readwrite')
-    tx.objectStore('data').put(data,key)
     tx.oncomplete=()=>resolve()
     tx.onabort=()=>reject(tx.error)
   })

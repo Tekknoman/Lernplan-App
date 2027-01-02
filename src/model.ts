@@ -17,7 +17,28 @@ export type Phase = {
   semester:Semester,units:Unit[],hours:number,days:Record<string,number>,weak:Record<string,number>,
   notes:Record<string,string>,confirmed:Record<string,boolean>
 }
-export type Library = {version:1,active:string,phases:Phase[]}
+export type Theme = 'light'|'dark'|'system'
+export type LegacyLibrary = {version:1,active:string,phases:Phase[]}
+export type Library = {
+  version:2,active:string,phases:Phase[],theme:Theme,
+  metadata:{createdAt:string,updatedAt:string,migratedFrom?:number,release?:string}
+}
+
+export function createLibrary(active:string,phases:Phase[]):Library{
+  const now=new Date().toISOString()
+  return {version:2,active,phases,theme:'system',metadata:{createdAt:now,updatedAt:now}}
+}
+
+export function migrateLibrary(input:LegacyLibrary|Library):Library{
+  if(input.version===1){
+    const migrated=createLibrary(input.active,input.phases)
+    migrated.metadata.migratedFrom=1
+    validateLibrary(migrated)
+    return migrated
+  }
+  validateLibrary(input)
+  return input
+}
 export const plus = (date:string,days:number) => new Date(Date.parse(date)+days*86400000).toISOString().slice(0,10)
 export const weekday = (date:string) => new Date(date).getUTCDay()
 export const dateText = (day:string) => new Date(day+'T12:00:00').toLocaleDateString('de-CH',{weekday:'short',day:'2-digit',month:'2-digit'})
@@ -26,8 +47,8 @@ export const minutes = (n:number) => ((n>=60?Math.floor(n/60)+' h ':'')+(n%60?n%
 export const total = (units:Unit[])=>units.reduce((sum,u)=>sum+u.minutes,0)
 export const last = (s:Semester) => s.modules.map(m=>m.date).sort().at(-1)!
 export function capacity(p:Phase,day:string) {
-  if (day<p.semester.start || day>last(p.semester) || weekday(day)===0) return 0
-  if (weekday(day)===6) return 0
+  if (day<p.semester.start || day>last(p.semester)) return 0
+  if (weekday(day)===0 || weekday(day)===6) return 0
   if (p.days[day]!==undefined) return p.days[day]*60
   if (p.semester.modules.some(m=>m.date===day)) return 120
   return p.hours*60
@@ -70,7 +91,10 @@ export function validateSemester(s:Semester) {
   }
 }
 export function validateLibrary(l:Library){
-  if(l.version!==1||!Array.isArray(l.phases)||!l.phases.some(p=>p.semester.id===l.active)||new Set(l.phases.map(p=>p.semester.id)).size!==l.phases.length)throw Error('Ungültige Sicherung')
+  if(l.version!==2)throw Error('Unbekannte Sicherungsversion. Bitte die App aktualisieren.')
+  if(!['system','light','dark'].includes(l.theme)||!l.metadata||
+    ![l.metadata.createdAt,l.metadata.updatedAt].every(d=>typeof d==='string'&&Number.isFinite(Date.parse(d))))throw Error('Ungültige Einstellungen oder Zeitstempel.')
+  if(!Array.isArray(l.phases)||!l.phases.some(p=>p.semester.id===l.active)||new Set(l.phases.map(p=>p.semester.id)).size!==l.phases.length)throw Error('Ungültige Sicherung')
   for(const p of l.phases){
     validateSemester(p.semester)
     const invalid=()=>{throw Error('Ungültige Fortschrittsdaten')}
@@ -80,7 +104,7 @@ export function validateLibrary(l:Library){
     }
     for(const u of p.units){
       const m=p.semester.modules.find(m=>m.id===u.module)
-      if(!m||typeof u.id!=='string'||typeof u.topic!=='string'||typeof u.ref!=='string'||typeof u.title!=='string'||typeof u.task!=='string'||typeof (u.notes??'')!=='string'||!Number.isInteger(u.minutes)||u.minutes<=0||u.minutes>720||u.day<p.semester.start||u.day>=m.date||plus(u.day,0)!==u.day||weekday(u.day)===0)invalid()
+      if(!m||typeof u.id!=='string'||typeof u.topic!=='string'||typeof u.ref!=='string'||typeof u.title!=='string'||typeof u.task!=='string'||typeof (u.notes??'')!=='string'||!Number.isInteger(u.minutes)||u.minutes<=0||u.minutes>720||u.day<p.semester.start||u.day>=m.date||plus(u.day,0)!==u.day)invalid()
       if([u.done,u.fixed].some(x=>x!==undefined&&typeof x!=='boolean')||[u.actual,u.score].some(x=>x!==undefined&&(!Number.isFinite(x)||x<0)))invalid()
     }
   }

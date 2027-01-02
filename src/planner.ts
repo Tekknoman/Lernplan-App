@@ -2,7 +2,7 @@ import { capacity, defaultGroup, plus, studyDays, topicKey, total, weekday, weig
 import type { Module, Phase, Unit } from './model'
 
 export function suggest(p:Phase,from=p.semester.start){
-  const units=p.units.filter(u=>u.done||u.fixed||weekday(u.day)===6||
+  const units=p.units.filter(u=>u.done||u.fixed||weekday(u.day)===6||weekday(u.day)===0||
     p.semester.modules.some(m=>m.id===u.module&&m.date<=from))
   const slots=studyDays(p).filter(day=>day>=from&&weekday(day)>0&&weekday(day)<6)
     .map(day=>({day,free:Math.max(0,Math.round(capacity(p,day)*.85/15)*15-total(units.filter(u=>u.day===day)))}))
@@ -42,11 +42,13 @@ export function suggest(p:Phase,from=p.semester.start){
       'Unter Prüfungsbedingungen bearbeiten. Zeit pro Aufgabe protokollieren, offene Stellen markieren und anschliessend mit der Lösung oder dem Skript vergleichen.',
       Math.ceil(duration/15)*15,sample?.ref||m.refs[0]||'')
     const candidates=available(m,practice.minutes).filter(s=>s.day<=limit)
-    const slot=slots.find(s=>s.day===units.find(u=>u.id===practice.id)?.day)
-      ||candidates.filter(s=>s.day<limit).at(-1)||candidates.at(-1)
+    const scheduled=units.find(u=>u.id===practice.id)
+    const slot=scheduled?undefined:candidates.filter(s=>s.day<limit).at(-1)||candidates.at(-1)
     place(practice,slot)
     const review=base(m,'review','Fehler aus der Simulation', 'Lösung kontrollieren, verlorene Punkte nach Ursache ordnen und die beiden schwierigsten Aufgaben nochmals ohne Vorlage lösen.',60,sample?.ref||'')
-    place(review,available(m,60).find(s=>s.day>=(slot?.day||from)&&s.day<=limit))
+    const reviewStart=scheduled?.day||slot?.day||from
+    const reviewSlots=available(m,60).filter(s=>s.day>=reviewStart)
+    place(review,reviewSlots.find(s=>s.day<=limit)||reviewSlots[0])
     const final=base(m,'final','Letzte Wiederholung','Fehlerliste aus dem Kopf durchgehen. Hilfsmittel und Material bereitlegen. Zwei kurze Aufgaben lösen.',45,m.refs[0]||'')
     place(final,available(m,45).filter(s=>s.day<=limit).at(-1))
   }

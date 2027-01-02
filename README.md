@@ -6,7 +6,7 @@ Die App speichert Änderungen in IndexedDB für diese Browseradresse. Unter Date
 
 ## Tagesplan
 
-Im Kalender einen Tag auswählen, Einheiten abhaken und unter Ergebnis & Notiz die effektive Zeit, das Ergebnis in Prozent und Fehler eintragen. Unter Themen kannst du den Lernbedarf markieren. Neu planen erstellt ab dem ausgewählten Tag einen Vorschlag. Fixierte und erledigte Einheiten bleiben erhalten. Eine fehlende Mindestabdeckung wird vor der Übernahme angezeigt. Samstags können offene Einheiten einzeln übernommen werden.
+Im Kalender einen Tag auswählen, Einheiten abhaken und unter Ergebnis & Notiz die effektive Zeit, das Ergebnis in Prozent und Fehler eintragen. Unter Themen kannst du den Lernbedarf markieren. Neu planen erstellt ab dem ausgewählten Tag einen Vorschlag. Fixierte und erledigte Einheiten bleiben erhalten. Eine fehlende Mindestabdeckung wird vor der Übernahme angezeigt. Über Verschieben kannst du jeden Block auf den Folgetag oder ein beliebiges Datum innerhalb der Phase vor der jeweiligen Prüfung legen. Auch Samstag und Sonntag sind möglich. Verschobene Blöcke bleiben bei der Neuplanung fixiert. Unter Ergebnis & Notiz kannst du die Fixierung aufheben. Die automatische Planung nutzt die Werktage.
 
 Prüfungszeiten sind persönliche Zeitfenster. Die App rundet Simulationsblöcke auf Viertelstunden auf. Die HS26-Planung beginnt mit 7 Stunden verfügbarer Lernzeit an Werktagen, davon etwa 85 % verplant. Individuelle Ausnahmen sind unter Lernzeit einstellbar. Planung und Zeitbudget gelten für die gewählte Phase.
 
@@ -16,13 +16,21 @@ Unter Daten eine Phase oder ein Modul als Vorlage exportieren. Eine lokale Phase
 
 - Phase mit version 1, id, name, start und modules
 - Einzelmodul mit version 1 und module
-- Sicherung mit version 1, active und phases
+- Sicherung mit version 2, active, phases, theme und metadata. Sicherungen mit version 1 werden beim Import automatisch migriert.
 
 Datumswerte verwenden YYYY-MM-DD, Zeiten HH:MM. IDs bestehen aus Buchstaben, Zahlen, Unterstrich und Bindestrich. Eine Phase umfasst höchstens 365 Tage. Modul- und Themen-IDs bei Aktualisierungen beibehalten. Für eine zusätzliche Phase eine neue ID verwenden. Die Felder refs, ref, exercise und solution verweisen auf Ressourcen-IDs des jeweiligen Moduls. Bei fehlender Quelle ref als leere Zeichenkette setzen. Ressourcenpfade sind relativ zum Ordner root, z. B. Moodle oder Notizen. Für neue Module ohne Prüfungsdaten papers als leeres Array anlegen.
 
 In papers bezeichnet group das Prüfungsformat. Die Planung nutzt Vergleichbar, ansonsten die erste verfügbare Gruppe. Bei einer Aufgabe steht topic für die Themen-ID oder - für sonstige Aufgaben. Die Summe der Aufgaben darf unter total liegen. Die App berechnet den durchschnittlichen Anteil aus den ausgewiesenen Punkten geteilt durch die Gesamtpunkte je Prüfung.
 
 Der Vite-Entwicklungsserver stellt die Moodle-Dateien bereit. **npm run build** prüft TypeScript und baut die Oberfläche. Für die lokale Nutzung mit den Materialien den Entwicklungsserver verwenden.
+
+## Einstellungen und Updates
+
+Im Kopfbereich zwischen Nord Hell, Dunkel und System wechseln. Unter Daten kannst du eine eigene Phase erstellen und Module als JSON importieren. Die App speichert die Einstellungen und den Lernstand lokal.
+
+Die veröffentlichte App prüft beim Öffnen, bei erneutem Fensterfokus und alle fünf Minuten die Versionskennung in release.json. Die Kennung entspricht dem GitHub-Commit des Builds. Bevor du ein Update bestätigst, kannst du eine Sicherung herunterladen. Nach der Bestätigung migriert die App die Daten automatisch. Die vorherige Fassung bleibt als lokale Sicherung unter Daten verfügbar. Das Update ersetzt diese Rückfallkopie erst beim nächsten bestätigten Update.
+
+Die Sicherung enthält die Schemaversion und in metadata die Zeitstempel createdAt und updatedAt, die zuletzt bestätigte Veröffentlichung release und gegebenenfalls die Ausgangsversion migratedFrom. Bei der Migration von Version 1 markiert createdAt den Zeitpunkt der Migration. Die Modul- und Phasenvorlagen verwenden weiterhin Version 1.
 
 ## GitHub Pages
 
