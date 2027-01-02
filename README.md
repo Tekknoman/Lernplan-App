@@ -10,6 +10,12 @@ Im Kalender einen Tag auswählen, Einheiten abhaken und unter Ergebnis & Notiz d
 
 Prüfungszeiten sind persönliche Zeitfenster. Die App rundet Simulationsblöcke auf Viertelstunden auf. Die HS26-Planung beginnt mit 7 Stunden verfügbarer Lernzeit an Werktagen, davon etwa 85 % verplant. Individuelle Ausnahmen sind unter Lernzeit einstellbar. Planung und Zeitbudget gelten für die gewählte Phase.
 
+## Lernzeit erfassen
+
+Mit Start beginnt die Zeitmessung am Block. Stopp pausiert sie. Beim nächsten Start zählt die App ab der gespeicherten Zeit weiter. Ein neuer Timer stoppt den bisherigen, auch über mehrere Prüfungsphasen hinweg. Beim Abhaken stoppt der Timer ebenfalls. Während die App geschlossen ist, läuft ein gestarteter Timer weiter. Zeit korrigieren addiert oder subtrahiert ganze Minuten, beispielsweise +15 oder −5. Der Gesamtwert bleibt mindestens null.
+
+Die Zeit wird in actual als Minutenwert gespeichert. Bei laufenden Timern enthält startedAt den Startzeitpunkt in Millisekunden seit der Unix-Epoche. Die App berechnet die verstrichene Zeit beim Anzeigen und speichert nur bei Änderungen. Tages- und Wochenwerte berücksichtigen auch offene Blöcke. Für abgehakte Blöcke ohne erfasste Zeit gilt weiterhin die geplante Dauer.
+
 ## JSON
 
 Unter Daten eine Phase oder ein Modul als Vorlage exportieren. Eine lokale Phase kann für den Entwicklungsserver in src/semester.json abgelegt werden. Diese Datei ist privat und wird von Git ignoriert. Die drei Importformen sind

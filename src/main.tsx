@@ -9,6 +9,8 @@ import { Link,ModulePage } from './Modules'
 import { Data } from './Data'
 import { UpdateBanner,approvedRelease,release } from './Updates'
 import { originalSchedule,sequence } from './sequence'
+import { Timer } from './Timer'
+import { clock,elapsed,learned,stopTimer } from './time'
 import './style.css'
 
 const color=(id:string)=>({
@@ -17,7 +19,7 @@ const color=(id:string)=>({
 }[id]||'var(--accent)')
 const clamp=(d:string,s:Semester)=>d<s.start?s.start:d>last(s)?last(s):d
 const weekStart=(d:string)=>plus(d,-((weekday(d)+6)%7))
-const doneTime=(items:Unit[])=>items.filter(u=>u.done).reduce((sum,u)=>sum+(u.actual??u.minutes),0)
+
 
 function MoveUnit({u,m,start,move}:{u:Unit,m:Module,start:string,move:(day:string)=>void}){
   const [open,setOpen]=useState(false)
@@ -84,7 +86,9 @@ function MoveInfo({text,priority}:{text:string,priority:boolean}){
   </span>
 }
 
-function Task({u,m,start,edit,info,priority}:{u:Unit,m:Module,start:string,edit:(patch:Partial<Unit>)=>void,info?:string,priority:boolean}){
+function Task({u,m,start,edit,info,priority,now}:{
+  u:Unit,m:Module,start:string,edit:(patch:Partial<Unit>)=>void,info?:string,priority:boolean,now:number
+}){
   const [expanded,setExpanded]=useState(false)
   const solution=m.papers.find(a=>a.ref===u.ref)?.solution
   const exercise=m.topics.find(t=>t.id===u.topic)?.exercise
@@ -97,9 +101,13 @@ function Task({u,m,start,edit,info,priority}:{u:Unit,m:Module,start:string,edit:
       <p>{u.task}</p>
       <div className="row between"><Link m={m} id={u.ref}/>{solution&&<Link m={m} id={solution}/>}
         {exercise&&<Link m={m} id={exercise}/>}<button className="quiet" onClick={()=>setExpanded(!expanded)}>{expanded?'Schliessen':'Ergebnis & Notiz'}</button></div>
+      <Timer unit={u} now={now} edit={edit}/>
       <MoveUnit u={u} m={m} start={start} move={day=>edit({day,fixed:true})}/>
       {expanded&&<div className="entry">
-        <div className="row"><label>Minuten <input type="number" min="0" max="720" value={u.actual??''} placeholder={String(u.minutes)} onChange={e=>edit({actual:e.target.value===''?undefined:Math.max(0,Math.min(720,+e.target.value))})}/></label>
+        <div className="row">
+        <label>Minuten gesamt <input type="number" min="0" step="any" disabled={u.startedAt!==undefined}
+          value={u.actual===undefined?'':Number(u.actual.toFixed(2))} placeholder={String(u.minutes)}
+          onChange={e=>edit({actual:e.target.value===''?undefined:Math.max(0,+e.target.value)})}/></label>
         <label>Ergebnis % <input type="number" min="0" max="100" value={u.score??''} onChange={e=>edit({score:e.target.value===''?undefined:Math.max(0,Math.min(100,+e.target.value))})}/></label>
         <label><input type="checkbox" checked={!!u.fixed} onChange={e=>edit({fixed:e.target.checked})}/> Fixieren</label></div>
         <textarea placeholder="Fehler, offene Fragen, nächster Schritt" value={u.notes||''} onChange={e=>edit({notes:e.target.value})}/>
@@ -107,7 +115,7 @@ function Task({u,m,start,edit,info,priority}:{u:Unit,m:Module,start:string,edit:
     </div>
   </article>
 }
-function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Partial<Phase>)=>void,showModule:(m:string)=>void,day:string,select:(d:string)=>void}){
+function Dashboard({p,change,showModule,day,select,now}:{p:Phase,change:(patch:Partial<Phase>)=>void,showModule:(m:string)=>void,day:string,select:(d:string)=>void,now:number}){
   const s=p.semester
 
   const [proposal,setProposal]=useState<ReturnType<typeof suggest>|null>(null)
@@ -144,12 +152,16 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
     if(patch.day)return moveBlocks([id],patch.day)
     setProposal(null)
     setMoved(undefined)
-    change({units:p.units.map(u=>u.id===id?{...u,...patch}:u)})
+    change({units:p.units.map(u=>{
+      if(u.id!==id)return u
+      const stopped=patch.done&&u.startedAt!==undefined?stopTimer(u,Date.now()):undefined
+      return {...u,...stopped,...patch}
+    })})
   }
   const relevant=s.modules.filter(m=>m.date>=day).sort((a,b)=>a.date.localeCompare(b.date))
   const planned=total(tasks)
   const dayCapacity=capacity(p,day)
-  const actual=doneTime(tasks)
+  const actual=learned(tasks,now)
   const exams=s.modules.filter(m=>m.date===day)
   const dayName=new Date(day+'T12:00:00').toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'})
   const displayWeek=days.filter(d=>all.includes(d))
@@ -210,17 +222,17 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
         {exams.map(m=><div className="exam" key={m.id}><b>{m.id} · Prüfung</b><p>{m.start}–{m.end} · RJ {m.room}</p></div>)}
         <div className="row between daily"><h2>Dein Tag</h2><small>{tasks.filter(u=>u.done).length}/{tasks.length} erledigt</small></div>
         {tasks.length>0&&<div className="summary">
-          <div className="row between"><b>{minutes(actual)} gelernt</b><span>{minutes(planned)} geplant</span></div>
+          <div className="row between"><b>{clock(actual)} gelernt</b><span>{minutes(planned)} geplant</span></div>
           <progress value={total(tasks.filter(u=>u.done))} max={planned}/>
           {weekday(day)!==6&&weekday(day)!==0&&<small>{dayCapacity>=planned?minutes(dayCapacity-planned)+' Puffer':minutes(planned-dayCapacity)+' über Budget · Neu planen'}</small>}
         </div>}
         {overdue.length>0&&<CatchUp key={day} units={overdue} semester={s} day={day} move={moveBlocks}/>}
-        {tasks.map(u=><Task key={u.id} u={u} info={info.get(u.id)} priority={priority.has(u.id)} start={s.start} m={s.modules.find(m=>m.id===u.module)!} edit={patch=>edit(u.id,patch)}/>)}
+        {tasks.map(u=><Task key={u.id} u={u} now={now} info={info.get(u.id)} priority={priority.has(u.id)} start={s.start} m={s.modules.find(m=>m.id===u.module)!} edit={patch=>edit(u.id,patch)}/>)}
         {!tasks.length&&<section>{weekday(day)===6?'Samstag ist frei. Bei Rückstand kannst du hier Aufgaben nachholen.':exams.length?'Heute steht nur die Prüfung an.':'Heute ist frei.'}</section>}
       </div>
       <aside>
         <section><h2>Diese Woche</h2>
-          <div className="row between"><b>{minutes(doneTime(p.units.filter(u=>days.includes(u.day))))}</b><small>von {minutes(total(p.units.filter(u=>days.includes(u.day))))}</small></div>
+          <div className="row between"><b>{clock(learned(p.units.filter(u=>days.includes(u.day)),now))}</b><small>von {minutes(total(p.units.filter(u=>days.includes(u.day))))}</small></div>
           <p className="muted">{minutes(days.reduce((sum,d)=>sum+capacity(p,d),0))} verfügbar</p>
           {s.modules.map(m=>{
             const planned=total(p.units.filter(u=>u.module===m.id&&days.includes(u.day)))
@@ -250,6 +262,17 @@ function App({initial,pending}:{initial:Library,pending?:()=>Promise<void>}){
   const [error,setError]=useState('')
   const p=lib.phases.find(x=>x.semester.id===lib.active)!
   const m=p.semester.modules.find(x=>x.id===screen)
+  const runningPhase=lib.phases.find(x=>x.units.some(u=>u.startedAt!==undefined))
+  const running=runningPhase?.units.find(u=>u.startedAt!==undefined)
+  const [now,setNow]=useState(Date.now)
+  useEffect(()=>{
+    if(!running)return
+    const refresh=()=>setNow(Date.now())
+    refresh()
+    const timer=setInterval(refresh,1000)
+    window.addEventListener('focus',refresh)
+    return ()=>{clearInterval(timer);window.removeEventListener('focus',refresh)}
+  },[running?.startedAt])
   useEffect(()=>{
     const system=window.matchMedia('(prefers-color-scheme: dark)')
     const apply=()=>{
@@ -260,11 +283,20 @@ function App({initial,pending}:{initial:Library,pending?:()=>Promise<void>}){
     return ()=>system.removeEventListener('change',apply)
   },[lib.theme])
   const update=(next:Library)=>{
-    const updated={...next,metadata:{...next.metadata,updatedAt:new Date().toISOString()}}
+    const updated={...next,metadata:{...next.metadata,updatedAt:new Date(Math.max(Date.now(),Date.parse(lib.metadata.updatedAt)+1)).toISOString()}}
+    setNow(Date.now())
     setLib(updated)
-    save('library',updated).catch(()=>setError('Speichern fehlgeschlagen. Bitte unter Daten exportieren.'))
+    save('library',updated,lib.metadata.updatedAt).catch(()=>setError('Speichern fehlgeschlagen. Prüfe andere offene Tabs und exportiere deine Änderungen unter Daten.'))
   }
-  const change=(patch:Partial<Phase>)=>update({...lib,phases:lib.phases.map(x=>x===p?{...p,...patch}:x)})
+  const change=(patch:Partial<Phase>)=>{
+    const next=patch.units?.find(u=>u.startedAt!==undefined&&(runningPhase!==p||running?.id!==u.id))
+    const phases=lib.phases.map(x=>{
+      const updated=x===p?{...p,...patch}:x
+      if(!next||!running||x!==runningPhase)return updated
+      return {...updated,units:updated.units.map(u=>u.id===running.id?{...u,...stopTimer(u,next.startedAt!)}:u)}
+    })
+    update({...lib,phases})
+  }
   function show(next:Library){
     update(next)
     select(today())
@@ -282,6 +314,18 @@ function App({initial,pending}:{initial:Library,pending?:()=>Promise<void>}){
       <button className={screen==='Daten'?'active':''} onClick={()=>setScreen('Daten')}>Daten</button>
     </div></header>
     <main className="wrap">
+      {running&&runningPhase&&<div className="row active-timer">
+        <button className="quiet" onClick={()=>{
+          if(runningPhase!==p)update({...lib,active:runningPhase.semester.id})
+          select(running.day)
+          setScreen('Lernplan')
+        }}>{running.module} · {running.title}</button>
+        <b>{clock(elapsed(running,now))}</b>
+        <button onClick={()=>{
+          const stopped={...running,...stopTimer(running,Date.now())}
+          update({...lib,phases:lib.phases.map(x=>x!==runningPhase?x:{...x,units:x.units.map(u=>u===running?stopped:u)})})
+        }}>Timer stoppen</button>
+      </div>}
       {pending?showUpdate?<UpdateBanner data={lib} install={pending} defer={()=>setShowUpdate(false)}/>:
         <button onClick={()=>setShowUpdate(true)}>Update verfügbar</button>:<UpdateBanner data={lib}/>}
       <nav>{['Lernplan',...p.semester.modules.map(m=>m.id)].map(id=><button key={id} className={id===screen?'active':''} onClick={()=>setScreen(id)}>{id}</button>)}</nav>
@@ -290,7 +334,7 @@ function App({initial,pending}:{initial:Library,pending?:()=>Promise<void>}){
         <h1>{p.semester.name}</h1>
         <p>Dein Lernplan ist leer. Importiere ein Modul, eine Prüfungsphase oder eine Sicherung, um zu beginnen.</p>
         <button className="primary" onClick={()=>setScreen('Daten')}>JSON importieren</button>
-      </section>:<Dashboard key={lib.active} p={p} change={change} showModule={setScreen} day={clamp(selected,p.semester)} select={select}/>}
+      </section>:<Dashboard key={lib.active} now={now} p={p} change={change} showModule={setScreen} day={clamp(selected,p.semester)} select={select}/>}
     </main>
     <footer className="wrap row between">
       <a href="https://github.com/Tekknoman/Lernplan-App" target="_blank" rel="noreferrer">Lernplan auf GitHub ↗</a>

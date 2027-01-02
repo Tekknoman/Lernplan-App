@@ -2,7 +2,7 @@ import { capacity, defaultGroup, plus, studyDays, topicKey, total, weekday, weig
 import type { Module, Phase, Unit } from './model'
 
 export function suggest(p:Phase,from=p.semester.start){
-  const units=p.units.filter(u=>u.done||u.fixed||weekday(u.day)===6||weekday(u.day)===0||
+  const units=p.units.filter(u=>u.done||u.fixed||u.startedAt!==undefined||weekday(u.day)===6||weekday(u.day)===0||
     p.semester.modules.some(m=>m.id===u.module&&m.date<=from))
   const slots=studyDays(p).filter(day=>day>=from&&weekday(day)>0&&weekday(day)<6)
     .map(day=>({day,free:Math.max(0,Math.round(capacity(p,day)*.85/15)*15-total(units.filter(u=>u.day===day)))}))

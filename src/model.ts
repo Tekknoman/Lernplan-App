@@ -13,6 +13,7 @@ export type Unit = {
   id:string,module:string,topic:string,day:string,minutes:number,title:string,task:string,ref:string,
   done?:boolean,fixed?:boolean,actual?:number,notes?:string,score?:number
   origin?:{day:string,order:number,estimated?:boolean}
+  startedAt?:number
 }
 export type Phase = {
   semester:Semester,units:Unit[],hours:number,days:Record<string,number>,weak:Record<string,number>,
@@ -96,6 +97,7 @@ export function validateLibrary(l:Library){
   if(!['system','light','dark'].includes(l.theme)||!l.metadata||
     ![l.metadata.createdAt,l.metadata.updatedAt].every(d=>typeof d==='string'&&Number.isFinite(Date.parse(d))))throw Error('Ungültige Einstellungen oder Zeitstempel.')
   if(!Array.isArray(l.phases)||!l.phases.some(p=>p.semester.id===l.active)||new Set(l.phases.map(p=>p.semester.id)).size!==l.phases.length)throw Error('Ungültige Sicherung')
+  let running=false
   for(const p of l.phases){
     validateSemester(p.semester)
     const invalid=()=>{throw Error('Ungültige Fortschrittsdaten')}
@@ -109,6 +111,10 @@ export function validateLibrary(l:Library){
       if(u.origin!==undefined&&(!u.origin||typeof u.origin.day!=='string'||u.origin.day<p.semester.start||
         u.origin.day>=m!.date||plus(u.origin.day,0)!==u.origin.day||!Number.isSafeInteger(u.origin.order)||u.origin.order<0||
         (u.origin.estimated!==undefined&&typeof u.origin.estimated!=='boolean')))invalid()
+      if(u.startedAt!==undefined){
+        if(running||u.done||!Number.isSafeInteger(u.startedAt)||u.startedAt<0||u.startedAt>8640000000000000)invalid()
+        running=true
+      }
       if([u.done,u.fixed].some(x=>x!==undefined&&typeof x!=='boolean')||[u.actual,u.score].some(x=>x!==undefined&&(!Number.isFinite(x)||x<0)))invalid()
     }
   }

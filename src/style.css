@@ -140,6 +140,14 @@ footer {padding:16px 0 32px;border-top:1px solid var(--line)}
 }
 .move-info:hover .move-tooltip,.move-info button:focus-visible + .move-tooltip,
 .move-info button[aria-expanded=true] + .move-tooltip {display:block}
+.timer {margin-top:14px}
+.timer output,.active-timer b {font-variant-numeric:tabular-nums;font-weight:650}
+.timer .running,.active-timer b {color:var(--accent)}
+.timer button,.active-timer button {font-size:.84rem;padding:5px 10px}
+.timer .entry small {flex-basis:100%}
+.timer .entry input {width:86px}
+.active-timer {margin:14px 0;border-bottom:1px solid var(--line);padding-bottom:12px}
+.active-timer .quiet {padding-left:0}
 .move {margin-top:12px}
 .move > button {padding:5px 10px;font-size:.84rem}
 .move .entry small {flex-basis:100%}

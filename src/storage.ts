@@ -40,7 +40,7 @@ function get<T>(key:string){
     r.onerror=()=>reject(r.error)
   })
 }
-export function save(key:string,data:unknown){
+export function save(key:string,data:unknown,expectedUpdatedAt?:string){
   const tx=db.transaction('data','readwrite')
   const store=tx.objectStore('data')
   if(key==='library'){
@@ -48,7 +48,8 @@ export function save(key:string,data:unknown){
     read.onsuccess=()=>{
       const current=read.result
       const next=data as Library
-      if(current&&(current.version>next.version||current.metadata?.release!==next.metadata.release)){
+      if(current&&(current.version>next.version||current.metadata?.release!==next.metadata.release||
+        (expectedUpdatedAt!==undefined&&current.metadata?.updatedAt!==expectedUpdatedAt))){
         tx.abort()
         return
       }
