@@ -144,6 +144,36 @@ footer {padding:16px 0 32px;border-top:1px solid var(--line)}
 .timer output,.active-timer b {font-variant-numeric:tabular-nums;font-weight:650}
 .timer .running,.active-timer b {color:var(--accent)}
 .timer button,.active-timer button {font-size:.84rem;padding:5px 10px}
+.timer-action {
+  display:inline-grid;place-items:center;position:relative;
+  width:38px;height:38px;flex-shrink:0;color:var(--accent);
+  background:var(--raised);border-color:var(--line);border-radius:11px
+}
+.timer-action:has(.play,.check) {color:var(--button-text);background:var(--button);border-color:var(--button)}
+.timer-action:has(.stop) {color:var(--red)}
+.timer-action[aria-expanded=true] {border-color:var(--accent)}
+.timer-action:hover:not(:disabled) {box-shadow:inset 0 0 0 1px currentColor}
+.timer-icon {display:block;position:relative}
+.timer-icon.play {
+  border-top:7px solid transparent;border-bottom:7px solid transparent;
+  border-left:11px solid currentColor;margin-left:2px
+}
+.timer-icon.stop {width:13px;height:13px;border-radius:3px;background:currentColor}
+.timer-icon.edit {width:16px;height:6px;border:2px solid currentColor;transform:rotate(-45deg);border-radius:1px}
+.timer-icon.edit::before {
+  content:"";position:absolute;left:-6px;top:-2px;border:3px solid transparent;
+  border-right-color:currentColor;border-left:0
+}
+.timer-icon.edit::after {content:"";position:absolute;right:1px;top:0;height:2px;border-left:2px solid currentColor}
+.timer-icon.check {width:9px;height:16px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.timer-tooltip {
+  position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;z-index:3;font-size:.78rem;font-weight:500;
+  background:var(--ink);color:var(--bg);border-radius:7px;padding:5px 9px;
+  visibility:hidden;opacity:0;pointer-events:none;transition:opacity .12s
+}
+.active-timer .timer-tooltip {right:0;left:auto;transform:none}
+.timer-action:hover .timer-tooltip,.timer-action:focus-visible .timer-tooltip {visibility:visible;opacity:1}
 .timer .entry small {flex-basis:100%}
 .timer .entry input {width:86px}
 .active-timer {margin:14px 0;border-bottom:1px solid var(--line);padding-bottom:12px}
@@ -171,6 +201,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {o
   .tabs button {padding:8px;font-size:.8rem}
   .task {gap:10px}
   .task .link {max-width:100%}
+  .timer-action {width:42px;height:42px}
   .move-info {position:static}
   .task {position:relative}
   .move-tooltip {left:12px;right:12px;width:auto;top:45px}

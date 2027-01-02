@@ -9,7 +9,7 @@ import { Link,ModulePage } from './Modules'
 import { Data } from './Data'
 import { UpdateBanner,approvedRelease,release } from './Updates'
 import { originalSchedule,sequence } from './sequence'
-import { Timer } from './Timer'
+import { Timer, TimerAction } from './Timer'
 import { clock,elapsed,learned,stopTimer } from './time'
 import './style.css'
 
@@ -321,10 +321,10 @@ function App({initial,pending}:{initial:Library,pending?:()=>Promise<void>}){
           setScreen('Lernplan')
         }}>{running.module} · {running.title}</button>
         <b>{clock(elapsed(running,now))}</b>
-        <button onClick={()=>{
+        <TimerAction icon="stop" label="Timer stoppen" onClick={()=>{
           const stopped={...running,...stopTimer(running,Date.now())}
           update({...lib,phases:lib.phases.map(x=>x!==runningPhase?x:{...x,units:x.units.map(u=>u===running?stopped:u)})})
-        }}>Timer stoppen</button>
+        }}/>
       </div>}
       {pending?showUpdate?<UpdateBanner data={lib} install={pending} defer={()=>setShowUpdate(false)}/>:
         <button onClick={()=>setShowUpdate(true)}>Update verfügbar</button>:<UpdateBanner data={lib}/>}
