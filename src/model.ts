@@ -12,6 +12,7 @@ export type Semester = {id:string,version:1,name:string,start:string,modules:Mod
 export type Unit = {
   id:string,module:string,topic:string,day:string,minutes:number,title:string,task:string,ref:string,
   done?:boolean,fixed?:boolean,actual?:number,notes?:string,score?:number
+  origin?:{day:string,order:number,estimated?:boolean}
 }
 export type Phase = {
   semester:Semester,units:Unit[],hours:number,days:Record<string,number>,weak:Record<string,number>,
@@ -105,6 +106,9 @@ export function validateLibrary(l:Library){
     for(const u of p.units){
       const m=p.semester.modules.find(m=>m.id===u.module)
       if(!m||typeof u.id!=='string'||typeof u.topic!=='string'||typeof u.ref!=='string'||typeof u.title!=='string'||typeof u.task!=='string'||typeof (u.notes??'')!=='string'||!Number.isInteger(u.minutes)||u.minutes<=0||u.minutes>720||u.day<p.semester.start||u.day>=m.date||plus(u.day,0)!==u.day)invalid()
+      if(u.origin!==undefined&&(!u.origin||typeof u.origin.day!=='string'||u.origin.day<p.semester.start||
+        u.origin.day>=m!.date||plus(u.origin.day,0)!==u.origin.day||!Number.isSafeInteger(u.origin.order)||u.origin.order<0||
+        (u.origin.estimated!==undefined&&typeof u.origin.estimated!=='boolean')))invalid()
       if([u.done,u.fixed].some(x=>x!==undefined&&typeof x!=='boolean')||[u.actual,u.score].some(x=>x!==undefined&&(!Number.isFinite(x)||x<0)))invalid()
     }
   }

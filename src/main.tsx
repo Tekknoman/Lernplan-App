@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import defaultPlan from './default-plan.json'
 import { capacity,createLibrary,migrateLibrary,dateText,last,minutes,phase,plus,studyDays,today,total,weekday } from './model'
@@ -8,6 +8,7 @@ import { installUpdate,openStore,save } from './storage'
 import { Link,ModulePage } from './Modules'
 import { Data } from './Data'
 import { UpdateBanner,approvedRelease,release } from './Updates'
+import { originalSchedule,sequence } from './sequence'
 import './style.css'
 
 const color=(id:string)=>({
@@ -48,7 +49,7 @@ function CatchUp({units,semester,day,move}:{
     move(chosen.map(u=>u.id),target)
     setSelected([])
   }
-  return <details className="notice catchup" open={day<=today()}>
+  return <details className="notice catchup" open>
     <summary>Nachholen · {units.length} offen</summary>
     <div className="row between entry">
       <button onClick={()=>setSelected(allSelected?[]:units.map(u=>u.id))}>
@@ -72,14 +73,26 @@ function CatchUp({units,semester,day,move}:{
   </details>
 }
 
-function Task({u,m,start,edit}:{u:Unit,m:Module,start:string,edit:(patch:Partial<Unit>)=>void}){
+function MoveInfo({text,priority}:{text:string,priority:boolean}){
+  const [open,setOpen]=useState(false)
+  return <span className="move-info">
+    <button className={priority?'priority':'quiet'} aria-label={text} aria-expanded={open}
+      onClick={()=>setOpen(!open)} onBlur={()=>setOpen(false)} onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}>
+      {priority?'↺':'↔'}
+    </button>
+    <span className="move-tooltip" role="tooltip">{text}</span>
+  </span>
+}
+
+function Task({u,m,start,edit,info,priority}:{u:Unit,m:Module,start:string,edit:(patch:Partial<Unit>)=>void,info?:string,priority:boolean}){
   const [expanded,setExpanded]=useState(false)
   const solution=m.papers.find(a=>a.ref===u.ref)?.solution
   const exercise=m.topics.find(t=>t.id===u.topic)?.exercise
   return <article className={'task'+(u.done?' done':'')} style={{borderLeftColor:color(m.id)}}>
     <input type="checkbox" aria-label={u.title+' erledigt'} checked={!!u.done} onChange={e=>edit({done:e.target.checked})}/>
     <div>
-      <div className="row"><b className="code" style={{color:color(m.id)}}>{m.id}</b><small>{minutes(u.minutes)}{u.fixed?' · Fixiert':''}</small></div>
+      <div className="row"><b className="code" style={{color:color(m.id)}}>{m.id}</b><small>{minutes(u.minutes)}{u.fixed?' · Fixiert':''}</small>
+        {info&&<MoveInfo text={info} priority={priority}/>}</div>
       <h3>{u.title}</h3>
       <p>{u.task}</p>
       <div className="row between"><Link m={m} id={u.ref}/>{solution&&<Link m={m} id={solution}/>}
@@ -99,23 +112,33 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
 
   const [proposal,setProposal]=useState<ReturnType<typeof suggest>|null>(null)
   const [settings,setSettings]=useState(false)
+  const [currentDay,setCurrentDay]=useState(today)
+  useEffect(()=>{
+    const refresh=()=>setCurrentDay(today())
+    const timer=setInterval(refresh,30000)
+    window.addEventListener('focus',refresh)
+    return ()=>{clearInterval(timer);window.removeEventListener('focus',refresh)}
+  },[])
+  const original=useMemo(()=>originalSchedule(p),[p])
+  const {info,priority,sorted}=useMemo(()=>sequence(p,original),[p,original])
   const [moved,setMoved]=useState<string>()
   const week=weekStart(day)
   const days=Array.from({length:7},(_,i)=>plus(week,i))
   const all=studyDays(p)
   const daily=(d:string)=>p.units.filter(u=>u.day===d)
-  const tasks=daily(day)
-  const planStart=day<today()?day:clamp(today(),s)
+  const tasks=sorted.filter(u=>u.day===day)
+    .sort((a,b)=>Number(priority.has(b.id))-Number(priority.has(a.id)))
+  const planStart=day<currentDay?day:clamp(currentDay,s)
   const deadline=(u:Unit)=>s.modules.find(m=>m.id===u.module)!.date
-  const overdue=p.units.filter(u=>!u.done&&u.day<day&&deadline(u)>day)
-    .sort((a,b)=>deadline(a).localeCompare(deadline(b)))
+  const overdue=day===currentDay?sorted.filter(u=>!u.done&&u.day<day&&deadline(u)>day)
+    .sort((a,b)=>deadline(a).localeCompare(deadline(b))):[]
   const moveBlocks=(ids:string[],target:string)=>{
     const selected=new Set(ids)
     const moving=p.units.filter(u=>selected.has(u.id))
     if(!moving.length||target<s.start||moving.some(u=>target>=deadline(u)||u.day===target))return
     setProposal(null)
     setMoved(target)
-    change({units:p.units.map(u=>selected.has(u.id)?{...u,day:target,fixed:true}:u)})
+    change({units:p.units.map(u=>selected.has(u.id)?{...u,day:target,fixed:true,origin:original.get(u.id)}:u)})
   }
   const edit=(id:string,patch:Partial<Unit>)=>{
     if(patch.day)return moveBlocks([id],patch.day)
@@ -169,7 +192,7 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
       <div className="row between">
         <button aria-label="Vorige Woche" disabled={week<=s.start} onClick={()=>select(clamp(plus(day,-7),s))}>←</button>
         <b>{dateText(displayWeek[0])} – {dateText(displayWeek.at(-1)!)}</b>
-        <button onClick={()=>select(clamp(today(),s))}>Heute</button>
+        <button onClick={()=>select(clamp(currentDay,s))}>Heute</button>
         <button aria-label="Nächste Woche" disabled={plus(week,7)>last(s)} onClick={()=>select(clamp(plus(day,7),s))}>→</button>
       </div>
       <div className="days">{days.map(d=>{
@@ -192,7 +215,7 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
           {weekday(day)!==6&&weekday(day)!==0&&<small>{dayCapacity>=planned?minutes(dayCapacity-planned)+' Puffer':minutes(planned-dayCapacity)+' über Budget · Neu planen'}</small>}
         </div>}
         {overdue.length>0&&<CatchUp key={day} units={overdue} semester={s} day={day} move={moveBlocks}/>}
-        {tasks.map(u=><Task key={u.id} u={u} start={s.start} m={s.modules.find(m=>m.id===u.module)!} edit={patch=>edit(u.id,patch)}/>)}
+        {tasks.map(u=><Task key={u.id} u={u} info={info.get(u.id)} priority={priority.has(u.id)} start={s.start} m={s.modules.find(m=>m.id===u.module)!} edit={patch=>edit(u.id,patch)}/>)}
         {!tasks.length&&<section>{weekday(day)===6?'Samstag ist frei. Bei Rückstand kannst du hier Aufgaben nachholen.':exams.length?'Heute steht nur die Prüfung an.':'Heute ist frei.'}</section>}
       </div>
       <aside>
