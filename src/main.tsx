@@ -34,6 +34,44 @@ function MoveUnit({u,m,start,move}:{u:Unit,m:Module,start:string,move:(day:strin
   </div>
 }
 
+function CatchUp({units,semester,day,move}:{
+  units:Unit[],semester:Semester,day:string,move:(ids:string[],day:string)=>void
+}){
+  const [selected,setSelected]=useState<string[]>([])
+  const [target,setTarget]=useState(day)
+  const chosen=units.filter(u=>selected.includes(u.id))
+  const deadline=(u:Unit)=>semester.modules.find(m=>m.id===u.module)!.date
+  const end=plus((chosen.length?chosen:units).map(deadline).sort()[0],-1)
+  const valid=target>=semester.start&&target<=end&&chosen.every(u=>u.day!==target)
+  const allSelected=chosen.length===units.length
+  const moveSelected=()=>{
+    move(chosen.map(u=>u.id),target)
+    setSelected([])
+  }
+  return <details className="notice catchup" open={day<=today()}>
+    <summary>Nachholen · {units.length} offen</summary>
+    <div className="row between entry">
+      <button onClick={()=>setSelected(allSelected?[]:units.map(u=>u.id))}>
+        {allSelected?'Auswahl aufheben':'Alle auswählen'}
+      </button>
+      <label>Zieltag <input type="date" aria-label="Zieltag zum Nachholen" value={target}
+        min={semester.start} max={end} onChange={e=>setTarget(e.target.value)}/></label>
+      <button className="primary" disabled={!chosen.length||!valid} onClick={moveSelected}>
+        {chosen.length?chosen.length+' '+(chosen.length===1?'Block':'Blöcke')+' verschieben':'Auswahl verschieben'}
+      </button>
+      <small>{chosen.length?minutes(total(chosen))+' ausgewählt · ':''}Bis {dateText(end)} · Blöcke werden fixiert.</small>
+      {chosen.length>0&&!valid&&<p role="alert">Wähle einen anderen Tag innerhalb der Prüfungsphase vor der ersten betroffenen Prüfung.</p>}
+    </div>
+    {units.map(u=><label className="row file" key={u.id}>
+      <input type="checkbox" checked={selected.includes(u.id)} onChange={e=>setSelected(e.target.checked
+        ?[...selected,u.id]:selected.filter(id=>id!==u.id))}/>
+      <span><b>{u.module}</b> · {u.title} · {minutes(u.minutes)}
+        <small>Geplant für {dateText(u.day)}</small>
+      </span>
+    </label>)}
+  </details>
+}
+
 function Task({u,m,start,edit}:{u:Unit,m:Module,start:string,edit:(patch:Partial<Unit>)=>void}){
   const [expanded,setExpanded]=useState(false)
   const solution=m.papers.find(a=>a.ref===u.ref)?.solution
@@ -68,11 +106,21 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
   const daily=(d:string)=>p.units.filter(u=>u.day===d)
   const tasks=daily(day)
   const planStart=day<today()?day:clamp(today(),s)
-  const overdue=p.units.filter(u=>!u.done&&!u.fixed&&u.day<day&&s.modules.find(m=>m.id===u.module)!.date>day)
-  const catchup=overdue.filter(u=>u.day<plus(week,5)&&s.modules.find(m=>m.id===u.module)!.date>plus(week,5)).sort((a,b)=>s.modules.find(m=>m.id===a.module)!.date.localeCompare(s.modules.find(m=>m.id===b.module)!.date))
-  const edit=(id:string,patch:Partial<Unit>)=>{
+  const deadline=(u:Unit)=>s.modules.find(m=>m.id===u.module)!.date
+  const overdue=p.units.filter(u=>!u.done&&u.day<day&&deadline(u)>day)
+    .sort((a,b)=>deadline(a).localeCompare(deadline(b)))
+  const moveBlocks=(ids:string[],target:string)=>{
+    const selected=new Set(ids)
+    const moving=p.units.filter(u=>selected.has(u.id))
+    if(!moving.length||target<s.start||moving.some(u=>target>=deadline(u)||u.day===target))return
     setProposal(null)
-    setMoved(patch.day)
+    setMoved(target)
+    change({units:p.units.map(u=>selected.has(u.id)?{...u,day:target,fixed:true}:u)})
+  }
+  const edit=(id:string,patch:Partial<Unit>)=>{
+    if(patch.day)return moveBlocks([id],patch.day)
+    setProposal(null)
+    setMoved(undefined)
     change({units:p.units.map(u=>u.id===id?{...u,...patch}:u)})
   }
   const relevant=s.modules.filter(m=>m.date>=day).sort((a,b)=>a.date.localeCompare(b.date))
@@ -91,9 +139,9 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
       <div className="row"><button onClick={()=>setSettings(!settings)}>Lernzeit</button>
       <button className="primary" onClick={()=>setProposal(suggest(p,planStart))}>Neu planen</button></div>
     </div>
-    {moved&&moved!==day&&<div className="row notice" role="status">
-      <span>Block verschoben auf {dateText(moved)}</span>
-      <button onClick={()=>{select(moved);setMoved(undefined)}}>Zum Zieltag</button>
+    {moved&&<div className="row notice" role="status">
+      <span>Verschoben auf {dateText(moved)}</span>
+      {moved!==day&&<button onClick={()=>{select(moved);setMoved(undefined)}}>Zum Zieltag</button>}
     </div>}
     {settings&&<section className="row">
       <label>Mo–Fr <select value={p.hours} onChange={e=>{change({hours:+e.target.value});setProposal(null)}}>{[4,5,6,7,8,9,10].map(h=><option key={h} value={h}>{h} h</option>)}</select></label>
@@ -143,11 +191,7 @@ function Dashboard({p,change,showModule,day,select}:{p:Phase,change:(patch:Parti
           <progress value={total(tasks.filter(u=>u.done))} max={planned}/>
           {weekday(day)!==6&&weekday(day)!==0&&<small>{dayCapacity>=planned?minutes(dayCapacity-planned)+' Puffer':minutes(planned-dayCapacity)+' über Budget · Neu planen'}</small>}
         </div>}
-        {weekday(day)===6||weekday(day)===5?catchup.length>0&&<section className="notice">
-          <h3>Samstag · Nachholen</h3>
-          {catchup.map(u=><div className="row between file" key={u.id}><span>{u.module} · {u.title} · {minutes(u.minutes)}</span>
-          <button onClick={()=>edit(u.id,{day:plus(week,5),fixed:true})}>Auf Samstag</button></div>)}
-        </section>:day<=today()&&weekday(day)>0&&overdue.length>0&&<p className="notice">{overdue.length} offene Einheiten aus früheren Tagen. Mit «Neu planen» verteilen.</p>}
+        {overdue.length>0&&<CatchUp key={day} units={overdue} semester={s} day={day} move={moveBlocks}/>}
         {tasks.map(u=><Task key={u.id} u={u} start={s.start} m={s.modules.find(m=>m.id===u.module)!} edit={patch=>edit(u.id,patch)}/>)}
         {!tasks.length&&<section>{weekday(day)===6?'Samstag ist frei. Bei Rückstand kannst du hier Aufgaben nachholen.':exams.length?'Heute steht nur die Prüfung an.':'Heute ist frei.'}</section>}
       </div>
@@ -225,7 +269,10 @@ function App({initial,pending}:{initial:Library,pending?:()=>Promise<void>}){
         <button className="primary" onClick={()=>setScreen('Daten')}>JSON importieren</button>
       </section>:<Dashboard key={lib.active} p={p} change={change} showModule={setScreen} day={clamp(selected,p.semester)} select={select}/>}
     </main>
-    <footer className="wrap"><a href="https://github.com/Tekknoman/Lernplan-App" target="_blank" rel="noreferrer">Lernplan auf GitHub ↗</a></footer>
+    <footer className="wrap row between">
+      <a href="https://github.com/Tekknoman/Lernplan-App" target="_blank" rel="noreferrer">Lernplan auf GitHub ↗</a>
+      <small title={release}>App-Version {release==='local'?'Lokal':release.slice(0,7)}</small>
+    </footer>
   </>
 }
 const root=createRoot(document.getElementById('root')!)

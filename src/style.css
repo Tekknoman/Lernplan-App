@@ -123,6 +123,11 @@ summary {font-weight:600;overflow-wrap:anywhere}
 .file .link {margin-bottom:5px}
 .sources {gap:8px 16px}
 main {padding-bottom:24px}
+.catchup .file {flex-wrap:nowrap;cursor:pointer}
+.catchup .file span {overflow-wrap:anywhere}
+.catchup .entry {margin-bottom:12px}
+.catchup .entry small {flex-basis:100%}
+.catchup .entry input {max-width:100%}
 footer {padding:16px 0 32px;border-top:1px solid var(--line)}
 .move {margin-top:12px}
 .move > button {padding:5px 10px;font-size:.84rem}
